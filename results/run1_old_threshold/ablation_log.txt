@@ -1,0 +1,80 @@
+benchmark: 52 episodes x 4 conditions on 7 workers
+  [  1/52] clean_0                  A:success  B:success  C:success  D:success
+  [  2/52] clean_1                  A:success  B:success  C:success  D:success
+  [  3/52] clean_2                  A:success  B:success  C:success  D:success
+  [  4/52] clean_3                  A:success  B:success  C:success  D:success
+  [  5/52] slam_jump_0              A:success  B:success  C:success  D:success
+  [  6/52] slam_jump_1              A:collapse  B:success  C:success  D:success
+  [  7/52] slam_jump_2              A:collapse  B:success  C:success  D:success
+  [  8/52] slam_jump_3              A:success  B:success  C:success  D:success
+  [  9/52] slam_drift_0             A:collapse  B:rejected  C:rejected  D:rejected
+  [ 10/52] slam_drift_1             A:collapse  B:rejected  C:rejected  D:rejected
+  [ 11/52] slam_drift_2             A:collapse  B:rejected  C:rejected  D:rejected
+  [ 12/52] slam_drift_3             A:safe_fail  B:rejected  C:rejected  D:rejected
+  [ 13/52] spike_0                  A:collapse  B:success  C:success  D:success
+  [ 14/52] spike_1                  A:collapse  B:success  C:success  D:success
+  [ 15/52] spike_2                  A:collapse  B:success  C:success  D:success
+  [ 16/52] spike_3                  A:success  B:success  C:success  D:success
+  [ 17/52] tremor_0                 A:collapse  B:success  C:success  D:success
+  [ 18/52] tremor_1                 A:collapse  B:success  C:success  D:success
+  [ 19/52] tremor_2                 A:collapse  B:success  C:success  D:success
+  [ 20/52] tremor_3                 A:collapse  B:success  C:success  D:success
+  [ 21/52] short_dropout_0          A:success  B:success  C:success  D:success
+  [ 22/52] short_dropout_1          A:success  B:success  C:success  D:success
+  [ 23/52] short_dropout_2          A:success  B:success  C:success  D:success
+  [ 24/52] short_dropout_3          A:success  B:success  C:success  D:success
+  [ 25/52] long_dropout_0           A:success  B:rejected  C:rejected  D:rejected
+  [ 26/52] long_dropout_1           A:success  B:rejected  C:rejected  D:rejected
+  [ 27/52] long_dropout_2           A:success  B:rejected  C:rejected  D:rejected
+  [ 28/52] long_dropout_3           A:success  B:rejected  C:rejected  D:rejected
+  [ 29/52] nonmonotonic_time_0      A:collapse  B:rejected  C:rejected  D:rejected
+  [ 30/52] nonmonotonic_time_1      A:collapse  B:rejected  C:rejected  D:rejected
+  [ 31/52] nonmonotonic_time_2      A:collapse  B:rejected  C:rejected  D:rejected
+  [ 32/52] nonmonotonic_time_3      A:success  B:rejected  C:rejected  D:rejected
+  [ 33/52] acausal_gripper_0        A:success  B:rejected  C:rejected  D:rejected
+  [ 34/52] acausal_gripper_1        A:success  B:rejected  C:rejected  D:rejected
+  [ 35/52] acausal_gripper_2        A:success  B:rejected  C:rejected  D:rejected
+  [ 36/52] acausal_gripper_3        A:success  B:rejected  C:rejected  D:rejected
+  [ 37/52] gripper_nan_0            A:success  B:success  C:success  D:success
+  [ 38/52] gripper_nan_1            A:success  B:success  C:success  D:success
+  [ 39/52] gripper_nan_2            A:success  B:success  C:success  D:success
+  [ 40/52] gripper_nan_3            A:success  B:success  C:success  D:success
+  [ 41/52] gripper_out_of_range_0   A:success  B:rejected  C:rejected  D:rejected
+  [ 42/52] gripper_out_of_range_1   A:success  B:rejected  C:rejected  D:rejected
+  [ 43/52] gripper_out_of_range_2   A:success  B:rejected  C:rejected  D:rejected
+  [ 44/52] gripper_out_of_range_3   A:success  B:rejected  C:rejected  D:rejected
+  [ 45/52] overspeed_0              A:success  B:success  C:success  D:success
+  [ 46/52] overspeed_1              A:success  B:success  C:success  D:success
+  [ 47/52] overspeed_2              A:success  B:success  C:success  D:success
+  [ 48/52] overspeed_3              A:success  B:success  C:success  D:success
+  [ 49/52] out_of_reach_0           A:safe_fail  B:safe_fail  C:success  D:success
+  [ 50/52] out_of_reach_1           A:safe_fail  B:safe_fail  C:success  D:success
+  [ 51/52] out_of_reach_2           A:safe_fail  B:safe_fail  C:success  D:success
+  [ 52/52] out_of_reach_3           A:safe_fail  B:safe_fail  C:success  D:success
+done in 294s
+
+Outcome counts per condition (S success, X collapse, f safe-fail, - rejected)
+
+condition        n  succ  coll  safe  rej | succ%tot coll%tot succ%exe coll%exe abort cntct tcp_mm
+--------------------------------------------------------------------------------------------------
+A_raw           52    32    15     5    0 |    61.5%    28.8%    61.5%    28.8%     0    13   0.72
+B_filtered      52    28     0     4   20 |    53.8%     0.0%    87.5%     0.0%     0     0   0.09
+C_full          52    32     0     0   20 |    61.5%     0.0%   100.0%     0.0%     0     0   0.09
+D_full_abort    52    32     0     0   20 |    61.5%     0.0%   100.0%     0.0%     0     0   0.09
+
+Per fault type (one symbol per episode)
+
+fault                          A_raw    B_filtered        C_full  D_full_abort
+clean                           SSSS          SSSS          SSSS          SSSS
+slam_jump                       SXXS          SSSS          SSSS          SSSS
+slam_drift                      XXXf          ----          ----          ----
+spike                           XXXS          SSSS          SSSS          SSSS
+tremor                          XXXX          SSSS          SSSS          SSSS
+short_dropout                   SSSS          SSSS          SSSS          SSSS
+long_dropout                    SSSS          ----          ----          ----
+nonmonotonic_time               XXXS          ----          ----          ----
+acausal_gripper                 SSSS          ----          ----          ----
+gripper_nan                     SSSS          SSSS          SSSS          SSSS
+gripper_out_of_range            SSSS          ----          ----          ----
+overspeed                       SSSS          SSSS          SSSS          SSSS
+out_of_reach                    ffff          ffff          SSSS          SSSS

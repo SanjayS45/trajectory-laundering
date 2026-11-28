@@ -1,0 +1,170 @@
+[
+ {
+  "layer": 2,
+  "slot": 0,
+  "outcome": "collapse",
+  "risk": 0.8181818181818181,
+  "neighbour_mm": 24.8543569633782,
+  "tilt_deg": 23.615944669806908
+ },
+ {
+  "layer": 2,
+  "slot": 1,
+  "outcome": "success",
+  "risk": -0.6818181818181819,
+  "neighbour_mm": 3.399704548953096,
+  "tilt_deg": 0.2653968629503146
+ },
+ {
+  "layer": 2,
+  "slot": 2,
+  "outcome": "collapse",
+  "risk": 0.8181818181818181,
+  "neighbour_mm": 23.52832329144435,
+  "tilt_deg": 22.321337734816353
+ },
+ {
+  "layer": 3,
+  "slot": 0,
+  "outcome": "collapse",
+  "risk": 0.7272727272727273,
+  "neighbour_mm": 24.611871595551353,
+  "tilt_deg": 22.757633403512163
+ },
+ {
+  "layer": 3,
+  "slot": 1,
+  "outcome": "success",
+  "risk": -0.7727272727272727,
+  "neighbour_mm": 4.399486556475636,
+  "tilt_deg": 0.5285979783049498
+ },
+ {
+  "layer": 3,
+  "slot": 2,
+  "outcome": "collapse",
+  "risk": 0.7272727272727273,
+  "neighbour_mm": 24.503861641759322,
+  "tilt_deg": 23.01218299837985
+ },
+ {
+  "layer": 4,
+  "slot": 0,
+  "outcome": "collapse",
+  "risk": 0.6363636363636364,
+  "neighbour_mm": 22.998670680794994,
+  "tilt_deg": 22.01738000922574
+ },
+ {
+  "layer": 4,
+  "slot": 1,
+  "outcome": "success",
+  "risk": -0.8636363636363636,
+  "neighbour_mm": 3.7586728872478283,
+  "tilt_deg": 0.30596206354999217
+ },
+ {
+  "layer": 4,
+  "slot": 2,
+  "outcome": "collapse",
+  "risk": 0.6363636363636364,
+  "neighbour_mm": 24.54622327255688,
+  "tilt_deg": 23.57367242950077
+ },
+ {
+  "layer": 5,
+  "slot": 0,
+  "outcome": "collapse",
+  "risk": 0.5454545454545454,
+  "neighbour_mm": 23.456355814320485,
+  "tilt_deg": 22.60464206629463
+ },
+ {
+  "layer": 5,
+  "slot": 1,
+  "outcome": "success",
+  "risk": -0.9545454545454546,
+  "neighbour_mm": 2.7203955474341406,
+  "tilt_deg": 0.34503717419866553
+ },
+ {
+  "layer": 5,
+  "slot": 2,
+  "outcome": "collapse",
+  "risk": 0.5454545454545454,
+  "neighbour_mm": 22.027667654565253,
+  "tilt_deg": 21.533373463845123
+ },
+ {
+  "layer": 6,
+  "slot": 0,
+  "outcome": "collapse",
+  "risk": 0.4545454545454546,
+  "neighbour_mm": 22.52751653687444,
+  "tilt_deg": 21.804694209088268
+ },
+ {
+  "layer": 6,
+  "slot": 1,
+  "outcome": "success",
+  "risk": -1.0454545454545454,
+  "neighbour_mm": 3.9232826184642966,
+  "tilt_deg": 0.39075421214785283
+ },
+ {
+  "layer": 6,
+  "slot": 2,
+  "outcome": "collapse",
+  "risk": 0.4545454545454546,
+  "neighbour_mm": 20.4040853694521,
+  "tilt_deg": 19.876504897466322
+ },
+ {
+  "layer": 7,
+  "slot": 0,
+  "outcome": "collapse",
+  "risk": 0.36363636363636365,
+  "neighbour_mm": 19.98399878052008,
+  "tilt_deg": 20.093091305644897
+ },
+ {
+  "layer": 7,
+  "slot": 1,
+  "outcome": "success",
+  "risk": -1.1363636363636362,
+  "neighbour_mm": 2.3686750939496637,
+  "tilt_deg": 0.25459101465857714
+ },
+ {
+  "layer": 7,
+  "slot": 2,
+  "outcome": "collapse",
+  "risk": 0.36363636363636365,
+  "neighbour_mm": 20.256972586376964,
+  "tilt_deg": 20.61522135091026
+ },
+ {
+  "layer": 8,
+  "slot": 0,
+  "outcome": "collapse",
+  "risk": 0.2727272727272727,
+  "neighbour_mm": 21.71500038505181,
+  "tilt_deg": 21.85286985350963
+ },
+ {
+  "layer": 8,
+  "slot": 1,
+  "outcome": "success",
+  "risk": -1.2272727272727273,
+  "neighbour_mm": 2.753613621486246,
+  "tilt_deg": 0.18898727914757707
+ },
+ {
+  "layer": 8,
+  "slot": 2,
+  "outcome": "collapse",
+  "risk": 0.2727272727272727,
+  "neighbour_mm": 20.472583877570553,
+  "tilt_deg": 21.078898675203046
+ }
+]

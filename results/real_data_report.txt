@@ -1,0 +1,10 @@
+Real GenRobot recordings: 5
+
+file                                     rig               sec    Hz drop  vmax    gate    bucket  retarget  cond  gate reasons -> repairs
+das_sample.mcap                          data_collector   14.6  30.0    0  0.74  REPAIR  REPAIRED   OK 1.00  19.3  timestamp_rate -> resample_uniform_clock
+ego_fold_clothes_0.mcap                  das_ego          29.9  30.0    0  0.50    PASS    ACCEPT   OK 1.00  19.6  - -> -
+ego_fold_pants.mcap                      das_ego          30.1  30.0    0  0.29  REPAIR  REPAIRED   OK 1.00   8.3  continuity_rot -> trim_boundary
+ego_organize_plates_and_bowls.mcap       das_ego          31.5  30.0    0  0.49    PASS    ACCEPT   OK 1.00  21.3  - -> -
+ego_organize_utensils.mcap               das_ego          28.1  30.0    0  0.30    PASS    ACCEPT   OK 1.00   8.4  - -> -
+
+retargeted to a fully feasible UR5 trajectory: 5/5

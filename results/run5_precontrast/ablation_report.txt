@@ -1,0 +1,26 @@
+Outcome counts per condition (S success, X collapse, f safe-fail, - rejected)
+
+condition        n  succ  coll  safe  rej | succ%tot coll%tot succ%exe coll%exe abort cntct tcp_mm
+--------------------------------------------------------------------------------------------------
+A_raw           78    53    17     8    0 |    67.9%    21.8%    67.9%    21.8%     0    18   0.70
+A2_raw_abort    78    51    12    15    0 |    65.4%    15.4%    65.4%    15.4%    21    17   0.74
+B_filtered      78    42     0     6   30 |    53.8%     0.0%    87.5%     0.0%     0     0   0.09
+C_full          78    48     0     0   30 |    61.5%     0.0%   100.0%     0.0%     0     0   0.09
+D_full_abort    78    48     0     0   30 |    61.5%     0.0%   100.0%     0.0%     1     0   0.09
+
+Per fault type (one symbol per episode)
+
+fault                          A_raw  A2_raw_abort    B_filtered        C_full  D_full_abort
+clean                         SSSSSS        SSSSSS        SSSSSS        SSSSSS        SSSSSS
+slam_jump                     XSXXXS        XSXXXS        SSSSSS        SSSSSS        SSSSSS
+slam_drift                    fXXXfX        fXfXfX        ------        ------        ------
+spike                         SSSSSX        SSSSSX        SSSSSS        SSSSSS        SSSSSS
+tremor                        XXXSXX        fffXff        SSSSSS        SSSSSS        SSSSSS
+short_dropout                 SSSSSS        SSSSSS        SSSSSS        SSSSSS        SSSSSS
+long_dropout                  SSSSSS        SSSSSS        ------        ------        ------
+nonmonotonic_time             SSXXSX        SSXXfX        ------        ------        ------
+acausal_gripper               SSSSSS        SSSSSS        ------        ------        ------
+gripper_nan                   SSSSSS        SSSSSS        SSSSSS        SSSSSS        SSSSSS
+gripper_out_of_range          SSSSSS        SSSSSS        ------        ------        ------
+overspeed                     SSSSSS        SSSSSS        SSSSSS        SSSSSS        SSSSSS
+out_of_reach                  ffffff        ffffff        ffffff        SSSSSS        SSSSSS

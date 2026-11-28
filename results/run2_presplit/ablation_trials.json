@@ -1,0 +1,7802 @@
+[
+ {
+  "episode_id": "clean_0",
+  "fault": "clean",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.81781775920101,
+  "neighbour_disp_mm": 2.9718830551849695,
+  "max_tilt_deg": 0.19543101110307187,
+  "max_track_err": 0.0032532386140283753,
+  "rms_tcp_err_mm": 0.38342081314638393,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_0",
+  "fault": "clean",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.81781775920101,
+  "neighbour_disp_mm": 2.9718830551849695,
+  "max_tilt_deg": 0.19543101110307187,
+  "max_track_err": 0.0032532386140283753,
+  "rms_tcp_err_mm": 0.38342081314638393,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_0",
+  "fault": "clean",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.21403359874864,
+  "neighbour_disp_mm": 3.38816166349834,
+  "max_tilt_deg": 0.2778325878324918,
+  "max_track_err": 0.0012496961391070815,
+  "rms_tcp_err_mm": 0.041095945273220094,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_0",
+  "fault": "clean",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.43827123655996,
+  "neighbour_disp_mm": 2.593631750741618,
+  "max_tilt_deg": 0.1815836459906897,
+  "max_track_err": 0.001251760305048366,
+  "rms_tcp_err_mm": 0.04107880720361312,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.239945498224388
+ },
+ {
+  "episode_id": "clean_0",
+  "fault": "clean",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.43827123655996,
+  "neighbour_disp_mm": 2.593631750741618,
+  "max_tilt_deg": 0.1815836459906897,
+  "max_track_err": 0.001251760305048366,
+  "rms_tcp_err_mm": 0.04107880720361312,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.239945498224388
+ },
+ {
+  "episode_id": "clean_1",
+  "fault": "clean",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.13458088596204,
+  "neighbour_disp_mm": 3.8840466807303775,
+  "max_tilt_deg": 0.372964680207998,
+  "max_track_err": 0.00325222538124037,
+  "rms_tcp_err_mm": 0.3777665497536574,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_1",
+  "fault": "clean",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.13458088596204,
+  "neighbour_disp_mm": 3.8840466807303775,
+  "max_tilt_deg": 0.372964680207998,
+  "max_track_err": 0.00325222538124037,
+  "rms_tcp_err_mm": 0.3777665497536574,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_1",
+  "fault": "clean",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.830166386469955,
+  "neighbour_disp_mm": 3.395371011603972,
+  "max_tilt_deg": 0.4742852405131302,
+  "max_track_err": 0.00102897326534368,
+  "rms_tcp_err_mm": 0.09283659990866108,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_1",
+  "fault": "clean",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.7796676928989,
+  "neighbour_disp_mm": 3.6823617954860577,
+  "max_tilt_deg": 0.42259435794174055,
+  "max_track_err": 0.0010287504454473684,
+  "rms_tcp_err_mm": 0.09295045602821626,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.218162411351855
+ },
+ {
+  "episode_id": "clean_1",
+  "fault": "clean",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.7796676928989,
+  "neighbour_disp_mm": 3.6823617954860577,
+  "max_tilt_deg": 0.42259435794174055,
+  "max_track_err": 0.0010287504454473684,
+  "rms_tcp_err_mm": 0.09295045602821626,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.218162411351855
+ },
+ {
+  "episode_id": "clean_2",
+  "fault": "clean",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.70738168930177,
+  "neighbour_disp_mm": 3.893613698570007,
+  "max_tilt_deg": 0.5560565413720976,
+  "max_track_err": 0.003677759114939505,
+  "rms_tcp_err_mm": 0.3609240824771698,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_2",
+  "fault": "clean",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.70738168930177,
+  "neighbour_disp_mm": 3.893613698570007,
+  "max_tilt_deg": 0.5560565413720976,
+  "max_track_err": 0.003677759114939505,
+  "rms_tcp_err_mm": 0.3609240824771698,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_2",
+  "fault": "clean",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.438373480515644,
+  "neighbour_disp_mm": 3.6221162373700575,
+  "max_tilt_deg": 0.3548161601386027,
+  "max_track_err": 0.0009889637435858134,
+  "rms_tcp_err_mm": 0.09264254092432572,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_2",
+  "fault": "clean",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.41944279058023,
+  "neighbour_disp_mm": 4.502029703424837,
+  "max_tilt_deg": 0.3597947861342725,
+  "max_track_err": 0.0009892643878470775,
+  "rms_tcp_err_mm": 0.09275912357019317,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.221834225621278
+ },
+ {
+  "episode_id": "clean_2",
+  "fault": "clean",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.41944279058023,
+  "neighbour_disp_mm": 4.502029703424837,
+  "max_tilt_deg": 0.3597947861342725,
+  "max_track_err": 0.0009892643878470775,
+  "rms_tcp_err_mm": 0.09275912357019317,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.221834225621278
+ },
+ {
+  "episode_id": "clean_3",
+  "fault": "clean",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.18375344066033,
+  "neighbour_disp_mm": 4.325924706627573,
+  "max_tilt_deg": 0.3635091332648201,
+  "max_track_err": 0.003457955153484682,
+  "rms_tcp_err_mm": 0.36742204227035763,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_3",
+  "fault": "clean",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.18375344066033,
+  "neighbour_disp_mm": 4.325924706627573,
+  "max_tilt_deg": 0.3635091332648201,
+  "max_track_err": 0.003457955153484682,
+  "rms_tcp_err_mm": 0.36742204227035763,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_3",
+  "fault": "clean",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.79491157366379,
+  "neighbour_disp_mm": 3.4330706522624563,
+  "max_tilt_deg": 0.35363267106790136,
+  "max_track_err": 0.0010277599506346435,
+  "rms_tcp_err_mm": 0.0922603601374713,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_3",
+  "fault": "clean",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.79757823257695,
+  "neighbour_disp_mm": 4.1791040565854205,
+  "max_tilt_deg": 0.5548529861301082,
+  "max_track_err": 0.0010284516146142897,
+  "rms_tcp_err_mm": 0.0923997221160171,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.215731436300116
+ },
+ {
+  "episode_id": "clean_3",
+  "fault": "clean",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.79757823257695,
+  "neighbour_disp_mm": 4.1791040565854205,
+  "max_tilt_deg": 0.5548529861301082,
+  "max_track_err": 0.0010284516146142897,
+  "rms_tcp_err_mm": 0.0923997221160171,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.215731436300116
+ },
+ {
+  "episode_id": "clean_4",
+  "fault": "clean",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.04894276093252,
+  "neighbour_disp_mm": 3.383578854529591,
+  "max_tilt_deg": 0.13610901158322888,
+  "max_track_err": 0.003023876203129161,
+  "rms_tcp_err_mm": 0.38933114119088486,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_4",
+  "fault": "clean",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.04894276093252,
+  "neighbour_disp_mm": 3.383578854529591,
+  "max_tilt_deg": 0.13610901158322888,
+  "max_track_err": 0.003023876203129161,
+  "rms_tcp_err_mm": 0.38933114119088486,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_4",
+  "fault": "clean",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.421573355548304,
+  "neighbour_disp_mm": 3.676358603713176,
+  "max_tilt_deg": 0.17298895561780672,
+  "max_track_err": 0.0012563404408980627,
+  "rms_tcp_err_mm": 0.04109550722409866,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_4",
+  "fault": "clean",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.470307561073504,
+  "neighbour_disp_mm": 4.662388481386523,
+  "max_tilt_deg": 0.5008415388150178,
+  "max_track_err": 0.0012547706478833742,
+  "rms_tcp_err_mm": 0.04101138112155044,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.221804443529503
+ },
+ {
+  "episode_id": "clean_4",
+  "fault": "clean",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.470307561073504,
+  "neighbour_disp_mm": 4.662388481386523,
+  "max_tilt_deg": 0.5008415388150178,
+  "max_track_err": 0.0012547706478833742,
+  "rms_tcp_err_mm": 0.04101138112155044,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.221804443529503
+ },
+ {
+  "episode_id": "clean_5",
+  "fault": "clean",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.48780122968928,
+  "neighbour_disp_mm": 2.935194999854937,
+  "max_tilt_deg": 0.3676571787599116,
+  "max_track_err": 0.003120096844422049,
+  "rms_tcp_err_mm": 0.3599913995290609,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_5",
+  "fault": "clean",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.48780122968928,
+  "neighbour_disp_mm": 2.935194999854937,
+  "max_tilt_deg": 0.3676571787599116,
+  "max_track_err": 0.003120096844422049,
+  "rms_tcp_err_mm": 0.3599913995290609,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_5",
+  "fault": "clean",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.19882076467803,
+  "neighbour_disp_mm": 2.472173965861581,
+  "max_tilt_deg": 0.1619322238213309,
+  "max_track_err": 0.0010259017121660996,
+  "rms_tcp_err_mm": 0.09316491360344988,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "clean_5",
+  "fault": "clean",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.19307301748426,
+  "neighbour_disp_mm": 2.5286244832265043,
+  "max_tilt_deg": 0.33655069110272323,
+  "max_track_err": 0.0010258669722897906,
+  "rms_tcp_err_mm": 0.0932210233718425,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.223505617989394
+ },
+ {
+  "episode_id": "clean_5",
+  "fault": "clean",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.19307301748426,
+  "neighbour_disp_mm": 2.5286244832265043,
+  "max_tilt_deg": 0.33655069110272323,
+  "max_track_err": 0.0010258669722897906,
+  "rms_tcp_err_mm": 0.0932210233718425,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.223505617989394
+ },
+ {
+  "episode_id": "slam_jump_0",
+  "fault": "slam_jump",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 161.34645492396055,
+  "neighbour_disp_mm": 369.8185716131565,
+  "max_tilt_deg": 179.99744346024477,
+  "max_track_err": 0.009792422603104978,
+  "rms_tcp_err_mm": 1.3538185774547642,
+  "unintended_contacts": 1,
+  "aborted": false,
+  "max_rate_lag": 0.02281216729942992,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_0",
+  "fault": "slam_jump",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 147.58453488920932,
+  "neighbour_disp_mm": 369.76306511339146,
+  "max_tilt_deg": 179.99896053488087,
+  "max_track_err": 0.010545280819916236,
+  "rms_tcp_err_mm": 1.868947578955466,
+  "unintended_contacts": 1,
+  "aborted": true,
+  "max_rate_lag": 0.02281216729942992,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_0",
+  "fault": "slam_jump",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.22261526262302,
+  "neighbour_disp_mm": 2.8855906772367748,
+  "max_tilt_deg": 0.1275161031299694,
+  "max_track_err": 0.0010147334394237095,
+  "rms_tcp_err_mm": 0.09230193483825766,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_0",
+  "fault": "slam_jump",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.2676388884615,
+  "neighbour_disp_mm": 2.8278295284402257,
+  "max_tilt_deg": 0.20555107215232737,
+  "max_track_err": 0.001014777467179817,
+  "rms_tcp_err_mm": 0.09213914464307263,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.204467608500684
+ },
+ {
+  "episode_id": "slam_jump_0",
+  "fault": "slam_jump",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.2676388884615,
+  "neighbour_disp_mm": 2.8278295284402257,
+  "max_tilt_deg": 0.20555107215232737,
+  "max_track_err": 0.001014777467179817,
+  "rms_tcp_err_mm": 0.09213914464307263,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.204467608500684
+ },
+ {
+  "episode_id": "slam_jump_1",
+  "fault": "slam_jump",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.1128754680129,
+  "neighbour_disp_mm": 3.4969785675029486,
+  "max_tilt_deg": 0.3662478893535877,
+  "max_track_err": 0.04236054948166146,
+  "rms_tcp_err_mm": 2.6079301969976987,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.08242166644497351,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_1",
+  "fault": "slam_jump",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.1128754680129,
+  "neighbour_disp_mm": 3.4969785675029486,
+  "max_tilt_deg": 0.3662478893535877,
+  "max_track_err": 0.04236054948166146,
+  "rms_tcp_err_mm": 2.6079301969976987,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.08242166644497351,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_1",
+  "fault": "slam_jump",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.862294053139905,
+  "neighbour_disp_mm": 4.183000726028128,
+  "max_tilt_deg": 0.34896528733580523,
+  "max_track_err": 0.0012419248031969587,
+  "rms_tcp_err_mm": 0.04192403298175771,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_1",
+  "fault": "slam_jump",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.693078020056504,
+  "neighbour_disp_mm": 3.7550112957726403,
+  "max_tilt_deg": 0.21544787058347278,
+  "max_track_err": 0.0012425200275070214,
+  "rms_tcp_err_mm": 0.04174194263047771,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.224797682379865
+ },
+ {
+  "episode_id": "slam_jump_1",
+  "fault": "slam_jump",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.693078020056504,
+  "neighbour_disp_mm": 3.7550112957726403,
+  "max_tilt_deg": 0.21544787058347278,
+  "max_track_err": 0.0012425200275070214,
+  "rms_tcp_err_mm": 0.04174194263047771,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.224797682379865
+ },
+ {
+  "episode_id": "slam_jump_2",
+  "fault": "slam_jump",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 43.491767408318715,
+  "neighbour_disp_mm": 586.3130598802412,
+  "max_tilt_deg": 179.99932245650908,
+  "max_track_err": 0.025166774101470724,
+  "rms_tcp_err_mm": 1.4519039222226868,
+  "unintended_contacts": 61,
+  "aborted": false,
+  "max_rate_lag": 0.09144834535762913,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_2",
+  "fault": "slam_jump",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 43.354063909564324,
+  "neighbour_disp_mm": 277.55548268173237,
+  "max_tilt_deg": 110.86772212162003,
+  "max_track_err": 0.013622042746175067,
+  "rms_tcp_err_mm": 1.06686604706255,
+  "unintended_contacts": 2,
+  "aborted": true,
+  "max_rate_lag": 0.08455861372426399,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_2",
+  "fault": "slam_jump",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.76062593295932,
+  "neighbour_disp_mm": 3.529151011883794,
+  "max_tilt_deg": 0.17050013146620546,
+  "max_track_err": 0.0010425070874010567,
+  "rms_tcp_err_mm": 0.09287318128104279,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_2",
+  "fault": "slam_jump",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.66319861203105,
+  "neighbour_disp_mm": 3.3757136137024277,
+  "max_tilt_deg": 0.43294920624841965,
+  "max_track_err": 0.001042563541848729,
+  "rms_tcp_err_mm": 0.09270458794273505,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.230460541136443
+ },
+ {
+  "episode_id": "slam_jump_2",
+  "fault": "slam_jump",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.66319861203105,
+  "neighbour_disp_mm": 3.3757136137024277,
+  "max_tilt_deg": 0.43294920624841965,
+  "max_track_err": 0.001042563541848729,
+  "rms_tcp_err_mm": 0.09270458794273505,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.230460541136443
+ },
+ {
+  "episode_id": "slam_jump_3",
+  "fault": "slam_jump",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 142.88594036633327,
+  "neighbour_disp_mm": 419.95864916643933,
+  "max_tilt_deg": 179.99985772943853,
+  "max_track_err": 0.03029322623080355,
+  "rms_tcp_err_mm": 2.928992550351746,
+  "unintended_contacts": 9,
+  "aborted": false,
+  "max_rate_lag": 0.07366462046195266,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_3",
+  "fault": "slam_jump",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 125.34763046383746,
+  "neighbour_disp_mm": 406.0049833222171,
+  "max_tilt_deg": 179.9996577528241,
+  "max_track_err": 0.01162749131171359,
+  "rms_tcp_err_mm": 1.35628041138184,
+  "unintended_contacts": 122,
+  "aborted": true,
+  "max_rate_lag": 0.0718178516644985,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_3",
+  "fault": "slam_jump",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.092551320139115,
+  "neighbour_disp_mm": 3.0488678849235895,
+  "max_tilt_deg": 0.5739463002131082,
+  "max_track_err": 0.0012815869493976173,
+  "rms_tcp_err_mm": 0.04161522290150039,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_3",
+  "fault": "slam_jump",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.2092254184937,
+  "neighbour_disp_mm": 3.0081430098281063,
+  "max_tilt_deg": 0.5318872274325421,
+  "max_track_err": 0.0012821192508629675,
+  "rms_tcp_err_mm": 0.04149067397404763,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.22204582686579
+ },
+ {
+  "episode_id": "slam_jump_3",
+  "fault": "slam_jump",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.2092254184937,
+  "neighbour_disp_mm": 3.0081430098281063,
+  "max_tilt_deg": 0.5318872274325421,
+  "max_track_err": 0.0012821192508629675,
+  "rms_tcp_err_mm": 0.04149067397404763,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.22204582686579
+ },
+ {
+  "episode_id": "slam_jump_4",
+  "fault": "slam_jump",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 41.93901996245375,
+  "neighbour_disp_mm": 583.6694311025304,
+  "max_tilt_deg": 179.99964380137823,
+  "max_track_err": 0.019181392546999465,
+  "rms_tcp_err_mm": 1.3851693278935158,
+  "unintended_contacts": 8,
+  "aborted": false,
+  "max_rate_lag": 0.06876625966290406,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_4",
+  "fault": "slam_jump",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 83.8020697447448,
+  "neighbour_disp_mm": 480.8985393457574,
+  "max_tilt_deg": 179.9997030708311,
+  "max_track_err": 0.020005178905906362,
+  "rms_tcp_err_mm": 1.1558143171607635,
+  "unintended_contacts": 7,
+  "aborted": true,
+  "max_rate_lag": 0.05072493171349157,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_4",
+  "fault": "slam_jump",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.76784771316866,
+  "neighbour_disp_mm": 3.019308496216418,
+  "max_tilt_deg": 0.20215435782524466,
+  "max_track_err": 0.00121988268678197,
+  "rms_tcp_err_mm": 0.041697050800675456,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_4",
+  "fault": "slam_jump",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.634218853380034,
+  "neighbour_disp_mm": 3.6126924810808094,
+  "max_tilt_deg": 0.4864072155714206,
+  "max_track_err": 0.001220058374796995,
+  "rms_tcp_err_mm": 0.04164928905182524,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.222882056402026
+ },
+ {
+  "episode_id": "slam_jump_4",
+  "fault": "slam_jump",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.634218853380034,
+  "neighbour_disp_mm": 3.6126924810808094,
+  "max_tilt_deg": 0.4864072155714206,
+  "max_track_err": 0.001220058374796995,
+  "rms_tcp_err_mm": 0.04164928905182524,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.222882056402026
+ },
+ {
+  "episode_id": "slam_jump_5",
+  "fault": "slam_jump",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.76450702503002,
+  "neighbour_disp_mm": 2.9690532413112285,
+  "max_tilt_deg": 0.3140663358095268,
+  "max_track_err": 0.02766921443614634,
+  "rms_tcp_err_mm": 1.543599840018908,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.09646464619876927,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_5",
+  "fault": "slam_jump",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.76450702503002,
+  "neighbour_disp_mm": 2.9690532413112285,
+  "max_tilt_deg": 0.3140663358095268,
+  "max_track_err": 0.02766921443614634,
+  "rms_tcp_err_mm": 1.543599840018908,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.09646464619876927,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_5",
+  "fault": "slam_jump",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.092098879651,
+  "neighbour_disp_mm": 2.622214355687898,
+  "max_tilt_deg": 0.3510929309528223,
+  "max_track_err": 0.0010397627698744971,
+  "rms_tcp_err_mm": 0.09195251723447637,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_jump_5",
+  "fault": "slam_jump",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.10308173551476,
+  "neighbour_disp_mm": 2.4902499474700446,
+  "max_tilt_deg": 0.22840587006034382,
+  "max_track_err": 0.0010396286457856618,
+  "rms_tcp_err_mm": 0.09172117221616008,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.222715982512295
+ },
+ {
+  "episode_id": "slam_jump_5",
+  "fault": "slam_jump",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.10308173551476,
+  "neighbour_disp_mm": 2.4902499474700446,
+  "max_tilt_deg": 0.22840587006034382,
+  "max_track_err": 0.0010396286457856618,
+  "rms_tcp_err_mm": 0.09172117221616008,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.222715982512295
+ },
+ {
+  "episode_id": "slam_drift_0",
+  "fault": "slam_drift",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 12.342161337257407,
+  "neighbour_disp_mm": 2.0451933086246217,
+  "max_tilt_deg": 0.3766399512227003,
+  "max_track_err": 0.04932664430514988,
+  "rms_tcp_err_mm": 3.4079968775876535,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.11649185183162736,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_drift_0",
+  "fault": "slam_drift",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 12.342161337257407,
+  "neighbour_disp_mm": 2.0451933086246217,
+  "max_tilt_deg": 0.3766399512227003,
+  "max_track_err": 0.04932664430514988,
+  "rms_tcp_err_mm": 3.4079968775876535,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.11649185183162736,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_drift_0",
+  "fault": "slam_drift",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_0",
+  "fault": "slam_drift",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_0",
+  "fault": "slam_drift",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_1",
+  "fault": "slam_drift",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 40.68044984462918,
+  "neighbour_disp_mm": 36.121087130507924,
+  "max_tilt_deg": 49.471281736456504,
+  "max_track_err": 0.017290658862857633,
+  "rms_tcp_err_mm": 1.5502438541252836,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.057063190550286524,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_drift_1",
+  "fault": "slam_drift",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 40.68498292691938,
+  "neighbour_disp_mm": 36.12318700363769,
+  "max_tilt_deg": 49.47503583651062,
+  "max_track_err": 0.015389473234187712,
+  "rms_tcp_err_mm": 1.491341228957611,
+  "unintended_contacts": 0,
+  "aborted": true,
+  "max_rate_lag": 0.057063190550286524,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_drift_1",
+  "fault": "slam_drift",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_1",
+  "fault": "slam_drift",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_1",
+  "fault": "slam_drift",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_2",
+  "fault": "slam_drift",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 12.636815764360364,
+  "neighbour_disp_mm": 48.86195526916664,
+  "max_tilt_deg": 18.428292433998738,
+  "max_track_err": 0.03014446558939099,
+  "rms_tcp_err_mm": 2.285122836106475,
+  "unintended_contacts": 164,
+  "aborted": false,
+  "max_rate_lag": 0.08248211889758261,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_drift_2",
+  "fault": "slam_drift",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 12.301318058241792,
+  "neighbour_disp_mm": 6.234416842277805,
+  "max_tilt_deg": 1.9213488942361727,
+  "max_track_err": 0.030420139870482643,
+  "rms_tcp_err_mm": 3.2597165861720185,
+  "unintended_contacts": 42,
+  "aborted": true,
+  "max_rate_lag": 0.08248211889758261,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_drift_2",
+  "fault": "slam_drift",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_2",
+  "fault": "slam_drift",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_2",
+  "fault": "slam_drift",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_3",
+  "fault": "slam_drift",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 176.50213970384144,
+  "neighbour_disp_mm": 385.3664919842286,
+  "max_tilt_deg": 179.99975950392064,
+  "max_track_err": 0.033620742391059055,
+  "rms_tcp_err_mm": 2.5055191840591315,
+  "unintended_contacts": 1402,
+  "aborted": false,
+  "max_rate_lag": 0.08553143935999352,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_drift_3",
+  "fault": "slam_drift",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 67.96253711494104,
+  "neighbour_disp_mm": 420.6711002733565,
+  "max_tilt_deg": 179.99976961079912,
+  "max_track_err": 0.0186319283246017,
+  "rms_tcp_err_mm": 1.7357649530837118,
+  "unintended_contacts": 6,
+  "aborted": true,
+  "max_rate_lag": 0.08553143935999352,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_drift_3",
+  "fault": "slam_drift",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_3",
+  "fault": "slam_drift",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_3",
+  "fault": "slam_drift",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_4",
+  "fault": "slam_drift",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 12.169334392144906,
+  "neighbour_disp_mm": 1.71707110611871,
+  "max_tilt_deg": 0.19654942801407946,
+  "max_track_err": 0.0350037625867492,
+  "rms_tcp_err_mm": 1.8879931117411533,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.13920334934669865,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_drift_4",
+  "fault": "slam_drift",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 12.169334392144906,
+  "neighbour_disp_mm": 1.71707110611871,
+  "max_tilt_deg": 0.19654942801407946,
+  "max_track_err": 0.0350037625867492,
+  "rms_tcp_err_mm": 1.8879931117411533,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.13920334934669865,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_drift_4",
+  "fault": "slam_drift",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_4",
+  "fault": "slam_drift",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_4",
+  "fault": "slam_drift",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_5",
+  "fault": "slam_drift",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": -391.9250148682486,
+  "neighbour_disp_mm": 518.2126592277261,
+  "max_tilt_deg": 179.9999790869021,
+  "max_track_err": 0.04967354282113723,
+  "rms_tcp_err_mm": 13.496165086499591,
+  "unintended_contacts": 494,
+  "aborted": false,
+  "max_rate_lag": 0.10533377166296953,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_drift_5",
+  "fault": "slam_drift",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 125.1133369706997,
+  "neighbour_disp_mm": 349.04306977787303,
+  "max_tilt_deg": 179.998770048458,
+  "max_track_err": 0.01688302453559798,
+  "rms_tcp_err_mm": 1.2805599867825659,
+  "unintended_contacts": 12,
+  "aborted": true,
+  "max_rate_lag": 0.0821318895408979,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "slam_drift_5",
+  "fault": "slam_drift",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_5",
+  "fault": "slam_drift",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "slam_drift_5",
+  "fault": "slam_drift",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "continuity_trans",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "spike_0",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.80119219522198,
+  "neighbour_disp_mm": 2.853976866513407,
+  "max_tilt_deg": 0.3192520590256028,
+  "max_track_err": 0.014394677701516922,
+  "rms_tcp_err_mm": 0.7585952815504637,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.004424268267238407,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_0",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.80119219522198,
+  "neighbour_disp_mm": 2.853976866513407,
+  "max_tilt_deg": 0.3192520590256028,
+  "max_track_err": 0.014394677701516922,
+  "rms_tcp_err_mm": 0.7585952815504637,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.004424268267238407,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_0",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.43588284294082,
+  "neighbour_disp_mm": 4.3006591121559685,
+  "max_tilt_deg": 0.24363544211217128,
+  "max_track_err": 0.001023537068628233,
+  "rms_tcp_err_mm": 0.09253651246039676,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_0",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.418136933823746,
+  "neighbour_disp_mm": 2.863821255020482,
+  "max_tilt_deg": 0.2186723632419854,
+  "max_track_err": 0.001025427378008592,
+  "rms_tcp_err_mm": 0.09242192195418206,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.219800909861414
+ },
+ {
+  "episode_id": "spike_0",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.418136933823746,
+  "neighbour_disp_mm": 2.863821255020482,
+  "max_tilt_deg": 0.2186723632419854,
+  "max_track_err": 0.001025427378008592,
+  "rms_tcp_err_mm": 0.09242192195418206,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.219800909861414
+ },
+ {
+  "episode_id": "spike_1",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 46.45631525960452,
+  "neighbour_disp_mm": 11.388807542731273,
+  "max_tilt_deg": 1.0470315762429283,
+  "max_track_err": 0.01782787161785726,
+  "rms_tcp_err_mm": 0.6669691483890446,
+  "unintended_contacts": 1,
+  "aborted": false,
+  "max_rate_lag": 0.043042473043067186,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_1",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 46.471245910492954,
+  "neighbour_disp_mm": 11.39197317095373,
+  "max_tilt_deg": 1.038632834119873,
+  "max_track_err": 0.01782787161785726,
+  "rms_tcp_err_mm": 0.7409675076488735,
+  "unintended_contacts": 1,
+  "aborted": true,
+  "max_rate_lag": 0.043042473043067186,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_1",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.58965693195295,
+  "neighbour_disp_mm": 3.5367955960809723,
+  "max_tilt_deg": 0.3277719487984469,
+  "max_track_err": 0.001015835334038817,
+  "rms_tcp_err_mm": 0.09230852978722322,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_1",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.53778950662714,
+  "neighbour_disp_mm": 3.255888280609669,
+  "max_tilt_deg": 0.4241434623391319,
+  "max_track_err": 0.0010138436840960718,
+  "rms_tcp_err_mm": 0.09237627411562586,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.209980884658476
+ },
+ {
+  "episode_id": "spike_1",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.53778950662714,
+  "neighbour_disp_mm": 3.255888280609669,
+  "max_tilt_deg": 0.4241434623391319,
+  "max_track_err": 0.0010138436840960718,
+  "rms_tcp_err_mm": 0.09237627411562586,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.209980884658476
+ },
+ {
+  "episode_id": "spike_2",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.87835075789722,
+  "neighbour_disp_mm": 3.576028844756145,
+  "max_tilt_deg": 0.265678010053221,
+  "max_track_err": 0.01878125740122094,
+  "rms_tcp_err_mm": 0.7327218318528861,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.029261208286683216,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_2",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.87835075789722,
+  "neighbour_disp_mm": 3.576028844756145,
+  "max_tilt_deg": 0.265678010053221,
+  "max_track_err": 0.01878125740122094,
+  "rms_tcp_err_mm": 0.7327218318528861,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.029261208286683216,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_2",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.419150192981526,
+  "neighbour_disp_mm": 3.345488037527696,
+  "max_tilt_deg": 0.3757692005998288,
+  "max_track_err": 0.0010294981154738148,
+  "rms_tcp_err_mm": 0.0927130451147515,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_2",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.44093599907987,
+  "neighbour_disp_mm": 4.389548188474457,
+  "max_tilt_deg": 0.15956218927142454,
+  "max_track_err": 0.0010304458019573248,
+  "rms_tcp_err_mm": 0.09244152571490862,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.238140364206558
+ },
+ {
+  "episode_id": "spike_2",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.44093599907987,
+  "neighbour_disp_mm": 4.389548188474457,
+  "max_tilt_deg": 0.15956218927142454,
+  "max_track_err": 0.0010304458019573248,
+  "rms_tcp_err_mm": 0.09244152571490862,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.238140364206558
+ },
+ {
+  "episode_id": "spike_3",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.862482073935325,
+  "neighbour_disp_mm": 2.2216149939232763,
+  "max_tilt_deg": 0.6654201423590711,
+  "max_track_err": 0.018207271721724205,
+  "rms_tcp_err_mm": 0.7557525861131691,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.03709249274402415,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_3",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.862482073935325,
+  "neighbour_disp_mm": 2.2216149939232763,
+  "max_tilt_deg": 0.6654201423590711,
+  "max_track_err": 0.018207271721724205,
+  "rms_tcp_err_mm": 0.7557525861131691,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.03709249274402415,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_3",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.613152689996994,
+  "neighbour_disp_mm": 3.7229451072306907,
+  "max_tilt_deg": 0.42736265297854364,
+  "max_track_err": 0.0010317059875732948,
+  "rms_tcp_err_mm": 0.09240644192005502,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_3",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.35114264661775,
+  "neighbour_disp_mm": 2.713875781502185,
+  "max_tilt_deg": 0.4722027785600451,
+  "max_track_err": 0.0010298599587742485,
+  "rms_tcp_err_mm": 0.09243923308331638,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.214992736436294
+ },
+ {
+  "episode_id": "spike_3",
+  "fault": "spike",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.35114264661775,
+  "neighbour_disp_mm": 2.713875781502185,
+  "max_tilt_deg": 0.4722027785600451,
+  "max_track_err": 0.0010298599587742485,
+  "rms_tcp_err_mm": 0.09243923308331638,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.214992736436294
+ },
+ {
+  "episode_id": "spike_4",
+  "fault": "spike",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.77654429011379,
+  "neighbour_disp_mm": 3.573103885785224,
+  "max_tilt_deg": 0.44971003011933613,
+  "max_track_err": 0.01864395198073443,
+  "rms_tcp_err_mm": 0.6679762006252238,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.03806539898100425,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_4",
+  "fault": "spike",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.77654429011379,
+  "neighbour_disp_mm": 3.573103885785224,
+  "max_tilt_deg": 0.44971003011933613,
+  "max_track_err": 0.01864395198073443,
+  "rms_tcp_err_mm": 0.6679762006252238,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.03806539898100425,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_4",
+  "fault": "spike",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.28290628576825,
+  "neighbour_disp_mm": 3.0320780391471938,
+  "max_tilt_deg": 0.36383260187509514,
+  "max_track_err": 0.0012851974251213427,
+  "rms_tcp_err_mm": 0.04143829349844782,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.217183666666667
+ },
+ {
+  "episode_id": "spike_4",
+  "fault": "spike",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.26953776729159,
+  "neighbour_disp_mm": 2.9871499253393354,
+  "max_tilt_deg": 0.36929586369809364,
+  "max_track_err": 0.0012859504940079258,
+  "rms_tcp_err_mm": 0.04142218811278954,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.230189394243741
+ },
+ {
+  "episode_id": "spike_4",
+  "fault": "spike",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.26953776729159,
+  "neighbour_disp_mm": 2.9871499253393354,
+  "max_tilt_deg": 0.36929586369809364,
+  "max_track_err": 0.0012859504940079258,
+  "rms_tcp_err_mm": 0.04142218811278954,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.230189394243741
+ },
+ {
+  "episode_id": "spike_5",
+  "fault": "spike",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 54.09318033092547,
+  "neighbour_disp_mm": 26.772533999880785,
+  "max_tilt_deg": 11.296786585110738,
+  "max_track_err": 0.017414965814845917,
+  "rms_tcp_err_mm": 0.7905726204432291,
+  "unintended_contacts": 10,
+  "aborted": false,
+  "max_rate_lag": 0.018082080843790482,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_5",
+  "fault": "spike",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 57.62224079909861,
+  "neighbour_disp_mm": 29.30641236376811,
+  "max_tilt_deg": 9.11014241714985,
+  "max_track_err": 0.020052587962386514,
+  "rms_tcp_err_mm": 1.0775639608512046,
+  "unintended_contacts": 14,
+  "aborted": true,
+  "max_rate_lag": 0.018124349894981018,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_5",
+  "fault": "spike",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.66622107494122,
+  "neighbour_disp_mm": 3.2434550673743923,
+  "max_tilt_deg": 0.18172908505273389,
+  "max_track_err": 0.0012642606739716733,
+  "rms_tcp_err_mm": 0.04110908894030444,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "spike_5",
+  "fault": "spike",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.27281803962391,
+  "neighbour_disp_mm": 3.3081204846213628,
+  "max_tilt_deg": 0.2001656880948608,
+  "max_track_err": 0.001264544718904137,
+  "rms_tcp_err_mm": 0.04112670919935606,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.213630726665267
+ },
+ {
+  "episode_id": "spike_5",
+  "fault": "spike",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.27281803962391,
+  "neighbour_disp_mm": 3.3081204846213628,
+  "max_tilt_deg": 0.2001656880948608,
+  "max_track_err": 0.001264544718904137,
+  "rms_tcp_err_mm": 0.04112670919935606,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.213630726665267
+ },
+ {
+  "episode_id": "tremor_0",
+  "fault": "tremor",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 46.89772083651533,
+  "neighbour_disp_mm": 51.747965349213445,
+  "max_tilt_deg": 49.09299603301766,
+  "max_track_err": 0.006760240848125987,
+  "rms_tcp_err_mm": 1.9380328692162523,
+  "unintended_contacts": 56,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "tremor_0",
+  "fault": "tremor",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 14.75350413988863,
+  "neighbour_disp_mm": 9.701526328980673,
+  "max_tilt_deg": 1.3950792072377018,
+  "max_track_err": 0.007448277960333094,
+  "rms_tcp_err_mm": 1.439343279564079,
+  "unintended_contacts": 11,
+  "aborted": true,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "tremor_0",
+  "fault": "tremor",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.17323777027426,
+  "neighbour_disp_mm": 2.930362434728382,
+  "max_tilt_deg": 0.27581892616446557,
+  "max_track_err": 0.001254152229450911,
+  "rms_tcp_err_mm": 0.04139806338342114,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.233851333333332
+ },
+ {
+  "episode_id": "tremor_0",
+  "fault": "tremor",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.529658807577974,
+  "neighbour_disp_mm": 3.3237189842215584,
+  "max_tilt_deg": 0.6303275728414955,
+  "max_track_err": 0.0012534179501300091,
+  "rms_tcp_err_mm": 0.042335332261468434,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.27673811757445
+ },
+ {
+  "episode_id": "tremor_0",
+  "fault": "tremor",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.529658807577974,
+  "neighbour_disp_mm": 3.3237189842215584,
+  "max_tilt_deg": 0.6303275728414955,
+  "max_track_err": 0.0012534179501300091,
+  "rms_tcp_err_mm": 0.042335332261468434,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.27673811757445
+ },
+ {
+  "episode_id": "tremor_1",
+  "fault": "tremor",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 44.08945031657329,
+  "neighbour_disp_mm": 20.009526134641945,
+  "max_tilt_deg": 6.084076728752962,
+  "max_track_err": 0.009065293046747747,
+  "rms_tcp_err_mm": 2.7802580710427742,
+  "unintended_contacts": 31,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "tremor_1",
+  "fault": "tremor",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 14.377858155798636,
+  "neighbour_disp_mm": 10.42482186169967,
+  "max_tilt_deg": 4.495312499992512,
+  "max_track_err": 0.0074560293501113595,
+  "rms_tcp_err_mm": 2.3017465421305694,
+  "unintended_contacts": 11,
+  "aborted": true,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "tremor_1",
+  "fault": "tremor",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.30360136603655,
+  "neighbour_disp_mm": 3.2655733491759458,
+  "max_tilt_deg": 0.21206497699420668,
+  "max_track_err": 0.0010260859539409362,
+  "rms_tcp_err_mm": 0.09321567425853389,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.217183666666667
+ },
+ {
+  "episode_id": "tremor_1",
+  "fault": "tremor",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.38001173751682,
+  "neighbour_disp_mm": 3.851710002983852,
+  "max_tilt_deg": 0.2968301697571678,
+  "max_track_err": 0.0010267840076204626,
+  "rms_tcp_err_mm": 0.09346637312254445,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.246704534297205
+ },
+ {
+  "episode_id": "tremor_1",
+  "fault": "tremor",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.38001173751682,
+  "neighbour_disp_mm": 3.851710002983852,
+  "max_tilt_deg": 0.2968301697571678,
+  "max_track_err": 0.0010267840076204626,
+  "rms_tcp_err_mm": 0.09346637312254445,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.246704534297205
+ },
+ {
+  "episode_id": "tremor_2",
+  "fault": "tremor",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 46.13645447051436,
+  "neighbour_disp_mm": 276.2318682482892,
+  "max_tilt_deg": 179.99986140700003,
+  "max_track_err": 0.007979686802495944,
+  "rms_tcp_err_mm": 2.5078820343841555,
+  "unintended_contacts": 29,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "tremor_2",
+  "fault": "tremor",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 12.341511693076836,
+  "neighbour_disp_mm": 10.212653655389113,
+  "max_tilt_deg": 3.3357693232262045,
+  "max_track_err": 0.007805450619863485,
+  "rms_tcp_err_mm": 1.6587518640888252,
+  "unintended_contacts": 3,
+  "aborted": true,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "tremor_2",
+  "fault": "tremor",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.42480574509358,
+  "neighbour_disp_mm": 2.587378920284647,
+  "max_tilt_deg": 0.2019283304725739,
+  "max_track_err": 0.0010345274195378007,
+  "rms_tcp_err_mm": 0.09541846576898554,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.233851333333332
+ },
+ {
+  "episode_id": "tremor_2",
+  "fault": "tremor",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.420651414094166,
+  "neighbour_disp_mm": 3.3671553378966967,
+  "max_tilt_deg": 0.12867597012969242,
+  "max_track_err": 0.0010344051477185756,
+  "rms_tcp_err_mm": 0.09477888495585228,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.285297567140422
+ },
+ {
+  "episode_id": "tremor_2",
+  "fault": "tremor",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.420651414094166,
+  "neighbour_disp_mm": 3.3671553378966967,
+  "max_tilt_deg": 0.12867597012969242,
+  "max_track_err": 0.0010344051477185756,
+  "rms_tcp_err_mm": 0.09477888495585228,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.285297567140422
+ },
+ {
+  "episode_id": "tremor_3",
+  "fault": "tremor",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 43.325993211703505,
+  "neighbour_disp_mm": 9.915348087923443,
+  "max_tilt_deg": 8.82300377072457,
+  "max_track_err": 0.014329801025100508,
+  "rms_tcp_err_mm": 2.814071745940137,
+  "unintended_contacts": 32,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "tremor_3",
+  "fault": "tremor",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 23.36620415241413,
+  "neighbour_disp_mm": 14.540702207371096,
+  "max_tilt_deg": 7.921340120052893,
+  "max_track_err": 0.014329801025100508,
+  "rms_tcp_err_mm": 2.8636794002719133,
+  "unintended_contacts": 12,
+  "aborted": true,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "tremor_3",
+  "fault": "tremor",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.53057761331318,
+  "neighbour_disp_mm": 3.604506807965249,
+  "max_tilt_deg": 0.2007611541403496,
+  "max_track_err": 0.0010147827751636473,
+  "rms_tcp_err_mm": 0.09198003683012707,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.217183666666667
+ },
+ {
+  "episode_id": "tremor_3",
+  "fault": "tremor",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.35815644673111,
+  "neighbour_disp_mm": 3.641910882593623,
+  "max_tilt_deg": 0.3343112453404149,
+  "max_track_err": 0.00101560073157958,
+  "rms_tcp_err_mm": 0.09201063046094236,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.264446884446711
+ },
+ {
+  "episode_id": "tremor_3",
+  "fault": "tremor",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.35815644673111,
+  "neighbour_disp_mm": 3.641910882593623,
+  "max_tilt_deg": 0.3343112453404149,
+  "max_track_err": 0.00101560073157958,
+  "rms_tcp_err_mm": 0.09201063046094236,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.264446884446711
+ },
+ {
+  "episode_id": "tremor_4",
+  "fault": "tremor",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 118.96108763896365,
+  "neighbour_disp_mm": 514.5792139347756,
+  "max_tilt_deg": 179.9994524414724,
+  "max_track_err": 0.008395198996554942,
+  "rms_tcp_err_mm": 2.5361758877452742,
+  "unintended_contacts": 69,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "tremor_4",
+  "fault": "tremor",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 14.592686806038534,
+  "neighbour_disp_mm": 10.438061799750413,
+  "max_tilt_deg": 3.197246625606106,
+  "max_track_err": 0.00787543034769822,
+  "rms_tcp_err_mm": 1.9224821699268182,
+  "unintended_contacts": 15,
+  "aborted": true,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "tremor_4",
+  "fault": "tremor",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.77799174185994,
+  "neighbour_disp_mm": 3.6437705553196333,
+  "max_tilt_deg": 0.6365052227067121,
+  "max_track_err": 0.0010171086631975967,
+  "rms_tcp_err_mm": 0.0955698042222498,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.217183666666667
+ },
+ {
+  "episode_id": "tremor_4",
+  "fault": "tremor",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.53642412318351,
+  "neighbour_disp_mm": 3.7572949159452285,
+  "max_tilt_deg": 0.3683790600788557,
+  "max_track_err": 0.0010171754624845875,
+  "rms_tcp_err_mm": 0.0953339380124054,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.257347907340378
+ },
+ {
+  "episode_id": "tremor_4",
+  "fault": "tremor",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.53642412318351,
+  "neighbour_disp_mm": 3.7572949159452285,
+  "max_tilt_deg": 0.3683790600788557,
+  "max_track_err": 0.0010171754624845875,
+  "rms_tcp_err_mm": 0.0953339380124054,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.257347907340378
+ },
+ {
+  "episode_id": "tremor_5",
+  "fault": "tremor",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 47.4932090877664,
+  "neighbour_disp_mm": 54.26545539272368,
+  "max_tilt_deg": 50.948481887636625,
+  "max_track_err": 0.007065597435945814,
+  "rms_tcp_err_mm": 2.1387177519973233,
+  "unintended_contacts": 36,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "tremor_5",
+  "fault": "tremor",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 13.142300848754196,
+  "neighbour_disp_mm": 6.6347525056278505,
+  "max_tilt_deg": 3.0722138238483745,
+  "max_track_err": 0.006636969377823654,
+  "rms_tcp_err_mm": 1.4062709611578221,
+  "unintended_contacts": 7,
+  "aborted": true,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "tremor_5",
+  "fault": "tremor",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.28071484927927,
+  "neighbour_disp_mm": 3.641068647624266,
+  "max_tilt_deg": 0.46861463774881923,
+  "max_track_err": 0.0010246455901954388,
+  "rms_tcp_err_mm": 0.0954252596356544,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.233851333333332
+ },
+ {
+  "episode_id": "tremor_5",
+  "fault": "tremor",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.279519530007605,
+  "neighbour_disp_mm": 2.690141458108467,
+  "max_tilt_deg": 0.28839407437408987,
+  "max_track_err": 0.0010246350786189407,
+  "rms_tcp_err_mm": 0.09413904371945284,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.344626034181625
+ },
+ {
+  "episode_id": "tremor_5",
+  "fault": "tremor",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.279519530007605,
+  "neighbour_disp_mm": 2.690141458108467,
+  "max_tilt_deg": 0.28839407437408987,
+  "max_track_err": 0.0010246350786189407,
+  "rms_tcp_err_mm": 0.09413904371945284,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.344626034181625
+ },
+ {
+  "episode_id": "short_dropout_0",
+  "fault": "short_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.19143417842834,
+  "neighbour_disp_mm": 3.1968187641434196,
+  "max_tilt_deg": 0.3827490889628024,
+  "max_track_err": 0.003944308763763282,
+  "rms_tcp_err_mm": 0.39963347183392955,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.20051
+ },
+ {
+  "episode_id": "short_dropout_0",
+  "fault": "short_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.19143417842834,
+  "neighbour_disp_mm": 3.1968187641434196,
+  "max_tilt_deg": 0.3827490889628024,
+  "max_track_err": 0.003944308763763282,
+  "rms_tcp_err_mm": 0.39963347183392955,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.20051
+ },
+ {
+  "episode_id": "short_dropout_0",
+  "fault": "short_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.7747537249727,
+  "neighbour_disp_mm": 3.5800061858142445,
+  "max_tilt_deg": 0.29324474198238537,
+  "max_track_err": 0.0010194290900766845,
+  "rms_tcp_err_mm": 0.09249834886022822,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "short_dropout_0",
+  "fault": "short_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.789518617535535,
+  "neighbour_disp_mm": 4.330091039867122,
+  "max_tilt_deg": 0.7823958554805195,
+  "max_track_err": 0.0010179825396130493,
+  "rms_tcp_err_mm": 0.09251402751884179,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.226892636944543
+ },
+ {
+  "episode_id": "short_dropout_0",
+  "fault": "short_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.789518617535535,
+  "neighbour_disp_mm": 4.330091039867122,
+  "max_tilt_deg": 0.7823958554805195,
+  "max_track_err": 0.0010179825396130493,
+  "rms_tcp_err_mm": 0.09251402751884179,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.226892636944543
+ },
+ {
+  "episode_id": "short_dropout_1",
+  "fault": "short_dropout",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.99228327529812,
+  "neighbour_disp_mm": 2.7587081026509708,
+  "max_tilt_deg": 0.3429000832256766,
+  "max_track_err": 0.0043323211442269915,
+  "rms_tcp_err_mm": 0.37918199568596433,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.20051
+ },
+ {
+  "episode_id": "short_dropout_1",
+  "fault": "short_dropout",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.99228327529812,
+  "neighbour_disp_mm": 2.7587081026509708,
+  "max_tilt_deg": 0.3429000832256766,
+  "max_track_err": 0.0043323211442269915,
+  "rms_tcp_err_mm": 0.37918199568596433,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.20051
+ },
+ {
+  "episode_id": "short_dropout_1",
+  "fault": "short_dropout",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.26709006146066,
+  "neighbour_disp_mm": 2.8642360909798232,
+  "max_tilt_deg": 0.39227239774711997,
+  "max_track_err": 0.0010199135547981353,
+  "rms_tcp_err_mm": 0.09251868062098298,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "short_dropout_1",
+  "fault": "short_dropout",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.40054089913325,
+  "neighbour_disp_mm": 2.6052312140109,
+  "max_tilt_deg": 0.313752881889549,
+  "max_track_err": 0.0010192622642657412,
+  "rms_tcp_err_mm": 0.09267976850970665,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.207087072943887
+ },
+ {
+  "episode_id": "short_dropout_1",
+  "fault": "short_dropout",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.40054089913325,
+  "neighbour_disp_mm": 2.6052312140109,
+  "max_tilt_deg": 0.313752881889549,
+  "max_track_err": 0.0010192622642657412,
+  "rms_tcp_err_mm": 0.09267976850970665,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.207087072943887
+ },
+ {
+  "episode_id": "short_dropout_2",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.85365600341395,
+  "neighbour_disp_mm": 3.0374658182644083,
+  "max_tilt_deg": 0.2970161635644586,
+  "max_track_err": 0.0032006602888121627,
+  "rms_tcp_err_mm": 0.4080370006704075,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.20051
+ },
+ {
+  "episode_id": "short_dropout_2",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.85365600341395,
+  "neighbour_disp_mm": 3.0374658182644083,
+  "max_tilt_deg": 0.2970161635644586,
+  "max_track_err": 0.0032006602888121627,
+  "rms_tcp_err_mm": 0.4080370006704075,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.20051
+ },
+ {
+  "episode_id": "short_dropout_2",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.416407305246096,
+  "neighbour_disp_mm": 3.329138886120676,
+  "max_tilt_deg": 0.22568536156489052,
+  "max_track_err": 0.001258703323461452,
+  "rms_tcp_err_mm": 0.04067554602014842,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "short_dropout_2",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.376836653553184,
+  "neighbour_disp_mm": 2.7804930346003593,
+  "max_tilt_deg": 0.20448799419866984,
+  "max_track_err": 0.001255491039971357,
+  "rms_tcp_err_mm": 0.04087040730479817,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.208476076190749
+ },
+ {
+  "episode_id": "short_dropout_2",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.376836653553184,
+  "neighbour_disp_mm": 2.7804930346003593,
+  "max_tilt_deg": 0.20448799419866984,
+  "max_track_err": 0.001255491039971357,
+  "rms_tcp_err_mm": 0.04087040730479817,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.208476076190749
+ },
+ {
+  "episode_id": "short_dropout_3",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.89126774283869,
+  "neighbour_disp_mm": 2.6008266119270633,
+  "max_tilt_deg": 0.41492476164943853,
+  "max_track_err": 0.00418486770060289,
+  "rms_tcp_err_mm": 0.45238438922899005,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.20051
+ },
+ {
+  "episode_id": "short_dropout_3",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.89126774283869,
+  "neighbour_disp_mm": 2.6008266119270633,
+  "max_tilt_deg": 0.41492476164943853,
+  "max_track_err": 0.00418486770060289,
+  "rms_tcp_err_mm": 0.45238438922899005,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.20051
+ },
+ {
+  "episode_id": "short_dropout_3",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.534477322111904,
+  "neighbour_disp_mm": 4.057805534323101,
+  "max_tilt_deg": 0.5592671153118495,
+  "max_track_err": 0.0012526961819074867,
+  "rms_tcp_err_mm": 0.04106681813281741,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "short_dropout_3",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.56179289169171,
+  "neighbour_disp_mm": 3.110187665891538,
+  "max_tilt_deg": 0.30284798327590895,
+  "max_track_err": 0.0012533366533631352,
+  "rms_tcp_err_mm": 0.04122117754249828,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.235618031347018
+ },
+ {
+  "episode_id": "short_dropout_3",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.56179289169171,
+  "neighbour_disp_mm": 3.110187665891538,
+  "max_tilt_deg": 0.30284798327590895,
+  "max_track_err": 0.0012533366533631352,
+  "rms_tcp_err_mm": 0.04122117754249828,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.235618031347018
+ },
+ {
+  "episode_id": "short_dropout_4",
+  "fault": "short_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.11304574424921,
+  "neighbour_disp_mm": 3.380770777812283,
+  "max_tilt_deg": 0.6136378807836211,
+  "max_track_err": 0.003629347439140007,
+  "rms_tcp_err_mm": 0.37332918282321864,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.20051
+ },
+ {
+  "episode_id": "short_dropout_4",
+  "fault": "short_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.11304574424921,
+  "neighbour_disp_mm": 3.380770777812283,
+  "max_tilt_deg": 0.6136378807836211,
+  "max_track_err": 0.003629347439140007,
+  "rms_tcp_err_mm": 0.37332918282321864,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.20051
+ },
+ {
+  "episode_id": "short_dropout_4",
+  "fault": "short_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.85592332699616,
+  "neighbour_disp_mm": 2.429543712285655,
+  "max_tilt_deg": 0.2329510430181165,
+  "max_track_err": 0.0010473843886602552,
+  "rms_tcp_err_mm": 0.09237902626913255,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "short_dropout_4",
+  "fault": "short_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.832090373059145,
+  "neighbour_disp_mm": 3.0249446257011305,
+  "max_tilt_deg": 0.510379188942553,
+  "max_track_err": 0.0010485412012015694,
+  "rms_tcp_err_mm": 0.09258569484645918,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.205892494754828
+ },
+ {
+  "episode_id": "short_dropout_4",
+  "fault": "short_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.832090373059145,
+  "neighbour_disp_mm": 3.0249446257011305,
+  "max_tilt_deg": 0.510379188942553,
+  "max_track_err": 0.0010485412012015694,
+  "rms_tcp_err_mm": 0.09258569484645918,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.205892494754828
+ },
+ {
+  "episode_id": "short_dropout_5",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.818549042657025,
+  "neighbour_disp_mm": 3.5989961415286325,
+  "max_tilt_deg": 0.2536092056337142,
+  "max_track_err": 0.0032692960748355038,
+  "rms_tcp_err_mm": 0.4005773138961252,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.20051
+ },
+ {
+  "episode_id": "short_dropout_5",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.818549042657025,
+  "neighbour_disp_mm": 3.5989961415286325,
+  "max_tilt_deg": 0.2536092056337142,
+  "max_track_err": 0.0032692960748355038,
+  "rms_tcp_err_mm": 0.4005773138961252,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.20051
+ },
+ {
+  "episode_id": "short_dropout_5",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.37524514708812,
+  "neighbour_disp_mm": 3.4210994559228154,
+  "max_tilt_deg": 0.1262186323835531,
+  "max_track_err": 0.0012575039873261584,
+  "rms_tcp_err_mm": 0.04098047403450365,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "short_dropout_5",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.5613116254907,
+  "neighbour_disp_mm": 3.070845008333951,
+  "max_tilt_deg": 0.2818028723921207,
+  "max_track_err": 0.0012571394442320027,
+  "rms_tcp_err_mm": 0.04123106617219577,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.23585514138394
+ },
+ {
+  "episode_id": "short_dropout_5",
+  "fault": "short_dropout",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.5613116254907,
+  "neighbour_disp_mm": 3.070845008333951,
+  "max_tilt_deg": 0.2818028723921207,
+  "max_track_err": 0.0012571394442320027,
+  "rms_tcp_err_mm": 0.04123106617219577,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.23585514138394
+ },
+ {
+  "episode_id": "long_dropout_0",
+  "fault": "long_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.31817748003436,
+  "neighbour_disp_mm": 3.0912054152534347,
+  "max_tilt_deg": 0.5760328467143547,
+  "max_track_err": 0.004375122930646125,
+  "rms_tcp_err_mm": 0.9478331037398268,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200470999999999
+ },
+ {
+  "episode_id": "long_dropout_0",
+  "fault": "long_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.31817748003436,
+  "neighbour_disp_mm": 3.0912054152534347,
+  "max_tilt_deg": 0.5760328467143547,
+  "max_track_err": 0.004375122930646125,
+  "rms_tcp_err_mm": 0.9478331037398268,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200470999999999
+ },
+ {
+  "episode_id": "long_dropout_0",
+  "fault": "long_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_0",
+  "fault": "long_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_0",
+  "fault": "long_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_1",
+  "fault": "long_dropout",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.99162017853437,
+  "neighbour_disp_mm": 4.226060484624124,
+  "max_tilt_deg": 0.3877563500089476,
+  "max_track_err": 0.002882713268399284,
+  "rms_tcp_err_mm": 0.4929518226236203,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200470999999999
+ },
+ {
+  "episode_id": "long_dropout_1",
+  "fault": "long_dropout",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.99162017853437,
+  "neighbour_disp_mm": 4.226060484624124,
+  "max_tilt_deg": 0.3877563500089476,
+  "max_track_err": 0.002882713268399284,
+  "rms_tcp_err_mm": 0.4929518226236203,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200470999999999
+ },
+ {
+  "episode_id": "long_dropout_1",
+  "fault": "long_dropout",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_1",
+  "fault": "long_dropout",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_1",
+  "fault": "long_dropout",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_2",
+  "fault": "long_dropout",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.675887808136245,
+  "neighbour_disp_mm": 2.795595525079979,
+  "max_tilt_deg": 0.2638999345122219,
+  "max_track_err": 0.004725935031096196,
+  "rms_tcp_err_mm": 0.6703594889783162,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200470999999999
+ },
+ {
+  "episode_id": "long_dropout_2",
+  "fault": "long_dropout",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.675887808136245,
+  "neighbour_disp_mm": 2.795595525079979,
+  "max_tilt_deg": 0.2638999345122219,
+  "max_track_err": 0.004725935031096196,
+  "rms_tcp_err_mm": 0.6703594889783162,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200470999999999
+ },
+ {
+  "episode_id": "long_dropout_2",
+  "fault": "long_dropout",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_2",
+  "fault": "long_dropout",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_2",
+  "fault": "long_dropout",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_3",
+  "fault": "long_dropout",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.69483790178047,
+  "neighbour_disp_mm": 3.476390440828343,
+  "max_tilt_deg": 0.3494163287004784,
+  "max_track_err": 0.0038295549870541734,
+  "rms_tcp_err_mm": 0.5624645472881964,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200470999999999
+ },
+ {
+  "episode_id": "long_dropout_3",
+  "fault": "long_dropout",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.69483790178047,
+  "neighbour_disp_mm": 3.476390440828343,
+  "max_tilt_deg": 0.3494163287004784,
+  "max_track_err": 0.0038295549870541734,
+  "rms_tcp_err_mm": 0.5624645472881964,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200470999999999
+ },
+ {
+  "episode_id": "long_dropout_3",
+  "fault": "long_dropout",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_3",
+  "fault": "long_dropout",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_3",
+  "fault": "long_dropout",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_4",
+  "fault": "long_dropout",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.61283172607322,
+  "neighbour_disp_mm": 3.8640776473826812,
+  "max_tilt_deg": 0.6518364476851295,
+  "max_track_err": 0.007028554094109796,
+  "rms_tcp_err_mm": 0.899625576600037,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200470999999999
+ },
+ {
+  "episode_id": "long_dropout_4",
+  "fault": "long_dropout",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.61283172607322,
+  "neighbour_disp_mm": 3.8640776473826812,
+  "max_tilt_deg": 0.6518364476851295,
+  "max_track_err": 0.007028554094109796,
+  "rms_tcp_err_mm": 0.899625576600037,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200470999999999
+ },
+ {
+  "episode_id": "long_dropout_4",
+  "fault": "long_dropout",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_4",
+  "fault": "long_dropout",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_4",
+  "fault": "long_dropout",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_5",
+  "fault": "long_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 40.97373462298802,
+  "neighbour_disp_mm": 3.048963280598293,
+  "max_tilt_deg": 0.7778710648400317,
+  "max_track_err": 0.0040638500196410465,
+  "rms_tcp_err_mm": 0.640077440439604,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200470999999999
+ },
+ {
+  "episode_id": "long_dropout_5",
+  "fault": "long_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 40.97373462298802,
+  "neighbour_disp_mm": 3.048963280598293,
+  "max_tilt_deg": 0.7778710648400317,
+  "max_track_err": 0.0040638500196410465,
+  "rms_tcp_err_mm": 0.640077440439604,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200470999999999
+ },
+ {
+  "episode_id": "long_dropout_5",
+  "fault": "long_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_5",
+  "fault": "long_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "long_dropout_5",
+  "fault": "long_dropout",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "timestamp_gap",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_0",
+  "fault": "nonmonotonic_time",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.077304525835245,
+  "neighbour_disp_mm": 4.059889776610236,
+  "max_tilt_deg": 0.5624544355968322,
+  "max_track_err": 0.05593731171640881,
+  "rms_tcp_err_mm": 1.8414560659630264,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0023061181813186504,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "nonmonotonic_time_0",
+  "fault": "nonmonotonic_time",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.077304525835245,
+  "neighbour_disp_mm": 4.059889776610236,
+  "max_tilt_deg": 0.5624544355968322,
+  "max_track_err": 0.05593731171640881,
+  "rms_tcp_err_mm": 1.8414560659630264,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0023061181813186504,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "nonmonotonic_time_0",
+  "fault": "nonmonotonic_time",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_0",
+  "fault": "nonmonotonic_time",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_0",
+  "fault": "nonmonotonic_time",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_1",
+  "fault": "nonmonotonic_time",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.079842981132764,
+  "neighbour_disp_mm": 3.5107987637977685,
+  "max_tilt_deg": 0.4466051804768659,
+  "max_track_err": 0.0586546298319289,
+  "rms_tcp_err_mm": 3.5014762984455805,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "nonmonotonic_time_1",
+  "fault": "nonmonotonic_time",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.079842981132764,
+  "neighbour_disp_mm": 3.5107987637977685,
+  "max_tilt_deg": 0.4466051804768659,
+  "max_track_err": 0.0586546298319289,
+  "rms_tcp_err_mm": 3.5014762984455805,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "nonmonotonic_time_1",
+  "fault": "nonmonotonic_time",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_1",
+  "fault": "nonmonotonic_time",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_1",
+  "fault": "nonmonotonic_time",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_2",
+  "fault": "nonmonotonic_time",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 42.66600880539973,
+  "neighbour_disp_mm": 16.386884621857483,
+  "max_tilt_deg": 18.646442764484163,
+  "max_track_err": 0.0567166920051112,
+  "rms_tcp_err_mm": 2.093226436372371,
+  "unintended_contacts": 9,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "nonmonotonic_time_2",
+  "fault": "nonmonotonic_time",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 14.930255137343917,
+  "neighbour_disp_mm": 12.527412692193055,
+  "max_tilt_deg": 16.985975857624027,
+  "max_track_err": 0.04613902003758685,
+  "rms_tcp_err_mm": 1.404575241726267,
+  "unintended_contacts": 4,
+  "aborted": true,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "nonmonotonic_time_2",
+  "fault": "nonmonotonic_time",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_2",
+  "fault": "nonmonotonic_time",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_2",
+  "fault": "nonmonotonic_time",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_3",
+  "fault": "nonmonotonic_time",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 401.82588454141745,
+  "neighbour_disp_mm": 370.6119263575721,
+  "max_tilt_deg": 179.99998926823167,
+  "max_track_err": 0.057820838786584616,
+  "rms_tcp_err_mm": 2.2667368099203635,
+  "unintended_contacts": 8,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "nonmonotonic_time_3",
+  "fault": "nonmonotonic_time",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 348.3784254788587,
+  "neighbour_disp_mm": 412.5573388781336,
+  "max_tilt_deg": 179.99893558631868,
+  "max_track_err": 0.03094534790727055,
+  "rms_tcp_err_mm": 0.8838393981601612,
+  "unintended_contacts": 2,
+  "aborted": true,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "nonmonotonic_time_3",
+  "fault": "nonmonotonic_time",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_3",
+  "fault": "nonmonotonic_time",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_3",
+  "fault": "nonmonotonic_time",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_4",
+  "fault": "nonmonotonic_time",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.80851970251512,
+  "neighbour_disp_mm": 3.304137328514047,
+  "max_tilt_deg": 0.3457209156915403,
+  "max_track_err": 0.06036617521474019,
+  "rms_tcp_err_mm": 3.2156321326599095,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "nonmonotonic_time_4",
+  "fault": "nonmonotonic_time",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 12.14160406097862,
+  "neighbour_disp_mm": 2.126804906099532,
+  "max_tilt_deg": 0.19996520784523458,
+  "max_track_err": 0.06036617521474019,
+  "rms_tcp_err_mm": 3.741984234750806,
+  "unintended_contacts": 0,
+  "aborted": true,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "nonmonotonic_time_4",
+  "fault": "nonmonotonic_time",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_4",
+  "fault": "nonmonotonic_time",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_4",
+  "fault": "nonmonotonic_time",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_5",
+  "fault": "nonmonotonic_time",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 90.86307832470555,
+  "neighbour_disp_mm": 398.21311349213283,
+  "max_tilt_deg": 179.99932105506107,
+  "max_track_err": 0.058601783343817715,
+  "rms_tcp_err_mm": 3.0862546326951974,
+  "unintended_contacts": 6,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "nonmonotonic_time_5",
+  "fault": "nonmonotonic_time",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "collapse",
+  "reasons": "",
+  "target_disp_mm": 53.981010389322904,
+  "neighbour_disp_mm": 26.428584264159774,
+  "max_tilt_deg": 9.586463068254833,
+  "max_track_err": 0.04018426094224048,
+  "rms_tcp_err_mm": 1.7630835169729349,
+  "unintended_contacts": 0,
+  "aborted": true,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "nonmonotonic_time_5",
+  "fault": "nonmonotonic_time",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_5",
+  "fault": "nonmonotonic_time",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "nonmonotonic_time_5",
+  "fault": "nonmonotonic_time",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "timestamp_monotonic",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_0",
+  "fault": "acausal_gripper",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.52239427286948,
+  "neighbour_disp_mm": 4.24072494166242,
+  "max_tilt_deg": 0.4379920698454419,
+  "max_track_err": 0.003293674806101654,
+  "rms_tcp_err_mm": 0.3622644863724902,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "acausal_gripper_0",
+  "fault": "acausal_gripper",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.52239427286948,
+  "neighbour_disp_mm": 4.24072494166242,
+  "max_tilt_deg": 0.4379920698454419,
+  "max_track_err": 0.003293674806101654,
+  "rms_tcp_err_mm": 0.3622644863724902,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "acausal_gripper_0",
+  "fault": "acausal_gripper",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_0",
+  "fault": "acausal_gripper",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_0",
+  "fault": "acausal_gripper",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_1",
+  "fault": "acausal_gripper",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.5552496505206,
+  "neighbour_disp_mm": 3.2711027615266506,
+  "max_tilt_deg": 0.223040639821559,
+  "max_track_err": 0.002815481844895107,
+  "rms_tcp_err_mm": 0.37362854129651596,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "acausal_gripper_1",
+  "fault": "acausal_gripper",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.5552496505206,
+  "neighbour_disp_mm": 3.2711027615266506,
+  "max_tilt_deg": 0.223040639821559,
+  "max_track_err": 0.002815481844895107,
+  "rms_tcp_err_mm": 0.37362854129651596,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "acausal_gripper_1",
+  "fault": "acausal_gripper",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_1",
+  "fault": "acausal_gripper",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_1",
+  "fault": "acausal_gripper",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_2",
+  "fault": "acausal_gripper",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.64081424488442,
+  "neighbour_disp_mm": 3.5945658012454857,
+  "max_tilt_deg": 0.4367249198385856,
+  "max_track_err": 0.003377990201052228,
+  "rms_tcp_err_mm": 0.3666992717391284,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "acausal_gripper_2",
+  "fault": "acausal_gripper",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.64081424488442,
+  "neighbour_disp_mm": 3.5945658012454857,
+  "max_tilt_deg": 0.4367249198385856,
+  "max_track_err": 0.003377990201052228,
+  "rms_tcp_err_mm": 0.3666992717391284,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "acausal_gripper_2",
+  "fault": "acausal_gripper",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_2",
+  "fault": "acausal_gripper",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_2",
+  "fault": "acausal_gripper",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_3",
+  "fault": "acausal_gripper",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.44900771985971,
+  "neighbour_disp_mm": 3.921893380142422,
+  "max_tilt_deg": 0.5766646606421622,
+  "max_track_err": 0.0033736111550988213,
+  "rms_tcp_err_mm": 0.4018669153538128,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "acausal_gripper_3",
+  "fault": "acausal_gripper",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.44900771985971,
+  "neighbour_disp_mm": 3.921893380142422,
+  "max_tilt_deg": 0.5766646606421622,
+  "max_track_err": 0.0033736111550988213,
+  "rms_tcp_err_mm": 0.4018669153538128,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "acausal_gripper_3",
+  "fault": "acausal_gripper",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_3",
+  "fault": "acausal_gripper",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_3",
+  "fault": "acausal_gripper",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_4",
+  "fault": "acausal_gripper",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.61657837419119,
+  "neighbour_disp_mm": 3.240874890709895,
+  "max_tilt_deg": 0.25268831447403195,
+  "max_track_err": 0.0028288205046538284,
+  "rms_tcp_err_mm": 0.3779006040467705,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "acausal_gripper_4",
+  "fault": "acausal_gripper",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.61657837419119,
+  "neighbour_disp_mm": 3.240874890709895,
+  "max_tilt_deg": 0.25268831447403195,
+  "max_track_err": 0.0028288205046538284,
+  "rms_tcp_err_mm": 0.3779006040467705,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "acausal_gripper_4",
+  "fault": "acausal_gripper",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_4",
+  "fault": "acausal_gripper",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_4",
+  "fault": "acausal_gripper",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_5",
+  "fault": "acausal_gripper",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.148033101856534,
+  "neighbour_disp_mm": 2.840115561177644,
+  "max_tilt_deg": 0.35370837912326447,
+  "max_track_err": 0.003059206408770887,
+  "rms_tcp_err_mm": 0.36858123152218814,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "acausal_gripper_5",
+  "fault": "acausal_gripper",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.148033101856534,
+  "neighbour_disp_mm": 2.840115561177644,
+  "max_tilt_deg": 0.35370837912326447,
+  "max_track_err": 0.003059206408770887,
+  "rms_tcp_err_mm": 0.36858123152218814,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "acausal_gripper_5",
+  "fault": "acausal_gripper",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_5",
+  "fault": "acausal_gripper",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "acausal_gripper_5",
+  "fault": "acausal_gripper",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "causal_lag",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_nan_0",
+  "fault": "gripper_nan",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.25642776008775,
+  "neighbour_disp_mm": 3.8762141258556837,
+  "max_tilt_deg": 0.579777751157927,
+  "max_track_err": 0.003291296803368482,
+  "rms_tcp_err_mm": 0.3812437849426043,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_0",
+  "fault": "gripper_nan",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.25642776008775,
+  "neighbour_disp_mm": 3.8762141258556837,
+  "max_tilt_deg": 0.579777751157927,
+  "max_track_err": 0.003291296803368482,
+  "rms_tcp_err_mm": 0.3812437849426043,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_0",
+  "fault": "gripper_nan",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.48029376364115,
+  "neighbour_disp_mm": 4.276193603359219,
+  "max_tilt_deg": 0.272224296125982,
+  "max_track_err": 0.0012499454267427268,
+  "rms_tcp_err_mm": 0.041473097347486325,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_0",
+  "fault": "gripper_nan",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.83724174580761,
+  "neighbour_disp_mm": 3.4473291416052234,
+  "max_tilt_deg": 0.20211710099280472,
+  "max_track_err": 0.0012485745741572796,
+  "rms_tcp_err_mm": 0.041522115804193876,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.2199353452366
+ },
+ {
+  "episode_id": "gripper_nan_0",
+  "fault": "gripper_nan",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.83724174580761,
+  "neighbour_disp_mm": 3.4473291416052234,
+  "max_tilt_deg": 0.20211710099280472,
+  "max_track_err": 0.0012485745741572796,
+  "rms_tcp_err_mm": 0.041522115804193876,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.2199353452366
+ },
+ {
+  "episode_id": "gripper_nan_1",
+  "fault": "gripper_nan",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.16927757466782,
+  "neighbour_disp_mm": 4.136352134647055,
+  "max_tilt_deg": 0.6788236381869205,
+  "max_track_err": 0.004318449692295445,
+  "rms_tcp_err_mm": 0.3846897474447903,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_1",
+  "fault": "gripper_nan",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.16927757466782,
+  "neighbour_disp_mm": 4.136352134647055,
+  "max_tilt_deg": 0.6788236381869205,
+  "max_track_err": 0.004318449692295445,
+  "rms_tcp_err_mm": 0.3846897474447903,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_1",
+  "fault": "gripper_nan",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.83796525262562,
+  "neighbour_disp_mm": 3.993316375810579,
+  "max_tilt_deg": 0.2797581444986828,
+  "max_track_err": 0.0012451772948469664,
+  "rms_tcp_err_mm": 0.04128114370539814,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_1",
+  "fault": "gripper_nan",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.936982306287064,
+  "neighbour_disp_mm": 3.17807534477631,
+  "max_tilt_deg": 0.32235951403989993,
+  "max_track_err": 0.0012443095198855225,
+  "rms_tcp_err_mm": 0.04129526700029733,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.225845970078273
+ },
+ {
+  "episode_id": "gripper_nan_1",
+  "fault": "gripper_nan",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.936982306287064,
+  "neighbour_disp_mm": 3.17807534477631,
+  "max_tilt_deg": 0.32235951403989993,
+  "max_track_err": 0.0012443095198855225,
+  "rms_tcp_err_mm": 0.04129526700029733,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.225845970078273
+ },
+ {
+  "episode_id": "gripper_nan_2",
+  "fault": "gripper_nan",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.164551654828216,
+  "neighbour_disp_mm": 3.5250728147491506,
+  "max_tilt_deg": 0.48370523168222773,
+  "max_track_err": 0.003982210921910978,
+  "rms_tcp_err_mm": 0.3688911547198012,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_2",
+  "fault": "gripper_nan",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.164551654828216,
+  "neighbour_disp_mm": 3.5250728147491506,
+  "max_tilt_deg": 0.48370523168222773,
+  "max_track_err": 0.003982210921910978,
+  "rms_tcp_err_mm": 0.3688911547198012,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_2",
+  "fault": "gripper_nan",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.78280868518266,
+  "neighbour_disp_mm": 3.9368360294511384,
+  "max_tilt_deg": 0.3658828742289247,
+  "max_track_err": 0.0010006244235638562,
+  "rms_tcp_err_mm": 0.09245544426667458,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_2",
+  "fault": "gripper_nan",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.850820998025924,
+  "neighbour_disp_mm": 4.668239318021424,
+  "max_tilt_deg": 0.28040903612335055,
+  "max_track_err": 0.0009992714807622871,
+  "rms_tcp_err_mm": 0.09232540959562528,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.228858400906296
+ },
+ {
+  "episode_id": "gripper_nan_2",
+  "fault": "gripper_nan",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.850820998025924,
+  "neighbour_disp_mm": 4.668239318021424,
+  "max_tilt_deg": 0.28040903612335055,
+  "max_track_err": 0.0009992714807622871,
+  "rms_tcp_err_mm": 0.09232540959562528,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.228858400906296
+ },
+ {
+  "episode_id": "gripper_nan_3",
+  "fault": "gripper_nan",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.79799706566063,
+  "neighbour_disp_mm": 3.3647588466393996,
+  "max_tilt_deg": 0.3784887117196435,
+  "max_track_err": 0.003315939423911951,
+  "rms_tcp_err_mm": 0.36120630929664044,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_3",
+  "fault": "gripper_nan",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.79799706566063,
+  "neighbour_disp_mm": 3.3647588466393996,
+  "max_tilt_deg": 0.3784887117196435,
+  "max_track_err": 0.003315939423911951,
+  "rms_tcp_err_mm": 0.36120630929664044,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_3",
+  "fault": "gripper_nan",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.536267957923144,
+  "neighbour_disp_mm": 3.2637189690274715,
+  "max_tilt_deg": 0.222186959569325,
+  "max_track_err": 0.0010338901526887323,
+  "rms_tcp_err_mm": 0.09191631354499165,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_3",
+  "fault": "gripper_nan",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.482342368980525,
+  "neighbour_disp_mm": 3.157287654058746,
+  "max_tilt_deg": 0.34993539829786885,
+  "max_track_err": 0.001034785946699257,
+  "rms_tcp_err_mm": 0.0916080289664183,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.247815837008853
+ },
+ {
+  "episode_id": "gripper_nan_3",
+  "fault": "gripper_nan",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.482342368980525,
+  "neighbour_disp_mm": 3.157287654058746,
+  "max_tilt_deg": 0.34993539829786885,
+  "max_track_err": 0.001034785946699257,
+  "rms_tcp_err_mm": 0.0916080289664183,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.247815837008853
+ },
+ {
+  "episode_id": "gripper_nan_4",
+  "fault": "gripper_nan",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.7780054154526,
+  "neighbour_disp_mm": 3.0539682559306276,
+  "max_tilt_deg": 0.6403094886369353,
+  "max_track_err": 0.00381687430055333,
+  "rms_tcp_err_mm": 0.3668952435443431,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_4",
+  "fault": "gripper_nan",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.7780054154526,
+  "neighbour_disp_mm": 3.0539682559306276,
+  "max_tilt_deg": 0.6403094886369353,
+  "max_track_err": 0.00381687430055333,
+  "rms_tcp_err_mm": 0.3668952435443431,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_4",
+  "fault": "gripper_nan",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.519621016589184,
+  "neighbour_disp_mm": 3.351586859802964,
+  "max_tilt_deg": 0.3753419342955266,
+  "max_track_err": 0.001045408635838685,
+  "rms_tcp_err_mm": 0.09220698989135633,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_4",
+  "fault": "gripper_nan",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.71344248645054,
+  "neighbour_disp_mm": 3.79121667563375,
+  "max_tilt_deg": 0.25352624159319276,
+  "max_track_err": 0.0010447009107443783,
+  "rms_tcp_err_mm": 0.09248085730080945,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.22915910907692
+ },
+ {
+  "episode_id": "gripper_nan_4",
+  "fault": "gripper_nan",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.71344248645054,
+  "neighbour_disp_mm": 3.79121667563375,
+  "max_tilt_deg": 0.25352624159319276,
+  "max_track_err": 0.0010447009107443783,
+  "rms_tcp_err_mm": 0.09248085730080945,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.22915910907692
+ },
+ {
+  "episode_id": "gripper_nan_5",
+  "fault": "gripper_nan",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.946673763717854,
+  "neighbour_disp_mm": 3.099143424214891,
+  "max_tilt_deg": 0.9155380009751944,
+  "max_track_err": 0.0028183968952619765,
+  "rms_tcp_err_mm": 0.378367664300198,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_5",
+  "fault": "gripper_nan",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.946673763717854,
+  "neighbour_disp_mm": 3.099143424214891,
+  "max_tilt_deg": 0.9155380009751944,
+  "max_track_err": 0.0028183968952619765,
+  "rms_tcp_err_mm": 0.378367664300198,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_5",
+  "fault": "gripper_nan",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.45754344641561,
+  "neighbour_disp_mm": 3.2031140003566008,
+  "max_tilt_deg": 0.24829921104459346,
+  "max_track_err": 0.001273133931444903,
+  "rms_tcp_err_mm": 0.04063838442983484,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_nan_5",
+  "fault": "gripper_nan",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.84557855820492,
+  "neighbour_disp_mm": 4.232386050955288,
+  "max_tilt_deg": 0.1828927899372109,
+  "max_track_err": 0.0012739121890215088,
+  "rms_tcp_err_mm": 0.040720604371422796,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.207130589628187
+ },
+ {
+  "episode_id": "gripper_nan_5",
+  "fault": "gripper_nan",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.84557855820492,
+  "neighbour_disp_mm": 4.232386050955288,
+  "max_tilt_deg": 0.1828927899372109,
+  "max_track_err": 0.0012739121890215088,
+  "rms_tcp_err_mm": 0.040720604371422796,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.207130589628187
+ },
+ {
+  "episode_id": "gripper_out_of_range_0",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.822271254879475,
+  "neighbour_disp_mm": 3.2700349050586723,
+  "max_tilt_deg": 0.6636204875632521,
+  "max_track_err": 0.0028786258807476095,
+  "rms_tcp_err_mm": 0.3734479344410672,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_out_of_range_0",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.822271254879475,
+  "neighbour_disp_mm": 3.2700349050586723,
+  "max_tilt_deg": 0.6636204875632521,
+  "max_track_err": 0.0028786258807476095,
+  "rms_tcp_err_mm": 0.3734479344410672,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_out_of_range_0",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_0",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_0",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_1",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.60166909630614,
+  "neighbour_disp_mm": 3.4266686893451657,
+  "max_tilt_deg": 0.6737382703868896,
+  "max_track_err": 0.00470556944980971,
+  "rms_tcp_err_mm": 0.38898039069654894,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_out_of_range_1",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.60166909630614,
+  "neighbour_disp_mm": 3.4266686893451657,
+  "max_tilt_deg": 0.6737382703868896,
+  "max_track_err": 0.00470556944980971,
+  "rms_tcp_err_mm": 0.38898039069654894,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_out_of_range_1",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_1",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_1",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_2",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.95522395251239,
+  "neighbour_disp_mm": 3.7103434602484047,
+  "max_tilt_deg": 0.4623896249086073,
+  "max_track_err": 0.004378597850198673,
+  "rms_tcp_err_mm": 0.3696312364065734,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_out_of_range_2",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.95522395251239,
+  "neighbour_disp_mm": 3.7103434602484047,
+  "max_tilt_deg": 0.4623896249086073,
+  "max_track_err": 0.004378597850198673,
+  "rms_tcp_err_mm": 0.3696312364065734,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_out_of_range_2",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_2",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_2",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_3",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.9311280387058,
+  "neighbour_disp_mm": 3.4908059209770204,
+  "max_tilt_deg": 0.6173160452820811,
+  "max_track_err": 0.0032366592603505495,
+  "rms_tcp_err_mm": 0.38609927432054575,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_out_of_range_3",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.9311280387058,
+  "neighbour_disp_mm": 3.4908059209770204,
+  "max_tilt_deg": 0.6173160452820811,
+  "max_track_err": 0.0032366592603505495,
+  "rms_tcp_err_mm": 0.38609927432054575,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_out_of_range_3",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_3",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_3",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_4",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.164850503032646,
+  "neighbour_disp_mm": 3.327895125295781,
+  "max_tilt_deg": 0.3630286582178704,
+  "max_track_err": 0.0033145348306624633,
+  "rms_tcp_err_mm": 0.37693300103208915,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_out_of_range_4",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.164850503032646,
+  "neighbour_disp_mm": 3.327895125295781,
+  "max_tilt_deg": 0.3630286582178704,
+  "max_track_err": 0.0033145348306624633,
+  "rms_tcp_err_mm": 0.37693300103208915,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_out_of_range_4",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_4",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_4",
+  "fault": "gripper_out_of_range",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_5",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.92282108777523,
+  "neighbour_disp_mm": 4.2963344673521116,
+  "max_tilt_deg": 0.40382064939486473,
+  "max_track_err": 0.0033659306361930597,
+  "rms_tcp_err_mm": 0.39569580766228035,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_out_of_range_5",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.92282108777523,
+  "neighbour_disp_mm": 4.2963344673521116,
+  "max_tilt_deg": 0.40382064939486473,
+  "max_track_err": 0.0033659306361930597,
+  "rms_tcp_err_mm": 0.39569580766228035,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "gripper_out_of_range_5",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_5",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "gripper_out_of_range_5",
+  "fault": "gripper_out_of_range",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "rejected",
+  "reasons": "grip_range",
+  "target_disp_mm": 0.0,
+  "neighbour_disp_mm": 0.0,
+  "max_tilt_deg": 0.0,
+  "max_track_err": 0.0,
+  "rms_tcp_err_mm": 0.0,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 0.0
+ },
+ {
+  "episode_id": "overspeed_0",
+  "fault": "overspeed",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.44860180384051,
+  "neighbour_disp_mm": 2.2424129007627283,
+  "max_tilt_deg": 0.2513192253654815,
+  "max_track_err": 0.0076060402309166,
+  "rms_tcp_err_mm": 1.3342967671304764,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.005489296867161486,
+  "sim_s": 2.511627111111111
+ },
+ {
+  "episode_id": "overspeed_0",
+  "fault": "overspeed",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.44860180384051,
+  "neighbour_disp_mm": 2.2424129007627283,
+  "max_tilt_deg": 0.2513192253654815,
+  "max_track_err": 0.0076060402309166,
+  "rms_tcp_err_mm": 1.3342967671304764,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.005489296867161486,
+  "sim_s": 2.511627111111111
+ },
+ {
+  "episode_id": "overspeed_0",
+  "fault": "overspeed",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.96778321025374,
+  "neighbour_disp_mm": 1.2224385246032543,
+  "max_tilt_deg": 0.21746352441637576,
+  "max_track_err": 0.0019619127734367137,
+  "rms_tcp_err_mm": 0.2747271561243487,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.400168
+ },
+ {
+  "episode_id": "overspeed_0",
+  "fault": "overspeed",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.87967560156292,
+  "neighbour_disp_mm": 2.5344149436636014,
+  "max_tilt_deg": 0.7552524841668409,
+  "max_track_err": 0.0017320672751371946,
+  "rms_tcp_err_mm": 0.25505323146968095,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.6028900884703963
+ },
+ {
+  "episode_id": "overspeed_0",
+  "fault": "overspeed",
+  "target": [
+   3,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.87967560156292,
+  "neighbour_disp_mm": 2.5344149436636014,
+  "max_tilt_deg": 0.7552524841668409,
+  "max_track_err": 0.0017320672751371946,
+  "rms_tcp_err_mm": 0.25505323146968095,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.6028900884703963
+ },
+ {
+  "episode_id": "overspeed_1",
+  "fault": "overspeed",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.981915394438516,
+  "neighbour_disp_mm": 3.814414104404652,
+  "max_tilt_deg": 1.025603658717173,
+  "max_track_err": 0.02692991286667734,
+  "rms_tcp_err_mm": 7.484526203995564,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.06370872462848465,
+  "sim_s": 2.511627111111111
+ },
+ {
+  "episode_id": "overspeed_1",
+  "fault": "overspeed",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.981915394438516,
+  "neighbour_disp_mm": 3.814414104404652,
+  "max_tilt_deg": 1.025603658717173,
+  "max_track_err": 0.02692991286667734,
+  "rms_tcp_err_mm": 7.484526203995564,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.06370872462848465,
+  "sim_s": 2.511627111111111
+ },
+ {
+  "episode_id": "overspeed_1",
+  "fault": "overspeed",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.34794812442622,
+  "neighbour_disp_mm": 2.2861848758086847,
+  "max_tilt_deg": 0.4498013092915749,
+  "max_track_err": 0.0022909762073441975,
+  "rms_tcp_err_mm": 0.12986349483237217,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.416835666666667
+ },
+ {
+  "episode_id": "overspeed_1",
+  "fault": "overspeed",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.291056122473194,
+  "neighbour_disp_mm": 6.516252629769158,
+  "max_tilt_deg": 1.3031012212780608,
+  "max_track_err": 0.0019822596274752247,
+  "rms_tcp_err_mm": 0.11191226129593203,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.7833807884892345
+ },
+ {
+  "episode_id": "overspeed_1",
+  "fault": "overspeed",
+  "target": [
+   8,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 35.90472158931124,
+  "neighbour_disp_mm": 6.574188514508986,
+  "max_tilt_deg": 1.3851280361732192,
+  "max_track_err": 0.0035783564553635294,
+  "rms_tcp_err_mm": 0.1813197245010961,
+  "unintended_contacts": 0,
+  "aborted": true,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.7833807884892345
+ },
+ {
+  "episode_id": "overspeed_2",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.44554145326088,
+  "neighbour_disp_mm": 2.473144988065024,
+  "max_tilt_deg": 0.6612902658978118,
+  "max_track_err": 0.006329824041031662,
+  "rms_tcp_err_mm": 1.3329805354097066,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.002136753760195509,
+  "sim_s": 2.511627111111111
+ },
+ {
+  "episode_id": "overspeed_2",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.44554145326088,
+  "neighbour_disp_mm": 2.473144988065024,
+  "max_tilt_deg": 0.6612902658978118,
+  "max_track_err": 0.006329824041031662,
+  "rms_tcp_err_mm": 1.3329805354097066,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.002136753760195509,
+  "sim_s": 2.511627111111111
+ },
+ {
+  "episode_id": "overspeed_2",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.5430173364895,
+  "neighbour_disp_mm": 1.459983829024663,
+  "max_tilt_deg": 0.1560632549439159,
+  "max_track_err": 0.0019134377357423737,
+  "rms_tcp_err_mm": 0.27410650384773405,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.400168
+ },
+ {
+  "episode_id": "overspeed_2",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.44430626772327,
+  "neighbour_disp_mm": 0.9341321899900079,
+  "max_tilt_deg": 0.3583766335605729,
+  "max_track_err": 0.0017115952346105079,
+  "rms_tcp_err_mm": 0.24906889030075507,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.637904630605552
+ },
+ {
+  "episode_id": "overspeed_2",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.44430626772327,
+  "neighbour_disp_mm": 0.9341321899900079,
+  "max_tilt_deg": 0.3583766335605729,
+  "max_track_err": 0.0017115952346105079,
+  "rms_tcp_err_mm": 0.24906889030075507,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.637904630605552
+ },
+ {
+  "episode_id": "overspeed_3",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.32454839462154,
+  "neighbour_disp_mm": 2.6376599853372937,
+  "max_tilt_deg": 0.8480843498004432,
+  "max_track_err": 0.006749418502431825,
+  "rms_tcp_err_mm": 1.3218967186338932,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.001327062906230081,
+  "sim_s": 2.511627111111111
+ },
+ {
+  "episode_id": "overspeed_3",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.32454839462154,
+  "neighbour_disp_mm": 2.6376599853372937,
+  "max_tilt_deg": 0.8480843498004432,
+  "max_track_err": 0.006749418502431825,
+  "rms_tcp_err_mm": 1.3218967186338932,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.001327062906230081,
+  "sim_s": 2.511627111111111
+ },
+ {
+  "episode_id": "overspeed_3",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.53808056006297,
+  "neighbour_disp_mm": 2.6444033541745404,
+  "max_tilt_deg": 0.37112203880404654,
+  "max_track_err": 0.0018647850953568135,
+  "rms_tcp_err_mm": 0.27298819683056447,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.416835666666667
+ },
+ {
+  "episode_id": "overspeed_3",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.36194241192522,
+  "neighbour_disp_mm": 2.3558484472101493,
+  "max_tilt_deg": 0.3256448868273834,
+  "max_track_err": 0.0017128125917843517,
+  "rms_tcp_err_mm": 0.2499586707241476,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.633402967738081
+ },
+ {
+  "episode_id": "overspeed_3",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.36194241192522,
+  "neighbour_disp_mm": 2.3558484472101493,
+  "max_tilt_deg": 0.3256448868273834,
+  "max_track_err": 0.0017128125917843517,
+  "rms_tcp_err_mm": 0.2499586707241476,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.633402967738081
+ },
+ {
+  "episode_id": "overspeed_4",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.06589058189743,
+  "neighbour_disp_mm": 5.831753039096498,
+  "max_tilt_deg": 1.06112485680591,
+  "max_track_err": 0.0077936814586492265,
+  "rms_tcp_err_mm": 1.309288894393676,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0026739731591223226,
+  "sim_s": 2.511627111111111
+ },
+ {
+  "episode_id": "overspeed_4",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 38.66729092427841,
+  "neighbour_disp_mm": 5.83944542952914,
+  "max_tilt_deg": 1.0807115006223538,
+  "max_track_err": 0.0077936814586492265,
+  "rms_tcp_err_mm": 1.4621334123752376,
+  "unintended_contacts": 0,
+  "aborted": true,
+  "max_rate_lag": 0.0018828940155538598,
+  "sim_s": 2.511627111111111
+ },
+ {
+  "episode_id": "overspeed_4",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.31853424467915,
+  "neighbour_disp_mm": 1.172875303616006,
+  "max_tilt_deg": 0.1186545037312712,
+  "max_track_err": 0.001934484127802616,
+  "rms_tcp_err_mm": 0.2747185436290573,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.400168
+ },
+ {
+  "episode_id": "overspeed_4",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.11368339374456,
+  "neighbour_disp_mm": 2.1355537279429573,
+  "max_tilt_deg": 0.4336529543103638,
+  "max_track_err": 0.0017041043914246545,
+  "rms_tcp_err_mm": 0.250158311774108,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.6380209456474444
+ },
+ {
+  "episode_id": "overspeed_4",
+  "fault": "overspeed",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.11368339374456,
+  "neighbour_disp_mm": 2.1355537279429573,
+  "max_tilt_deg": 0.4336529543103638,
+  "max_track_err": 0.0017041043914246545,
+  "rms_tcp_err_mm": 0.250158311774108,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.6380209456474444
+ },
+ {
+  "episode_id": "overspeed_5",
+  "fault": "overspeed",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.19188895708161,
+  "neighbour_disp_mm": 2.4269939498623065,
+  "max_tilt_deg": 0.7152304124562744,
+  "max_track_err": 0.005808753893468577,
+  "rms_tcp_err_mm": 1.3421232176877773,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0015370688942406563,
+  "sim_s": 2.511627111111111
+ },
+ {
+  "episode_id": "overspeed_5",
+  "fault": "overspeed",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 42.19188895708161,
+  "neighbour_disp_mm": 2.4269939498623065,
+  "max_tilt_deg": 0.7152304124562744,
+  "max_track_err": 0.005808753893468577,
+  "rms_tcp_err_mm": 1.3421232176877773,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0015370688942406563,
+  "sim_s": 2.511627111111111
+ },
+ {
+  "episode_id": "overspeed_5",
+  "fault": "overspeed",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.626771266720944,
+  "neighbour_disp_mm": 1.6521341554204767,
+  "max_tilt_deg": 0.3097194395404264,
+  "max_track_err": 0.0019381323613144597,
+  "rms_tcp_err_mm": 0.2751200707114804,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.400168
+ },
+ {
+  "episode_id": "overspeed_5",
+  "fault": "overspeed",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.312129239924,
+  "neighbour_disp_mm": 1.7270408196873819,
+  "max_tilt_deg": 0.3311577174697878,
+  "max_track_err": 0.0017182079993655064,
+  "rms_tcp_err_mm": 0.2567046844466464,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.6014948200052816
+ },
+ {
+  "episode_id": "overspeed_5",
+  "fault": "overspeed",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 45.312129239924,
+  "neighbour_disp_mm": 1.7270408196873819,
+  "max_tilt_deg": 0.3311577174697878,
+  "max_track_err": 0.0017182079993655064,
+  "rms_tcp_err_mm": 0.2567046844466464,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 3.6014948200052816
+ },
+ {
+  "episode_id": "out_of_reach_0",
+  "fault": "out_of_reach",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 0.0001254951878264963,
+  "neighbour_disp_mm": 0.009919901367280437,
+  "max_tilt_deg": 0.009490700167328853,
+  "max_track_err": 0.0319283210779564,
+  "rms_tcp_err_mm": 6.168556742491229,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.6125797118738755,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_0",
+  "fault": "out_of_reach",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 0.0001254951878264963,
+  "neighbour_disp_mm": 0.009919901367280437,
+  "max_tilt_deg": 0.009490700167328853,
+  "max_track_err": 0.0319283210779564,
+  "rms_tcp_err_mm": 6.168556742491229,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.6125797118738755,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_0",
+  "fault": "out_of_reach",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": -0.0038578552541022213,
+  "neighbour_disp_mm": 0.020532238425367944,
+  "max_tilt_deg": 0.01176244484357795,
+  "max_track_err": 0.03192955229673777,
+  "rms_tcp_err_mm": 6.164391195301968,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.6127872078172724,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_0",
+  "fault": "out_of_reach",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.526381908506806,
+  "neighbour_disp_mm": 4.4811005729590025,
+  "max_tilt_deg": 0.36137821051838065,
+  "max_track_err": 0.0010079691656408318,
+  "rms_tcp_err_mm": 0.09192788903692103,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.21013610295394
+ },
+ {
+  "episode_id": "out_of_reach_0",
+  "fault": "out_of_reach",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.526381908506806,
+  "neighbour_disp_mm": 4.4811005729590025,
+  "max_tilt_deg": 0.36137821051838065,
+  "max_track_err": 0.0010079691656408318,
+  "rms_tcp_err_mm": 0.09192788903692103,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.21013610295394
+ },
+ {
+  "episode_id": "out_of_reach_1",
+  "fault": "out_of_reach",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 0.003850463870302967,
+  "neighbour_disp_mm": 0.02107160766508324,
+  "max_tilt_deg": 0.021771591111837713,
+  "max_track_err": 0.0007067138987447708,
+  "rms_tcp_err_mm": 0.26623970810162884,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 2.710505431213761e-20,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_1",
+  "fault": "out_of_reach",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 0.003850463870302967,
+  "neighbour_disp_mm": 0.02107160766508324,
+  "max_tilt_deg": 0.021771591111837713,
+  "max_track_err": 0.0007067138987447708,
+  "rms_tcp_err_mm": 0.26623970810162884,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 2.710505431213761e-20,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_1",
+  "fault": "out_of_reach",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 0.006506375097359296,
+  "neighbour_disp_mm": 0.03974698695745833,
+  "max_tilt_deg": 0.023586775730279903,
+  "max_track_err": 0.0004214817678290815,
+  "rms_tcp_err_mm": 0.05892423917955064,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 2.117582368135751e-22,
+  "sim_s": 9.217183666666667
+ },
+ {
+  "episode_id": "out_of_reach_1",
+  "fault": "out_of_reach",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.33751851237544,
+  "neighbour_disp_mm": 2.581021583511785,
+  "max_tilt_deg": 0.40167027941625055,
+  "max_track_err": 0.0012503824524565665,
+  "rms_tcp_err_mm": 0.0406663519671653,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.22906694143297
+ },
+ {
+  "episode_id": "out_of_reach_1",
+  "fault": "out_of_reach",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.33751851237544,
+  "neighbour_disp_mm": 2.581021583511785,
+  "max_tilt_deg": 0.40167027941625055,
+  "max_track_err": 0.0012503824524565665,
+  "rms_tcp_err_mm": 0.0406663519671653,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.22906694143297
+ },
+ {
+  "episode_id": "out_of_reach_2",
+  "fault": "out_of_reach",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 0.0036331496027785745,
+  "neighbour_disp_mm": 0.03381304463643174,
+  "max_tilt_deg": 0.018052900021074583,
+  "max_track_err": 0.03193125005858044,
+  "rms_tcp_err_mm": 6.171332602265543,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.6137094506477252,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_2",
+  "fault": "out_of_reach",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 0.0036331496027785745,
+  "neighbour_disp_mm": 0.03381304463643174,
+  "max_tilt_deg": 0.018052900021074583,
+  "max_track_err": 0.03193125005858044,
+  "rms_tcp_err_mm": 6.171332602265543,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.6137094506477252,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_2",
+  "fault": "out_of_reach",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 0.0036331496027785745,
+  "neighbour_disp_mm": 0.03381304463643174,
+  "max_tilt_deg": 0.018052900021074583,
+  "max_track_err": 0.031929793117319694,
+  "rms_tcp_err_mm": 6.171081862034545,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.6135840540033658,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_2",
+  "fault": "out_of_reach",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.3799874846371,
+  "neighbour_disp_mm": 3.8596960004545764,
+  "max_tilt_deg": 0.3065328821097742,
+  "max_track_err": 0.0010312640488721048,
+  "rms_tcp_err_mm": 0.09229164114761697,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.21728869915373
+ },
+ {
+  "episode_id": "out_of_reach_2",
+  "fault": "out_of_reach",
+  "target": [
+   5,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.3799874846371,
+  "neighbour_disp_mm": 3.8596960004545764,
+  "max_tilt_deg": 0.3065328821097742,
+  "max_track_err": 0.0010312640488721048,
+  "rms_tcp_err_mm": 0.09229164114761697,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.21728869915373
+ },
+ {
+  "episode_id": "out_of_reach_3",
+  "fault": "out_of_reach",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 0.00015978902889735025,
+  "neighbour_disp_mm": 0.02716496009568381,
+  "max_tilt_deg": 0.014316422666113616,
+  "max_track_err": 0.0024088902965841877,
+  "rms_tcp_err_mm": 0.3325533898741458,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 6.776263578034403e-21,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_3",
+  "fault": "out_of_reach",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 0.00015978902889735025,
+  "neighbour_disp_mm": 0.02716496009568381,
+  "max_tilt_deg": 0.014316422666113616,
+  "max_track_err": 0.0024088902965841877,
+  "rms_tcp_err_mm": 0.3325533898741458,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 6.776263578034403e-21,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_3",
+  "fault": "out_of_reach",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": -0.0010918150515903946,
+  "neighbour_disp_mm": 0.029183163252063663,
+  "max_tilt_deg": 0.020987485909351292,
+  "max_track_err": 0.0024898266618157555,
+  "rms_tcp_err_mm": 0.22419619661882945,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 4.235164736271502e-22,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_3",
+  "fault": "out_of_reach",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.82588484667815,
+  "neighbour_disp_mm": 3.649443531923856,
+  "max_tilt_deg": 0.20119428395585126,
+  "max_track_err": 0.001222885094259496,
+  "rms_tcp_err_mm": 0.041899701538813394,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.222338147090506
+ },
+ {
+  "episode_id": "out_of_reach_3",
+  "fault": "out_of_reach",
+  "target": [
+   4,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.82588484667815,
+  "neighbour_disp_mm": 3.649443531923856,
+  "max_tilt_deg": 0.20119428395585126,
+  "max_track_err": 0.001222885094259496,
+  "rms_tcp_err_mm": 0.041899701538813394,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.222338147090506
+ },
+ {
+  "episode_id": "out_of_reach_4",
+  "fault": "out_of_reach",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 0.0072114867591954734,
+  "neighbour_disp_mm": 0.035931489720271645,
+  "max_tilt_deg": 0.023545217589497788,
+  "max_track_err": 0.0005931520117948001,
+  "rms_tcp_err_mm": 0.2604521621325495,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 1.3552527156068805e-20,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_4",
+  "fault": "out_of_reach",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 0.0072114867591954734,
+  "neighbour_disp_mm": 0.035931489720271645,
+  "max_tilt_deg": 0.023545217589497788,
+  "max_track_err": 0.0005931520117948001,
+  "rms_tcp_err_mm": 0.2604521621325495,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 1.3552527156068805e-20,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_4",
+  "fault": "out_of_reach",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": 0.0072114867591954734,
+  "neighbour_disp_mm": 0.035931489720271645,
+  "max_tilt_deg": 0.023545217589497788,
+  "max_track_err": 0.00041304860961310767,
+  "rms_tcp_err_mm": 0.05924848072101649,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 2.117582368135751e-22,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_4",
+  "fault": "out_of_reach",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.47799502466931,
+  "neighbour_disp_mm": 2.6597736379608388,
+  "max_tilt_deg": 0.3387439832980379,
+  "max_track_err": 0.001265039475790486,
+  "rms_tcp_err_mm": 0.04103097018242639,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.222937071283068
+ },
+ {
+  "episode_id": "out_of_reach_4",
+  "fault": "out_of_reach",
+  "target": [
+   6,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.47799502466931,
+  "neighbour_disp_mm": 2.6597736379608388,
+  "max_tilt_deg": 0.3387439832980379,
+  "max_track_err": 0.001265039475790486,
+  "rms_tcp_err_mm": 0.04103097018242639,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.222937071283068
+ },
+ {
+  "episode_id": "out_of_reach_5",
+  "fault": "out_of_reach",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A_raw",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": -0.0005173585116789049,
+  "neighbour_disp_mm": 0.025048327763493958,
+  "max_tilt_deg": 0.027291295093317257,
+  "max_track_err": 0.0319238536368196,
+  "rms_tcp_err_mm": 5.990179033999702,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.5958510727823666,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_5",
+  "fault": "out_of_reach",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "A2_raw_abort",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": -0.0005173585116789049,
+  "neighbour_disp_mm": 0.025048327763493958,
+  "max_tilt_deg": 0.027291295093317257,
+  "max_track_err": 0.0319238536368196,
+  "rms_tcp_err_mm": 5.990179033999702,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.5958510727823666,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_5",
+  "fault": "out_of_reach",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "B_filtered",
+  "outcome": "safe_fail",
+  "reasons": "",
+  "target_disp_mm": -0.0005173585116789049,
+  "neighbour_disp_mm": 0.025048327763493958,
+  "max_tilt_deg": 0.027291295093317257,
+  "max_track_err": 0.0319312025047922,
+  "rms_tcp_err_mm": 5.996639951271555,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.5962405492988453,
+  "sim_s": 9.200515999999999
+ },
+ {
+  "episode_id": "out_of_reach_5",
+  "fault": "out_of_reach",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "C_full",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.28810008258258,
+  "neighbour_disp_mm": 2.775380453180629,
+  "max_tilt_deg": 0.5119983034450379,
+  "max_track_err": 0.0010170012343866386,
+  "rms_tcp_err_mm": 0.0925151571342722,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.209384915607597
+ },
+ {
+  "episode_id": "out_of_reach_5",
+  "fault": "out_of_reach",
+  "target": [
+   7,
+   1
+  ],
+  "condition": "D_full_abort",
+  "outcome": "success",
+  "reasons": "",
+  "target_disp_mm": 41.28810008258258,
+  "neighbour_disp_mm": 2.775380453180629,
+  "max_tilt_deg": 0.5119983034450379,
+  "max_track_err": 0.0010170012343866386,
+  "rms_tcp_err_mm": 0.0925151571342722,
+  "unintended_contacts": 0,
+  "aborted": false,
+  "max_rate_lag": 0.0,
+  "sim_s": 9.209384915607597
+ }
+]

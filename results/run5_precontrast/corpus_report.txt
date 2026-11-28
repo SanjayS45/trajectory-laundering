@@ -1,0 +1,28 @@
+Corpus: 240 episodes, 30.9 min of demonstration
+Wall time 118s on 7 workers  ->  7314 episodes/hour, 15.7 demo-hours per wall-hour
+
+Buckets
+  REPAIRED   130  (54.2%)
+  ACCEPT      73  (30.4%)
+  REJECT      37  (15.4%)
+
+Rejection reasons (an episode can carry several)
+  continuity_trans               13
+  grip_range                      9
+  timestamp_monotonic             9
+  causal_lag                      8
+  timestamp_gap                   1
+
+Repairs applied to kept episodes
+  despike                        43
+  retime                         30
+  fill_gripper                   18
+  anchor_to_task                 13
+  split_on_gap                    7
+
+Reject decision vs ground truth (unrecoverable fault present?)
+  correctly rejected     37     wrongly kept        0
+  wrongly rejected        0     correctly kept    203
+  precision 1.000   recall 1.000
+
+Cleaned episodes written: 210 -> results/cleaned_dataset/

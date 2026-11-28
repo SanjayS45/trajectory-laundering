@@ -1,0 +1,25 @@
+Outcome counts per condition (S success, X collapse, f safe-fail, - rejected)
+
+condition        n  succ  coll  safe  rej | succ%tot coll%tot succ%exe coll%exe abort cntct tcp_mm
+--------------------------------------------------------------------------------------------------
+A_raw           52    32    15     5    0 |    61.5%    28.8%    61.5%    28.8%     0    13   0.72
+B_filtered      52    28     0     4   20 |    53.8%     0.0%    87.5%     0.0%     0     0   0.09
+C_full          52    32     0     0   20 |    61.5%     0.0%   100.0%     0.0%     0     0   0.09
+D_full_abort    52    32     0     0   20 |    61.5%     0.0%   100.0%     0.0%     0     0   0.09
+
+Per fault type (one symbol per episode)
+
+fault                          A_raw    B_filtered        C_full  D_full_abort
+clean                           SSSS          SSSS          SSSS          SSSS
+slam_jump                       SXXS          SSSS          SSSS          SSSS
+slam_drift                      XXXf          ----          ----          ----
+spike                           XXXS          SSSS          SSSS          SSSS
+tremor                          XXXX          SSSS          SSSS          SSSS
+short_dropout                   SSSS          SSSS          SSSS          SSSS
+long_dropout                    SSSS          ----          ----          ----
+nonmonotonic_time               XXXS          ----          ----          ----
+acausal_gripper                 SSSS          ----          ----          ----
+gripper_nan                     SSSS          SSSS          SSSS          SSSS
+gripper_out_of_range            SSSS          ----          ----          ----
+overspeed                       SSSS          SSSS          SSSS          SSSS
+out_of_reach                    ffff          ffff          SSSS          SSSS

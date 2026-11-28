@@ -1,0 +1,19 @@
+# Python environment and caches -- rebuild with the README's pip line
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hf_cache/
+
+# Downloaded GenRobot recordings: third-party data, ~95 MB per file (GitHub's
+# per-file limit is 100 MB). Re-fetch with `python run_real.py --download N`.
+data/
+
+# Course PDFs: the guidelines are course-staff material, and the proposal lists
+# teammates' email addresses. Remove these lines to publish them deliberately.
+*.pdf
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

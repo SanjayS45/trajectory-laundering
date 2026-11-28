@@ -1,0 +1,16 @@
+{"file": "das_sample.mcap", "rig": "data_collector", "seconds": 14.6, "rate_hz": 29.98, "dropped_frames": 0, "extent_m": [0.28, 0.12, 0.25], "max_speed": 0.74, "gate": "REPAIR", "gate_reasons": ["timestamp_rate"], "bucket": "REPAIRED", "repairs": "resample_uniform_clock", "retarget_ok": true, "feasible_frac": 1.0, "max_condition": 19.3, "proc_s": 38.2}
+{"file": "ego_fold_clothes_0.mcap", "rig": "das_ego", "seconds": 29.9, "rate_hz": 30.0, "dropped_frames": 0, "extent_m": [0.39, 0.59, 0.24], "max_speed": 0.5, "gate": "PASS", "gate_reasons": [], "bucket": "ACCEPT", "repairs": "", "retarget_ok": true, "feasible_frac": 1.0, "max_condition": 19.6, "proc_s": 32.7}
+{"file": "ego_fold_pants.mcap", "rig": "das_ego", "seconds": 30.1, "rate_hz": 30.0, "dropped_frames": 0, "extent_m": [0.16, 0.17, 0.04], "max_speed": 0.29, "gate": "REPAIR", "gate_reasons": ["continuity_rot"], "bucket": "REPAIRED", "repairs": "trim_boundary", "retarget_ok": true, "feasible_frac": 1.0, "max_condition": 8.3, "proc_s": 25.1}
+{"file": "ego_organize_plates_and_bowls.mcap", "rig": "das_ego", "seconds": 31.5, "rate_hz": 30.0, "dropped_frames": 0, "extent_m": [0.22, 0.47, 0.08], "max_speed": 0.49, "gate": "PASS", "gate_reasons": [], "bucket": "ACCEPT", "repairs": "", "retarget_ok": true, "feasible_frac": 1.0, "max_condition": 21.3, "proc_s": 31.9}
+{"file": "ego_organize_utensils.mcap", "rig": "das_ego", "seconds": 28.1, "rate_hz": 30.0, "dropped_frames": 0, "extent_m": [0.2, 0.14, 0.07], "max_speed": 0.3, "gate": "PASS", "gate_reasons": [], "bucket": "ACCEPT", "repairs": "", "retarget_ok": true, "feasible_frac": 1.0, "max_condition": 8.4, "proc_s": 30.6}
+
+Real GenRobot recordings: 5
+
+file                                     rig               sec    Hz drop  vmax    gate    bucket  retarget  cond  gate reasons -> repairs
+das_sample.mcap                          data_collector   14.6  30.0    0  0.74  REPAIR  REPAIRED   OK 1.00  19.3  timestamp_rate -> resample_uniform_clock
+ego_fold_clothes_0.mcap                  das_ego          29.9  30.0    0  0.50    PASS    ACCEPT   OK 1.00  19.6  - -> -
+ego_fold_pants.mcap                      das_ego          30.1  30.0    0  0.29  REPAIR  REPAIRED   OK 1.00   8.3  continuity_rot -> trim_boundary
+ego_organize_plates_and_bowls.mcap       das_ego          31.5  30.0    0  0.49    PASS    ACCEPT   OK 1.00  21.3  - -> -
+ego_organize_utensils.mcap               das_ego          28.1  30.0    0  0.30    PASS    ACCEPT   OK 1.00   8.4  - -> -
+
+retargeted to a fully feasible UR5 trajectory: 5/5
