@@ -1,0 +1,45 @@
+{
+  "duration_s": 43.32257416,
+  "control_period_s": 0.01,
+  "source_pose_count": 3900,
+  "recorded_control_samples": 4334,
+  "setup_s": 14.0,
+  "acknowledged_ticks_including_setup": 5734,
+  "ik_status_counts": {
+    "TRACKING": 4265,
+    "RECOVERING: boundary_constraints_infeasible": 69
+  },
+  "position_error_mm": {
+    "left": {
+      "median": 1.9003387707829293,
+      "p95": 14.767571900213927,
+      "max": 76.7782655498822,
+      "max_at_s": 22.090000000000003
+    },
+    "right": {
+      "median": 2.9330524563191975,
+      "p95": 11.00960426081758,
+      "max": 23.212317868038323,
+      "max_at_s": 16.810000000000002
+    }
+  },
+  "jaw_transitions": {
+    "left": 9,
+    "right": 70
+  },
+  "target_rotation_xyzw": {
+    "left": [
+      -0.7010551153290305,
+      0.7112267166659707,
+      0.05107919194810433,
+      0.008318588911076081
+    ],
+    "right": [
+      0.7151142229442071,
+      0.6952830786634303,
+      0.015227099439294971,
+      0.07043595750659519
+    ]
+  },
+  "source": "bottle-full-timeline.csv"
+}

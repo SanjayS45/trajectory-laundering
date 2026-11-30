@@ -1,0 +1,32 @@
+{
+  "left": {
+    "max_measured_rotation_relative_to_start_deg": 36.90776207372442,
+    "jaw_approach_elevation_at_6p8_deg": -7.646513698353932,
+    "median_orientation_error_deg": 2.151252728478123,
+    "p95_orientation_error_deg": 19.64830731558552
+  },
+  "right": {
+    "max_measured_rotation_relative_to_start_deg": 41.58943478716683,
+    "jaw_approach_elevation_at_6p8_deg": -26.537563420670534,
+    "median_orientation_error_deg": 1.7513341632665198,
+    "p95_orientation_error_deg": 7.266279771397123
+  },
+  "first_bottle_tilt_over_60deg_s": 20.321428571428577,
+  "poses_at_6p8": {
+    "bottle_tilt_deg": 0.27037856864428383,
+    "right_jaw_midpoint_to_cap_center_mm": 20.07331700235644
+  },
+  "contact": {
+    "left": {
+      "duration_approx_source_s": 17.892857142854854,
+      "first_source_s": 3.2142857142857144,
+      "last_source_s": 21.071428571428573
+    },
+    "right": {
+      "duration_approx_source_s": 3.0357142857138975,
+      "first_source_s": 7.142857142857143,
+      "last_source_s": 16.46428571428572
+    }
+  },
+  "final_bottle_tilt_deg": 90.04869106506683
+}

@@ -1,0 +1,810 @@
+<mujoco model="configured_environment">
+  <compiler angle="radian" />
+
+  <option impratio="10" integrator="implicitfast" cone="elliptic" noslip_iterations="5" />
+
+  <size nkey="1" />
+
+  <visual>
+    <global offwidth="1280" offheight="960" />
+    <headlight ambient="0.2 0.2 0.2" diffuse="0.5 0.5 0.5" specular="0.1 0.1 0.1" />
+    <rgba haze="0.15 0.2 0.25 1" />
+  </visual>
+
+  <default>
+    <joint armature="0.002" damping="0.5" />
+  </default>
+
+  <custom>
+    <text name="mit_asset_contract" data="{&quot;conversion&quot;: &quot;unfused_urdf_v1&quot;, &quot;mujoco_version&quot;: &quot;3.10.0&quot;, &quot;urdf_sha256&quot;: &quot;c2809fcb7d81e5b098678050d2fe3bc34f241d8626423579d0c7c7db6be45943&quot;}" />
+  </custom>
+
+  <asset>
+    <texture type="2d" colorspace="auto" name="ground_checker" builtin="checker" mark="edge" rgb1="0.22 0.26 0.3" rgb2="0.12 0.15 0.18" markrgb="0.8 0.8 0.8" width="512" height="512" />
+    <material name="ground_material" texture="ground_checker" texuniform="true" texrepeat="8 8" reflectance="0.08" roughness="0.8" />
+    <mesh name="maver_x4_asm_maver_x4_base_link" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_maver_x4_base_link.stl" />
+    <mesh name="maver_x4_asm_maver_x4_link_yaw" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_maver_x4_link_yaw.stl" />
+    <mesh name="maver_x4_asm_maver_x4_link_wheel" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_maver_x4_link_wheel.stl" />
+    <mesh name="maver_x4_asm_robot_base_visual" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_robot_base_visual.stl" />
+    <mesh name="maver_x4_asm_robot_link1_visual" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_robot_link1_visual.stl" />
+    <mesh name="maver_x4_asm_urdf_base_link" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_urdf_base_link.stl" />
+    <mesh name="maver_x4_asm_urdf_link_1" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_urdf_link_1.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm_base_link" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm_base_link.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm_link_1" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm_link_1.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm_link_2" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm_link_2.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm_link_3" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm_link_3.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm_link_4" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm_link_4.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm_link_5" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm_link_5.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm_link_6" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm_link_6.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm_link_7" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm_link_7.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm2_base_link" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm2_base_link.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm2_link_1" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm2_link_1.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm2_link_2" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm2_link_2.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm2_link_3" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm2_link_3.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm2_link_4" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm2_link_4.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm2_link_5" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm2_link_5.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm2_link_6" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm2_link_6.stl" />
+    <mesh name="maver_x4_asm_7_urdf_sldasm2_link_7" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/maver_x4_asm_7_urdf_sldasm2_link_7.stl" />
+    <mesh name="base_link" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/hexfellow_gp80/base_link.STL" />
+    <mesh name="zed2i" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/zed/zed2i.stl" />
+    <mesh name="zed_short_triangular_40deg_mm" content_type="model/stl" file="../../hexfellow-deploy-106/robot_resources/urdf/meshes/zed/zed_short_triangular_40deg_mm.stl" scale="0.001 0.001 0.001" />
+    <mesh name="gp80_positive" file="robot_assets/gp80_positive.stl" />
+    <mesh name="gp80_negative" file="robot_assets/gp80_negative.stl" />
+    <mesh name="gp80_palm" file="robot_assets/gp80_palm.stl" />
+  </asset>
+
+  <worldbody>
+    <geom name="ground" size="10 6 0.1" type="plane" conaffinity="3" friction="0.8" rgba="0.3 0.33 0.35 1" />
+    <light name="scene_light_0" pos="2.5 -2 6" dir="0 0 -1" type="directional" diffuse="0.8 0.8 0.8" />
+    <light name="scene_light_1" pos="4 3 4" dir="0 -0.447214 -0.894427" type="directional" diffuse="0.35 0.35 0.35" />
+    <body name="mobile_base" gravcomp="0">
+      <inertial pos="-0.0118291 0.00158759 0.419522" quat="0.999899 0.00879773 0.00744843 -0.00827307" mass="53.8753" diaginertia="2.88627 2.79193 1.64224" />
+      <joint name="mobile_base_x" pos="0 0 0" axis="1 0 0" type="slide" range="-1 9" damping="50" />
+      <joint name="mobile_base_y" pos="0 0 0" axis="0 1 0" type="slide" range="-4 4" damping="50" />
+      <joint name="mobile_base_yaw" pos="0 0 0" axis="0 0 1" range="-3.14159 3.14159" damping="5" />
+      <body name="maver_x4_asm_maver_x4_base_link" gravcomp="0">
+        <inertial pos="-0.00051929 0.022743 0.12782" quat="0.498946 0.499209 -0.502449 0.499388" mass="3.464" diaginertia="1.10371 0.665496 0.467261" />
+        <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.75 0.75 0.75 1" mesh="maver_x4_asm_maver_x4_base_link" />
+        <body name="maver_x4_asm_maver_x4_link_yaw1" pos="0.212 0.14 0.1625" gravcomp="0">
+          <inertial pos="-0.010257 -0.0011369 -0.064839" quat="0.65812 0.29606 0.245972 0.64709" mass="0.8259" diaginertia="0.000781537 0.000692682 0.000509931" />
+          <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.647059 0.619608 0.588235 1" mesh="maver_x4_asm_maver_x4_link_yaw" />
+          <body name="maver_x4_asm_maver_x4_link_wheel1" pos="-0.02 0 -0.1" gravcomp="0">
+            <inertial pos="5e-07 0.0023009 -8.8e-07" quat="0.707107 0 0 0.707107" mass="0.36495" diaginertia="0.00075667 0.00041642 0.00041642" />
+            <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.1 0.1 0.1 1" mesh="maver_x4_asm_maver_x4_link_wheel" />
+          </body>
+        </body>
+        <body name="maver_x4_asm_maver_x4_link_yaw2" pos="-0.212 0.14 0.1625" gravcomp="0">
+          <inertial pos="-0.010257 -0.0011369 -0.064839" quat="0.65812 0.29606 0.245972 0.64709" mass="0.8259" diaginertia="0.000781537 0.000692682 0.000509931" />
+          <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.647059 0.619608 0.588235 1" mesh="maver_x4_asm_maver_x4_link_yaw" />
+          <body name="maver_x4_asm_maver_x4_link_wheel2" pos="-0.02 0 -0.1" gravcomp="0">
+            <inertial pos="5e-07 0.0023009 -8.8e-07" quat="0.707107 0 0 0.707107" mass="0.36495" diaginertia="0.00075667 0.00041642 0.00041642" />
+            <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.1 0.1 0.1 1" mesh="maver_x4_asm_maver_x4_link_wheel" />
+          </body>
+        </body>
+        <body name="maver_x4_asm_maver_x4_link_yaw3" pos="-0.212 -0.14 0.1625" gravcomp="0">
+          <inertial pos="-0.010257 -0.0011369 -0.064839" quat="0.65812 0.29606 0.245972 0.64709" mass="0.8259" diaginertia="0.000781537 0.000692682 0.000509931" />
+          <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.647059 0.619608 0.588235 1" mesh="maver_x4_asm_maver_x4_link_yaw" />
+          <body name="maver_x4_asm_maver_x4_link_wheel3" pos="-0.02 0 -0.1" gravcomp="0">
+            <inertial pos="5e-07 0.0023009 -8.8e-07" quat="0.707107 0 0 0.707107" mass="0.36495" diaginertia="0.00075667 0.00041642 0.00041642" />
+            <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.1 0.1 0.1 1" mesh="maver_x4_asm_maver_x4_link_wheel" />
+          </body>
+        </body>
+        <body name="maver_x4_asm_maver_x4_link_yaw4" pos="0.212 -0.14 0.1625" gravcomp="0">
+          <inertial pos="-0.010257 -0.0011369 -0.064839" quat="0.65812 0.29606 0.245972 0.64709" mass="0.8259" diaginertia="0.000781537 0.000692682 0.000509931" />
+          <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.647059 0.619608 0.588235 1" mesh="maver_x4_asm_maver_x4_link_yaw" />
+          <body name="maver_x4_asm_maver_x4_link_wheel4" pos="-0.02 0 -0.1" gravcomp="0">
+            <inertial pos="5e-07 0.0023009 -8.8e-07" quat="0.707107 0 0 0.707107" mass="0.36495" diaginertia="0.00075667 0.00041642 0.00041642" />
+            <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.1 0.1 0.1 1" mesh="maver_x4_asm_maver_x4_link_wheel" />
+          </body>
+        </body>
+        <body name="maver_x4_asm_maver_x4_mount1" pos="0.035 0 0.2375" gravcomp="0">
+          <body name="maver_x4_asm_robot_base" gravcomp="0">
+            <inertial pos="-0.0371219 0 0.00498396" quat="0.500003 0.500003 -0.499997 0.499997" mass="1.2282" diaginertia="0.02406 0.0130252 0.0110549" />
+            <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.0823529 0.0823529 0.0823529 1" mesh="maver_x4_asm_robot_base_visual" />
+            <body name="maver_x4_asm_robot_link1" pos="0 0 0.062" gravcomp="0">
+              <inertial pos="-0.0371219 0 -0.057016" quat="0.500003 0.500003 -0.499997 0.499997" mass="1.2282" diaginertia="0.02406 0.0130252 0.0110549" />
+              <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.0823529 0.0823529 0.0823529 1" mesh="maver_x4_asm_robot_link1_visual" />
+            </body>
+            <body name="maver_x4_asm_robot_mount1" pos="0 0 0.01" gravcomp="0">
+              <body name="maver_x4_asm_URDF_base_link" pos="0.118 0 0" gravcomp="0">
+                <inertial pos="-0.166132 0.00016547 0.24217" quat="0.999781 5.08288e-05 0.0206793 0.00315345" mass="43.1914" diaginertia="0.984117 0.968539 0.175622" />
+                <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.792157 0.819608 0.933333 1" mesh="maver_x4_asm_urdf_base_link" />
+                <body name="maver_x4_asm_URDF_link_1" pos="-0.0381 0 0.625" gravcomp="0">
+                  <inertial pos="-0.0651178 6.635e-05 -0.24796" quat="0.977183 -0.00270823 -0.0110093 0.212097" mass="9.51599" diaginertia="0.269445 0.269285 0.0264053" />
+                  <joint name="maver_x4_asm_URDF_joint_1" pos="0 0 0" axis="0 0 1" type="slide" range="0 0.435" actuatorfrcrange="-1800 1800" damping="30" actuatorfrclimited="true" />
+                  <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.792157 0.819608 0.933333 1" mesh="maver_x4_asm_urdf_link_1" />
+                  <body name="maver_x4_asm_URDF_mount1" pos="-0.0455 0.1 0.0163896" quat="0.707107 -0.707107 0 0" gravcomp="0">
+                    <body name="maver_x4_asm_7_urdf_SLDASM_base_link" gravcomp="0">
+                      <inertial pos="-0.00321383 4e-08 0.0375025" quat="0.668246 0.231186 0.231186 0.668246" mass="0.547345" diaginertia="0.00068363 0.000635162 0.000596898" />
+                      <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm_base_link" />
+                      <body name="maver_x4_asm_7_urdf_SLDASM_link_1" pos="0 0 0.0853" gravcomp="0">
+                        <inertial pos="0.00777809 6.419e-05 0.0462672" quat="0.961524 -0.0024401 -0.274663 -0.00503477" mass="0.294574" diaginertia="0.000332981 0.00028949 0.000239219" />
+                        <joint name="maver_x4_asm_7_urdf_SLDASM_joint_1" pos="0 0 0" axis="0 0 1" range="-2.7925 2.7925" actuatorfrcrange="-52 52" damping="1" />
+                        <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm_link_1" />
+                        <body name="maver_x4_asm_7_urdf_SLDASM_link_2" pos="0.015 0 0.06" gravcomp="0">
+                          <inertial pos="-0.0001219 0.00011417 0.0750041" quat="0.999995 -0.00318995 0.000120234 -3.4698e-05" mass="0.404103" diaginertia="0.00068162 0.000543348 0.000348982" />
+                          <joint name="maver_x4_asm_7_urdf_SLDASM_joint_2" pos="0 0 0" axis="0 1 0" range="-1.2217 2.1817" actuatorfrcrange="-52 52" damping="1" />
+                          <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm_link_2" />
+                          <body name="maver_x4_asm_7_urdf_SLDASM_link_3" pos="0 0 0.124" gravcomp="0">
+                            <inertial pos="2.627e-05 3.282e-05 0.0747066" quat="1 0.000854389 -0.000434725 3.74139e-06" mass="0.388981" diaginertia="0.00116524 0.00100528 0.000279617" />
+                            <joint name="maver_x4_asm_7_urdf_SLDASM_joint_3" pos="0 0 0" axis="0 0 -1" range="-2.7925 2.7925" actuatorfrcrange="-28 28" damping="1" />
+                            <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm_link_3" />
+                            <body name="maver_x4_asm_7_urdf_SLDASM_link_4" pos="0 0 0.1715" gravcomp="0">
+                              <inertial pos="-0.00025892 7.443e-05 0.0147825" quat="0.999984 -0.000211492 0.00558916 -0.00096059" mass="0.267101" diaginertia="0.000243362 0.00020189 0.000151208" />
+                              <joint name="maver_x4_asm_7_urdf_SLDASM_joint_4" pos="0 0 0" axis="0 1 0" range="-1.0472 2.1817" actuatorfrcrange="-28 28" damping="1" />
+                              <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm_link_4" />
+                              <body name="maver_x4_asm_7_urdf_SLDASM_link_5" pos="0 0 0.059" gravcomp="0">
+                                <inertial pos="-3.644e-05 -0.00028155 0.0768426" quat="0.999938 -0.00901962 0.00370252 -0.00541774" mass="0.574041" diaginertia="0.00162318 0.00147523 0.000384798" />
+                                <joint name="maver_x4_asm_7_urdf_SLDASM_joint_5" pos="0 0 0" axis="0 0 -1" range="-2.7925 2.7925" actuatorfrcrange="-6.8 6.8" damping="1" />
+                                <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm_link_5" />
+                                <body name="maver_x4_asm_7_urdf_SLDASM_link_6" pos="0 0 0.2055" gravcomp="0">
+                                  <inertial pos="0.00189458 -0.00020118 -0.00013597" quat="-0.0338852 0.707334 0.0351342 0.705193" mass="0.14481" diaginertia="7.12901e-05 6.69429e-05 6.1377e-05" />
+                                  <joint name="maver_x4_asm_7_urdf_SLDASM_joint_6" pos="0 0 0" axis="0 -1 0" range="-0.87266 0.87266" actuatorfrcrange="-6.8 6.8" damping="1" />
+                                  <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm_link_6" />
+                                  <body name="maver_x4_asm_7_urdf_SLDASM_link_7" pos="-0.0235 0 0" gravcomp="0">
+                                    <inertial pos="0.00056041 0 0.0156022" quat="0.689068 -0.1587 -0.1587 0.689068" mass="0.0201892" diaginertia="1.104e-05 1.07569e-05 3.61315e-06" />
+                                    <joint name="maver_x4_asm_7_urdf_SLDASM_joint_7" pos="0 0 0" axis="1 0 0" range="-0.7854 0.7854" actuatorfrcrange="-6.8 6.8" damping="1" />
+                                    <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm_link_7" />
+                                    <body name="maver_x4_asm_mount1" pos="0.0234819 0 0.042" gravcomp="0">
+                                      <body name="robot_base" gravcomp="0">
+                                        <inertial pos="3.207e-05 4.116e-05 0.0429767" quat="0.99956 0.00294146 -0.0015374 0.029488" mass="0.41" diaginertia="0.000433104 0.000380552 0.000259974" />
+                                        <geom name="left_palm" type="mesh" contype="2" conaffinity="3" group="1" rgba="0.8 0.8 0.82 1" mesh="gp80_palm" />
+                                        <site name="left_tcp" pos="0 0 0.13" size="0.003" group="4" rgba="0 0 0 0" />
+                                        <body name="left_jaw_positive" gravcomp="0">
+                                          <inertial pos="-0.000242764 0.0165359 0.0966976" mass="0.06" diaginertia="3e-05 3e-05 1.5e-05" />
+                                          <joint name="left_jaw_positive" pos="0 0 0" axis="0 1 0" type="slide" range="0 0.04" armature="0.001" damping="2" />
+                                          <geom name="left_jaw_positive_cad" type="mesh" contype="2" conaffinity="3" group="1" rgba="0.22 0.24 0.26 1" mesh="gp80_positive" />
+                                          <geom name="left_jaw_positive_pad" size="0.012 0.004 0.017" pos="0 0.004 0.13" type="box" contype="2" conaffinity="3" condim="6" friction="1 0.01 0.001" solref="0.008" solimp="0.95 0.99" rgba="0.08 0.09 0.1 1" />
+                                        </body>
+                                        <body name="left_jaw_negative" gravcomp="0">
+                                          <inertial pos="0.0002446 -0.0165367 0.0966923" mass="0.06" diaginertia="3e-05 3e-05 1.5e-05" />
+                                          <joint name="left_jaw_negative" pos="0 0 0" axis="0 -1 0" type="slide" range="0 0.04" armature="0.001" damping="2" />
+                                          <geom name="left_jaw_negative_cad" type="mesh" contype="2" conaffinity="3" group="1" rgba="0.22 0.24 0.26 1" mesh="gp80_negative" />
+                                          <geom name="left_jaw_negative_pad" size="0.012 0.004 0.017" pos="0 -0.004 0.13" type="box" contype="2" conaffinity="3" condim="6" friction="1 0.01 0.001" solref="0.008" solimp="0.95 0.99" rgba="0.08 0.09 0.1 1" />
+                                        </body>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="maver_x4_asm_URDF_mount2" pos="-0.0455 -0.1 0.0163896" quat="0.707107 0.707107 0 0" gravcomp="0">
+                    <body name="maver_x4_asm_7_urdf_SLDASM2_base_link" gravcomp="0">
+                      <inertial pos="-0.00321383 4e-08 0.0375025" quat="0.668246 0.231186 0.231186 0.668246" mass="0.547345" diaginertia="0.00068363 0.000635162 0.000596898" />
+                      <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm2_base_link" />
+                      <body name="maver_x4_asm_7_urdf_SLDASM2_link_1" pos="0 0 0.0853" gravcomp="0">
+                        <inertial pos="0.00777809 6.419e-05 0.0462672" quat="0.961524 -0.0024401 -0.274663 -0.00503477" mass="0.294574" diaginertia="0.000332981 0.00028949 0.000239219" />
+                        <joint name="maver_x4_asm_7_urdf_SLDASM2_joint_1" pos="0 0 0" axis="0 0 1" range="-2.7925 2.7925" actuatorfrcrange="-52 52" damping="1" />
+                        <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm2_link_1" />
+                        <body name="maver_x4_asm_7_urdf_SLDASM2_link_2" pos="0.015 0 0.06" gravcomp="0">
+                          <inertial pos="-0.0001219 0.00011417 0.0750041" quat="0.999995 -0.00318995 0.000120234 -3.4698e-05" mass="0.404103" diaginertia="0.00068162 0.000543348 0.000348982" />
+                          <joint name="maver_x4_asm_7_urdf_SLDASM2_joint_2" pos="0 0 0" axis="0 1 0" range="-1.2217 2.1817" actuatorfrcrange="-52 52" damping="1" />
+                          <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm2_link_2" />
+                          <body name="maver_x4_asm_7_urdf_SLDASM2_link_3" pos="0 0 0.124" gravcomp="0">
+                            <inertial pos="2.627e-05 3.282e-05 0.0747066" quat="1 0.000854389 -0.000434725 3.74139e-06" mass="0.388981" diaginertia="0.00116524 0.00100528 0.000279617" />
+                            <joint name="maver_x4_asm_7_urdf_SLDASM2_joint_3" pos="0 0 0" axis="0 0 -1" range="-2.7925 2.7925" actuatorfrcrange="-28 28" damping="1" />
+                            <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm2_link_3" />
+                            <body name="maver_x4_asm_7_urdf_SLDASM2_link_4" pos="0 0 0.1715" gravcomp="0">
+                              <inertial pos="-0.00025892 7.443e-05 0.0147825" quat="0.999984 -0.000211492 0.00558916 -0.00096059" mass="0.267101" diaginertia="0.000243362 0.00020189 0.000151208" />
+                              <joint name="maver_x4_asm_7_urdf_SLDASM2_joint_4" pos="0 0 0" axis="0 1 0" range="-1.0472 2.1817" actuatorfrcrange="-28 28" damping="1" />
+                              <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm2_link_4" />
+                              <body name="maver_x4_asm_7_urdf_SLDASM2_link_5" pos="0 0 0.059" gravcomp="0">
+                                <inertial pos="-3.644e-05 -0.00028155 0.0768426" quat="0.999938 -0.00901962 0.00370252 -0.00541774" mass="0.574041" diaginertia="0.00162318 0.00147523 0.000384798" />
+                                <joint name="maver_x4_asm_7_urdf_SLDASM2_joint_5" pos="0 0 0" axis="0 0 -1" range="-2.7925 2.7925" actuatorfrcrange="-6.8 6.8" damping="1" />
+                                <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm2_link_5" />
+                                <body name="maver_x4_asm_7_urdf_SLDASM2_link_6" pos="0 0 0.2055" gravcomp="0">
+                                  <inertial pos="0.00189458 -0.00020118 -0.00013597" quat="-0.0338852 0.707334 0.0351342 0.705193" mass="0.14481" diaginertia="7.12901e-05 6.69429e-05 6.1377e-05" />
+                                  <joint name="maver_x4_asm_7_urdf_SLDASM2_joint_6" pos="0 0 0" axis="0 -1 0" range="-0.87266 0.87266" actuatorfrcrange="-6.8 6.8" damping="1" />
+                                  <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm2_link_6" />
+                                  <body name="maver_x4_asm_7_urdf_SLDASM2_link_7" pos="-0.0235 0 0" gravcomp="0">
+                                    <inertial pos="0.00056041 0 0.0156022" quat="0.689068 -0.1587 -0.1587 0.689068" mass="0.0201892" diaginertia="1.104e-05 1.07569e-05 3.61315e-06" />
+                                    <joint name="maver_x4_asm_7_urdf_SLDASM2_joint_7" pos="0 0 0" axis="1 0 0" range="-0.7854 0.7854" actuatorfrcrange="-6.8 6.8" damping="1" />
+                                    <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="1 1 1 1" mesh="maver_x4_asm_7_urdf_sldasm2_link_7" />
+                                    <body name="maver_x4_asm_mount2" pos="0.0234819 0 0.042" gravcomp="0">
+                                      <body name="robot2_base" gravcomp="0">
+                                        <inertial pos="3.207e-05 4.116e-05 0.0429767" quat="0.99956 0.00294146 -0.0015374 0.029488" mass="0.41" diaginertia="0.000433104 0.000380552 0.000259974" />
+                                        <geom name="right_palm" type="mesh" contype="2" conaffinity="3" group="1" rgba="0.8 0.8 0.82 1" mesh="gp80_palm" />
+                                        <site name="right_tcp" pos="0 0 0.13" size="0.003" group="4" rgba="0 0 0 0" />
+                                        <body name="right_jaw_positive" gravcomp="0">
+                                          <inertial pos="-0.000242764 0.0165359 0.0966976" mass="0.06" diaginertia="3e-05 3e-05 1.5e-05" />
+                                          <joint name="right_jaw_positive" pos="0 0 0" axis="0 1 0" type="slide" range="0 0.04" armature="0.001" damping="2" />
+                                          <geom name="right_jaw_positive_cad" type="mesh" contype="2" conaffinity="3" group="1" rgba="0.22 0.24 0.26 1" mesh="gp80_positive" />
+                                          <geom name="right_jaw_positive_pad" size="0.012 0.004 0.017" pos="0 0.004 0.13" type="box" contype="2" conaffinity="3" condim="6" friction="1 0.01 0.001" solref="0.008" solimp="0.95 0.99" rgba="0.08 0.09 0.1 1" />
+                                        </body>
+                                        <body name="right_jaw_negative" gravcomp="0">
+                                          <inertial pos="0.0002446 -0.0165367 0.0966923" mass="0.06" diaginertia="3e-05 3e-05 1.5e-05" />
+                                          <joint name="right_jaw_negative" pos="0 0 0" axis="0 -1 0" type="slide" range="0 0.04" armature="0.001" damping="2" />
+                                          <geom name="right_jaw_negative_cad" type="mesh" contype="2" conaffinity="3" group="1" rgba="0.22 0.24 0.26 1" mesh="gp80_negative" />
+                                          <geom name="right_jaw_negative_pad" size="0.012 0.004 0.017" pos="0 -0.004 0.13" type="box" contype="2" conaffinity="3" condim="6" friction="1 0.01 0.001" solref="0.008" solimp="0.95 0.99" rgba="0.08 0.09 0.1 1" />
+                                        </body>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="zed_mount" pos="-0.028 0 0.071" gravcomp="0">
+                    <inertial pos="-0.0117122 -4.67235e-12 0.0339118" quat="0.993083 0 -0.117416 0" mass="0.0994116" diaginertia="9.89666e-05 9.57905e-05 3.59393e-05" />
+                    <geom type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.06 0.28 0.32 1" mesh="zed_short_triangular_40deg_mm" />
+                    <body name="zed_camera_link" pos="0.00192836 0 0.0672981" quat="0.939693 0 0.34202 0" gravcomp="0">
+                      <body name="zed_camera_center" pos="0 0 0.015" gravcomp="0">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.166" diaginertia="0.00043 0.00043 4e-05" />
+                        <geom pos="-0.01 0 0" quat="1 0 0 0" type="mesh" contype="2" conaffinity="3" group="1" friction="0.8" rgba="0.25 0.25 0.25 1" mesh="zed2i" />
+                        <body name="zed_left_camera_frame" pos="-0.01 0.06 0" gravcomp="0">
+                          <body name="zed_left_camera_frame_optical" quat="0.5 -0.5 0.5 -0.5" gravcomp="0">
+                            <camera name="policy_rgb" pos="0 0 0.02515" quat="0 1 0 0" fovy="72.9392" />
+                          </body>
+                        </body>
+                        <body name="zed_right_camera_frame" pos="-0.01 -0.06 0" gravcomp="0">
+                          <body name="zed_right_camera_frame_optical" quat="0.5 -0.5 0.5 -0.5" gravcomp="0" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="entity_table_body" pos="0.86 0 -0.09" gravcomp="0">
+      <geom name="entity_table_top" size="0.6 0.4 0.025" pos="0 0 0.725" type="box" friction="0.8" rgba="0.64 0.42 0.23 1" />
+      <geom name="entity_table_leg_front_left" size="0.04 0.04 0.35" pos="-0.52 0.32 0.35" type="box" friction="0.8" rgba="0.38 0.25 0.14 1" />
+      <geom name="entity_table_leg_front_right" size="0.04 0.04 0.35" pos="-0.52 -0.32 0.35" type="box" friction="0.8" rgba="0.38 0.25 0.14 1" />
+      <geom name="entity_table_leg_back_left" size="0.04 0.04 0.35" pos="0.52 0.32 0.35" type="box" friction="0.8" rgba="0.38 0.25 0.14 1" />
+      <geom name="entity_table_leg_back_right" size="0.04 0.04 0.35" pos="0.52 -0.32 0.35" type="box" friction="0.8" rgba="0.38 0.25 0.14 1" />
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="mobile_base" body2="maver_x4_asm_maver_x4_base_link" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_maver_x4_link_yaw1" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_maver_x4_link_wheel1" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_maver_x4_link_yaw2" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_maver_x4_link_wheel2" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_maver_x4_link_yaw3" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_maver_x4_link_wheel3" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_maver_x4_link_yaw4" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_maver_x4_link_wheel4" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_maver_x4_mount1" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_robot_base" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_robot_link1" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_robot_mount1" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_URDF_base_link" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="mobile_base" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="mobile_base" body2="zed_mount" />
+    <exclude body1="mobile_base" body2="zed_camera_link" />
+    <exclude body1="mobile_base" body2="zed_camera_center" />
+    <exclude body1="mobile_base" body2="zed_left_camera_frame" />
+    <exclude body1="mobile_base" body2="zed_left_camera_frame_optical" />
+    <exclude body1="mobile_base" body2="zed_right_camera_frame" />
+    <exclude body1="mobile_base" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_maver_x4_link_yaw1" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_maver_x4_link_wheel1" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_maver_x4_link_yaw2" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_maver_x4_link_wheel2" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_maver_x4_link_yaw3" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_maver_x4_link_wheel3" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_maver_x4_link_yaw4" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_maver_x4_link_wheel4" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_maver_x4_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_robot_base" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_robot_link1" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_robot_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_URDF_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_base_link" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_maver_x4_link_wheel1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_maver_x4_link_yaw2" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_maver_x4_link_wheel2" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_maver_x4_link_yaw3" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_maver_x4_link_wheel3" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_maver_x4_link_yaw4" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_maver_x4_link_wheel4" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_maver_x4_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_robot_base" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_robot_link1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_robot_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_URDF_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw1" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_maver_x4_link_yaw2" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_maver_x4_link_wheel2" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_maver_x4_link_yaw3" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_maver_x4_link_wheel3" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_maver_x4_link_yaw4" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_maver_x4_link_wheel4" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_maver_x4_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_robot_base" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_robot_link1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_robot_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_URDF_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel1" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_maver_x4_link_wheel2" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_maver_x4_link_yaw3" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_maver_x4_link_wheel3" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_maver_x4_link_yaw4" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_maver_x4_link_wheel4" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_maver_x4_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_robot_base" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_robot_link1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_robot_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_URDF_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw2" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_maver_x4_link_yaw3" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_maver_x4_link_wheel3" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_maver_x4_link_yaw4" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_maver_x4_link_wheel4" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_maver_x4_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_robot_base" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_robot_link1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_robot_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_URDF_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel2" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_maver_x4_link_wheel3" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_maver_x4_link_yaw4" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_maver_x4_link_wheel4" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_maver_x4_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_robot_base" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_robot_link1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_robot_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_URDF_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw3" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="maver_x4_asm_maver_x4_link_yaw4" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="maver_x4_asm_maver_x4_link_wheel4" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="maver_x4_asm_maver_x4_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="maver_x4_asm_robot_base" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="maver_x4_asm_robot_link1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="maver_x4_asm_robot_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="maver_x4_asm_URDF_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel3" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="maver_x4_asm_maver_x4_link_wheel4" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="maver_x4_asm_maver_x4_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="maver_x4_asm_robot_base" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="maver_x4_asm_robot_link1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="maver_x4_asm_robot_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="maver_x4_asm_URDF_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_yaw4" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="maver_x4_asm_maver_x4_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="maver_x4_asm_robot_base" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="maver_x4_asm_robot_link1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="maver_x4_asm_robot_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="maver_x4_asm_URDF_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_link_wheel4" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="maver_x4_asm_robot_base" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="maver_x4_asm_robot_link1" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="maver_x4_asm_robot_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="maver_x4_asm_URDF_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_maver_x4_mount1" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_robot_base" body2="maver_x4_asm_robot_link1" />
+    <exclude body1="maver_x4_asm_robot_base" body2="maver_x4_asm_robot_mount1" />
+    <exclude body1="maver_x4_asm_robot_base" body2="maver_x4_asm_URDF_base_link" />
+    <exclude body1="maver_x4_asm_robot_base" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="maver_x4_asm_robot_base" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_robot_base" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_robot_base" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_robot_base" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_robot_base" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_robot_base" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_robot_base" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_robot_base" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_robot_base" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_robot_base" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_robot_base" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_robot_base" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_robot_base" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="maver_x4_asm_robot_mount1" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="maver_x4_asm_URDF_base_link" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_robot_link1" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="maver_x4_asm_URDF_base_link" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_robot_mount1" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_URDF_base_link" body2="maver_x4_asm_URDF_link_1" />
+    <exclude body1="maver_x4_asm_URDF_base_link" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_URDF_base_link" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_URDF_base_link" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_URDF_base_link" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_URDF_base_link" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_URDF_base_link" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_URDF_base_link" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_URDF_base_link" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_URDF_base_link" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_URDF_base_link" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_URDF_base_link" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_URDF_base_link" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_URDF_base_link" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="maver_x4_asm_URDF_mount1" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="maver_x4_asm_7_urdf_SLDASM_link_2" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="maver_x4_asm_7_urdf_SLDASM2_link_2" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_URDF_link_1" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_URDF_mount1" body2="maver_x4_asm_7_urdf_SLDASM_base_link" />
+    <exclude body1="maver_x4_asm_URDF_mount1" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_URDF_mount1" body2="maver_x4_asm_7_urdf_SLDASM_link_2" />
+    <exclude body1="maver_x4_asm_URDF_mount1" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_URDF_mount1" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_URDF_mount1" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_URDF_mount1" body2="maver_x4_asm_7_urdf_SLDASM2_link_2" />
+    <exclude body1="maver_x4_asm_URDF_mount1" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_URDF_mount1" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_URDF_mount1" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_URDF_mount1" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_URDF_mount1" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_URDF_mount1" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_URDF_mount1" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_base_link" body2="maver_x4_asm_7_urdf_SLDASM_link_1" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_base_link" body2="maver_x4_asm_7_urdf_SLDASM_link_2" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_base_link" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_base_link" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_base_link" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_base_link" body2="maver_x4_asm_7_urdf_SLDASM2_link_2" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_base_link" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_base_link" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_base_link" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_base_link" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_base_link" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_base_link" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_base_link" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_1" body2="maver_x4_asm_7_urdf_SLDASM_link_2" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_1" body2="maver_x4_asm_7_urdf_SLDASM_link_3" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_1" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_1" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_1" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_1" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_1" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_1" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_1" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_1" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_1" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_1" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_2" body2="maver_x4_asm_7_urdf_SLDASM_link_3" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_2" body2="maver_x4_asm_7_urdf_SLDASM_link_4" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_2" body2="maver_x4_asm_URDF_mount2" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_2" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_2" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_2" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_2" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_2" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_2" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_2" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_2" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_3" body2="maver_x4_asm_7_urdf_SLDASM_link_4" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_3" body2="maver_x4_asm_7_urdf_SLDASM_link_5" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_4" body2="maver_x4_asm_7_urdf_SLDASM_link_5" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_4" body2="maver_x4_asm_7_urdf_SLDASM_link_6" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_5" body2="maver_x4_asm_7_urdf_SLDASM_link_6" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_5" body2="maver_x4_asm_7_urdf_SLDASM_link_7" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_5" body2="maver_x4_asm_mount1" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_5" body2="robot_base" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_6" body2="maver_x4_asm_7_urdf_SLDASM_link_7" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_6" body2="maver_x4_asm_mount1" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_6" body2="robot_base" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_7" body2="maver_x4_asm_mount1" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM_link_7" body2="robot_base" />
+    <exclude body1="maver_x4_asm_mount1" body2="robot_base" />
+    <exclude body1="robot_base" body2="left_jaw_positive" />
+    <exclude body1="robot_base" body2="left_jaw_negative" />
+    <exclude body1="left_jaw_positive" body2="left_jaw_negative" />
+    <exclude body1="maver_x4_asm_URDF_mount2" body2="maver_x4_asm_7_urdf_SLDASM2_base_link" />
+    <exclude body1="maver_x4_asm_URDF_mount2" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_URDF_mount2" body2="maver_x4_asm_7_urdf_SLDASM2_link_2" />
+    <exclude body1="maver_x4_asm_URDF_mount2" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_URDF_mount2" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_URDF_mount2" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_URDF_mount2" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_URDF_mount2" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_URDF_mount2" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_URDF_mount2" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_base_link" body2="maver_x4_asm_7_urdf_SLDASM2_link_1" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_base_link" body2="maver_x4_asm_7_urdf_SLDASM2_link_2" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_base_link" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_base_link" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_base_link" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_base_link" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_base_link" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_base_link" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_base_link" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_1" body2="maver_x4_asm_7_urdf_SLDASM2_link_2" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_1" body2="maver_x4_asm_7_urdf_SLDASM2_link_3" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_1" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_1" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_1" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_1" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_1" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_1" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_1" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_2" body2="maver_x4_asm_7_urdf_SLDASM2_link_3" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_2" body2="maver_x4_asm_7_urdf_SLDASM2_link_4" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_2" body2="zed_mount" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_2" body2="zed_camera_link" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_2" body2="zed_camera_center" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_2" body2="zed_left_camera_frame" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_2" body2="zed_left_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_2" body2="zed_right_camera_frame" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_2" body2="zed_right_camera_frame_optical" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_3" body2="maver_x4_asm_7_urdf_SLDASM2_link_4" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_3" body2="maver_x4_asm_7_urdf_SLDASM2_link_5" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_4" body2="maver_x4_asm_7_urdf_SLDASM2_link_5" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_4" body2="maver_x4_asm_7_urdf_SLDASM2_link_6" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_5" body2="maver_x4_asm_7_urdf_SLDASM2_link_6" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_5" body2="maver_x4_asm_7_urdf_SLDASM2_link_7" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_5" body2="maver_x4_asm_mount2" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_5" body2="robot2_base" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_6" body2="maver_x4_asm_7_urdf_SLDASM2_link_7" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_6" body2="maver_x4_asm_mount2" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_6" body2="robot2_base" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_7" body2="maver_x4_asm_mount2" />
+    <exclude body1="maver_x4_asm_7_urdf_SLDASM2_link_7" body2="robot2_base" />
+    <exclude body1="maver_x4_asm_mount2" body2="robot2_base" />
+    <exclude body1="robot2_base" body2="right_jaw_positive" />
+    <exclude body1="robot2_base" body2="right_jaw_negative" />
+    <exclude body1="right_jaw_positive" body2="right_jaw_negative" />
+    <exclude body1="zed_mount" body2="zed_camera_link" />
+    <exclude body1="zed_mount" body2="zed_camera_center" />
+    <exclude body1="zed_mount" body2="zed_left_camera_frame" />
+    <exclude body1="zed_mount" body2="zed_left_camera_frame_optical" />
+    <exclude body1="zed_mount" body2="zed_right_camera_frame" />
+    <exclude body1="zed_mount" body2="zed_right_camera_frame_optical" />
+    <exclude body1="zed_camera_link" body2="zed_camera_center" />
+    <exclude body1="zed_camera_link" body2="zed_left_camera_frame" />
+    <exclude body1="zed_camera_link" body2="zed_left_camera_frame_optical" />
+    <exclude body1="zed_camera_link" body2="zed_right_camera_frame" />
+    <exclude body1="zed_camera_link" body2="zed_right_camera_frame_optical" />
+    <exclude body1="zed_camera_center" body2="zed_left_camera_frame" />
+    <exclude body1="zed_camera_center" body2="zed_left_camera_frame_optical" />
+    <exclude body1="zed_camera_center" body2="zed_right_camera_frame" />
+    <exclude body1="zed_camera_center" body2="zed_right_camera_frame_optical" />
+    <exclude body1="zed_left_camera_frame" body2="zed_left_camera_frame_optical" />
+    <exclude body1="zed_left_camera_frame" body2="zed_right_camera_frame" />
+    <exclude body1="zed_left_camera_frame" body2="zed_right_camera_frame_optical" />
+    <exclude body1="zed_left_camera_frame_optical" body2="zed_right_camera_frame" />
+    <exclude body1="zed_left_camera_frame_optical" body2="zed_right_camera_frame_optical" />
+    <exclude body1="zed_right_camera_frame" body2="zed_right_camera_frame_optical" />
+  </contact>
+
+  <actuator>
+    <general name="velocity_mobile_base_x" joint="mobile_base_x" ctrllimited="true" ctrlrange="-0.5 0.5" forcelimited="true" forcerange="-400 400" biastype="affine" gainprm="5000" biasprm="0 0 -5000" />
+    <general name="velocity_mobile_base_y" joint="mobile_base_y" ctrllimited="true" ctrlrange="-0.5 0.5" forcelimited="true" forcerange="-400 400" biastype="affine" gainprm="5000" biasprm="0 0 -5000" />
+    <general name="velocity_mobile_base_yaw" joint="mobile_base_yaw" ctrllimited="true" ctrlrange="-0.25 0.25" forcelimited="true" forcerange="-80 80" biastype="affine" gainprm="200" biasprm="0 0 -200" />
+    <general name="position_maver_x4_asm_URDF_joint_1" joint="maver_x4_asm_URDF_joint_1" ctrllimited="false" ctrlrange="0 0.435" forcerange="-1800 1800" biastype="affine" biasprm="0 0 -50000 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_maver_x4_asm_7_urdf_SLDASM_joint_1" joint="maver_x4_asm_7_urdf_SLDASM_joint_1" ctrllimited="false" ctrlrange="-2.7925 2.7925" forcerange="-52 52" biastype="affine" biasprm="0 -250 -9.75 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_maver_x4_asm_7_urdf_SLDASM_joint_2" joint="maver_x4_asm_7_urdf_SLDASM_joint_2" ctrllimited="false" ctrlrange="-1.2217 2.1817" forcerange="-52 52" biastype="affine" biasprm="0 -250 -9.75 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_maver_x4_asm_7_urdf_SLDASM_joint_3" joint="maver_x4_asm_7_urdf_SLDASM_joint_3" ctrllimited="false" ctrlrange="-2.7925 2.7925" forcerange="-28 28" biastype="affine" biasprm="0 -200 -4.875 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_maver_x4_asm_7_urdf_SLDASM_joint_4" joint="maver_x4_asm_7_urdf_SLDASM_joint_4" ctrllimited="false" ctrlrange="-1.0472 2.1817" forcerange="-28 28" biastype="affine" biasprm="0 -200 -4.875 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_maver_x4_asm_7_urdf_SLDASM_joint_5" joint="maver_x4_asm_7_urdf_SLDASM_joint_5" ctrllimited="false" ctrlrange="-2.7925 2.7925" forcerange="-6.7999999999999998 6.7999999999999998" biastype="affine" biasprm="0 -150 -2.4375 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_maver_x4_asm_7_urdf_SLDASM_joint_6" joint="maver_x4_asm_7_urdf_SLDASM_joint_6" ctrllimited="false" ctrlrange="-0.87266 0.87266" forcerange="-6.7999999999999998 6.7999999999999998" biastype="affine" biasprm="0 -150 -2.4375 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_maver_x4_asm_7_urdf_SLDASM_joint_7" joint="maver_x4_asm_7_urdf_SLDASM_joint_7" ctrllimited="false" ctrlrange="-0.7854 0.7854" forcerange="-6.7999999999999998 6.7999999999999998" biastype="affine" biasprm="0 -150 -2.4375 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_maver_x4_asm_7_urdf_SLDASM2_joint_1" joint="maver_x4_asm_7_urdf_SLDASM2_joint_1" ctrllimited="false" ctrlrange="-2.7925 2.7925" forcerange="-52 52" biastype="affine" biasprm="0 -250 -9.75 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_maver_x4_asm_7_urdf_SLDASM2_joint_2" joint="maver_x4_asm_7_urdf_SLDASM2_joint_2" ctrllimited="false" ctrlrange="-1.2217 2.1817" forcerange="-52 52" biastype="affine" biasprm="0 -250 -9.75 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_maver_x4_asm_7_urdf_SLDASM2_joint_3" joint="maver_x4_asm_7_urdf_SLDASM2_joint_3" ctrllimited="false" ctrlrange="-2.7925 2.7925" forcerange="-28 28" biastype="affine" biasprm="0 -200 -4.875 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_maver_x4_asm_7_urdf_SLDASM2_joint_4" joint="maver_x4_asm_7_urdf_SLDASM2_joint_4" ctrllimited="false" ctrlrange="-1.0472 2.1817" forcerange="-28 28" biastype="affine" biasprm="0 -200 -4.875 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_maver_x4_asm_7_urdf_SLDASM2_joint_5" joint="maver_x4_asm_7_urdf_SLDASM2_joint_5" ctrllimited="false" ctrlrange="-2.7925 2.7925" forcerange="-6.7999999999999998 6.7999999999999998" biastype="affine" biasprm="0 -150 -2.4375 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_maver_x4_asm_7_urdf_SLDASM2_joint_6" joint="maver_x4_asm_7_urdf_SLDASM2_joint_6" ctrllimited="false" ctrlrange="-0.87266 0.87266" forcerange="-6.7999999999999998 6.7999999999999998" biastype="affine" biasprm="0 -150 -2.4375 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_maver_x4_asm_7_urdf_SLDASM2_joint_7" joint="maver_x4_asm_7_urdf_SLDASM2_joint_7" ctrllimited="false" ctrlrange="-0.7854 0.7854" forcerange="-6.7999999999999998 6.7999999999999998" biastype="affine" biasprm="0 -150 -2.4375 0 0 0 0 0 0 0" forcelimited="true" gainprm="1 0 0 0 0 0 0 0 0 0" />
+    <general name="position_left_jaw_positive" joint="left_jaw_positive" ctrlrange="0 0.04" forcerange="-15 15" biastype="affine" gainprm="1800" biasprm="0 -1800 -16" />
+    <general name="position_left_jaw_negative" joint="left_jaw_negative" ctrlrange="0 0.04" forcerange="-15 15" biastype="affine" gainprm="1800" biasprm="0 -1800 -16" />
+    <general name="position_right_jaw_positive" joint="right_jaw_positive" ctrlrange="0 0.04" forcerange="-15 15" biastype="affine" gainprm="1800" biasprm="0 -1800 -16" />
+    <general name="position_right_jaw_negative" joint="right_jaw_negative" ctrlrange="0 0.04" forcerange="-15 15" biastype="affine" gainprm="1800" biasprm="0 -1800 -16" />
+  </actuator>
+
+  <sensor>
+    <jointpos joint="maver_x4_asm_URDF_joint_1" name="encoder_position_maver_x4_asm_URDF_joint_1" />
+    <jointvel joint="maver_x4_asm_URDF_joint_1" name="encoder_velocity_maver_x4_asm_URDF_joint_1" />
+    <jointpos joint="maver_x4_asm_7_urdf_SLDASM_joint_1" name="encoder_position_maver_x4_asm_7_urdf_SLDASM_joint_1" />
+    <jointvel joint="maver_x4_asm_7_urdf_SLDASM_joint_1" name="encoder_velocity_maver_x4_asm_7_urdf_SLDASM_joint_1" />
+    <jointpos joint="maver_x4_asm_7_urdf_SLDASM_joint_2" name="encoder_position_maver_x4_asm_7_urdf_SLDASM_joint_2" />
+    <jointvel joint="maver_x4_asm_7_urdf_SLDASM_joint_2" name="encoder_velocity_maver_x4_asm_7_urdf_SLDASM_joint_2" />
+    <jointpos joint="maver_x4_asm_7_urdf_SLDASM_joint_3" name="encoder_position_maver_x4_asm_7_urdf_SLDASM_joint_3" />
+    <jointvel joint="maver_x4_asm_7_urdf_SLDASM_joint_3" name="encoder_velocity_maver_x4_asm_7_urdf_SLDASM_joint_3" />
+    <jointpos joint="maver_x4_asm_7_urdf_SLDASM_joint_4" name="encoder_position_maver_x4_asm_7_urdf_SLDASM_joint_4" />
+    <jointvel joint="maver_x4_asm_7_urdf_SLDASM_joint_4" name="encoder_velocity_maver_x4_asm_7_urdf_SLDASM_joint_4" />
+    <jointpos joint="maver_x4_asm_7_urdf_SLDASM_joint_5" name="encoder_position_maver_x4_asm_7_urdf_SLDASM_joint_5" />
+    <jointvel joint="maver_x4_asm_7_urdf_SLDASM_joint_5" name="encoder_velocity_maver_x4_asm_7_urdf_SLDASM_joint_5" />
+    <jointpos joint="maver_x4_asm_7_urdf_SLDASM_joint_6" name="encoder_position_maver_x4_asm_7_urdf_SLDASM_joint_6" />
+    <jointvel joint="maver_x4_asm_7_urdf_SLDASM_joint_6" name="encoder_velocity_maver_x4_asm_7_urdf_SLDASM_joint_6" />
+    <jointpos joint="maver_x4_asm_7_urdf_SLDASM_joint_7" name="encoder_position_maver_x4_asm_7_urdf_SLDASM_joint_7" />
+    <jointvel joint="maver_x4_asm_7_urdf_SLDASM_joint_7" name="encoder_velocity_maver_x4_asm_7_urdf_SLDASM_joint_7" />
+    <jointpos joint="maver_x4_asm_7_urdf_SLDASM2_joint_1" name="encoder_position_maver_x4_asm_7_urdf_SLDASM2_joint_1" />
+    <jointvel joint="maver_x4_asm_7_urdf_SLDASM2_joint_1" name="encoder_velocity_maver_x4_asm_7_urdf_SLDASM2_joint_1" />
+    <jointpos joint="maver_x4_asm_7_urdf_SLDASM2_joint_2" name="encoder_position_maver_x4_asm_7_urdf_SLDASM2_joint_2" />
+    <jointvel joint="maver_x4_asm_7_urdf_SLDASM2_joint_2" name="encoder_velocity_maver_x4_asm_7_urdf_SLDASM2_joint_2" />
+    <jointpos joint="maver_x4_asm_7_urdf_SLDASM2_joint_3" name="encoder_position_maver_x4_asm_7_urdf_SLDASM2_joint_3" />
+    <jointvel joint="maver_x4_asm_7_urdf_SLDASM2_joint_3" name="encoder_velocity_maver_x4_asm_7_urdf_SLDASM2_joint_3" />
+    <jointpos joint="maver_x4_asm_7_urdf_SLDASM2_joint_4" name="encoder_position_maver_x4_asm_7_urdf_SLDASM2_joint_4" />
+    <jointvel joint="maver_x4_asm_7_urdf_SLDASM2_joint_4" name="encoder_velocity_maver_x4_asm_7_urdf_SLDASM2_joint_4" />
+    <jointpos joint="maver_x4_asm_7_urdf_SLDASM2_joint_5" name="encoder_position_maver_x4_asm_7_urdf_SLDASM2_joint_5" />
+    <jointvel joint="maver_x4_asm_7_urdf_SLDASM2_joint_5" name="encoder_velocity_maver_x4_asm_7_urdf_SLDASM2_joint_5" />
+    <jointpos joint="maver_x4_asm_7_urdf_SLDASM2_joint_6" name="encoder_position_maver_x4_asm_7_urdf_SLDASM2_joint_6" />
+    <jointvel joint="maver_x4_asm_7_urdf_SLDASM2_joint_6" name="encoder_velocity_maver_x4_asm_7_urdf_SLDASM2_joint_6" />
+    <jointpos joint="maver_x4_asm_7_urdf_SLDASM2_joint_7" name="encoder_position_maver_x4_asm_7_urdf_SLDASM2_joint_7" />
+    <jointvel joint="maver_x4_asm_7_urdf_SLDASM2_joint_7" name="encoder_velocity_maver_x4_asm_7_urdf_SLDASM2_joint_7" />
+    <jointpos joint="left_jaw_positive" name="encoder_position_left_jaw_positive" />
+    <jointpos joint="left_jaw_negative" name="encoder_position_left_jaw_negative" />
+    <jointpos joint="right_jaw_positive" name="encoder_position_right_jaw_positive" />
+    <jointpos joint="right_jaw_negative" name="encoder_position_right_jaw_negative" />
+  </sensor>
+
+  <keyframe>
+    <key name="initial" qpos="0 0 0 0.3 1.57851 1.57117 0.00463147 0.0185173 -0.0209868 0.102566 -0.0539 0.04 0.04 -1.58644 1.50452 -0.066098 0.0601973 0.0322804 0.0696427 -0.13406 0.04 0.04" ctrl="0 0 0 158.173 394.723 392.798 0.926284 3.70698 -3.14713 15.429 -8.11615 -396.671 375.704 -13.2224 11.9822 4.8412 10.4866 -20.1711 0.04 0.04 0.04 0.04" />
+  </keyframe>
+</mujoco>
