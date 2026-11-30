@@ -23,6 +23,60 @@ The simulated bottle is a free-standing approximation of a 16 oz aluminum bottle
 | [Earlier position-only replay](outputs/HexFellow%20bottle%20replay/) | Baseline with the wrists held fixed |
 | [Sensor-overlay video](outputs/UMI005%20-%20Bottle%20and%20cap%20-%20force%20on%20each%20fingertip.mp4) | Original demonstration with fingertip-force labels |
 
+## Filter a folder of UMI recordings
+
+**[Team filtering checkpoint, sample clips, and validation instructions](outputs/filtering-checkpoint/README.md)** · [Per-recording results](outputs/filtering-checkpoint/per-recording.csv)
+
+From the repo root, use an environment with Python 3.10+, NumPy, MCAP, and protobuf. The simulator environment also includes these packages.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy 'mcap>=1,<2' 'protobuf>=4,<7'
+.venv/bin/python work/bottle-quality/filter_recordings.py ~/Downloads --out ~/umi-filtered
+```
+
+Supply a folder, a list of individual chunks, or several inputs. The filter recognizes the original `UMI003/session/chunk/data.mcap` hierarchy and flattened Cloud Console download names. It groups chunks by device and recording, processes one recording at a time, and prints the path to a fresh run directory. Times start at the first available pose in each recording. Missing start or stop markers and gaps between available poses enter the review queue. An unreadable session gets an error entry, other sessions continue, and the command returns a nonzero exit status.
+
+| Output | How to use it |
+| --- | --- |
+| `summary.json` | Check which sessions loaded and how many hand positions were observed, estimated, or flagged. |
+| `per_video.csv` | One row per recording with kept, interpolated, and withheld hand-position sample counts. |
+| Per-session `segments.csv` | First and last sample times for each consecutive run of the same label on each hand. Withheld samples are excluded from the replay candidate pending review. Raw measurements remain in the MCAP. |
+| `review.csv` | Find the recording, hand, time range, and reason for each unresolved event. Compare it with the original footage. |
+| Per-session `poses.csv` | Inspect raw XYZ and wrist orientation, candidate XYZ, and the status at every original timestamp. An unresolved hand sample has blank candidate XYZ. |
+| Per-session `timeline.csv` | Use the floor-frame candidates and recorded wrist orientations alongside timestamp-aligned jaw encoders and fingertip forces. Inspect the review queue before using a trajectory for retargeting. A failed transform or sensor join is recorded for review. |
+| Per-session `audit.json` | Inspect each decision, the evidence used, the source chunks, and the absolute timestamps for video lookup. |
+
+To find water-bottle sessions in a mixed local folder, install `faster-whisper` in the filter environment and run the offline microphone screening command with a local model. It writes one row per recording and preserves the recognized narration. A mention of twisting a cap can occur in another task, and speech recognition can miss “bottle.” Check candidate and ambiguous sessions against wrist footage or collection logs before counting cohort coverage.
+
+```bash
+.venv/bin/python work/bottle-quality/bottle_narration.py ~/Downloads --model /path/to/local-whisper-model --out task-inventory.csv
+```
+
+To run audio screening and pose filtering together, point the cohort runner at the local dataset folder or the assigned Cloud Storage prefix. A cloud run requires a signed-in Google Cloud CLI with read access. It stages the raw chunks for one session at a time, records the narration, filters bottle candidates, and lists ambiguous or apparently unrelated sessions for task review. The cohort CSV updates after each recording; rerunning against the same source resumes completed sessions.
+
+```bash
+.venv/bin/python work/bottle-quality/screen_cohort.py gs://gradient-umi-gripper-data/C106a --model /path/to/local-whisper-model --out ~/umi-bottle-cohort
+```
+
+To apply the pose filter to every recording in a GCS object inventory, use the full-cohort command below. It expects the JSON object list with `name`, `generation`, `size`, and `crc32c` fields. Install `google-crc32c` alongside the filter and speech dependencies. The command reuses the active Cloud SDK account and resumes from completed session folders. The first eight seconds of microphone audio provide a candidate task label when the narration is clear. Otherwise it checks later audio and keeps unclear tasks in the inventory. Every task receives the same full-duration pose filter.
+
+```bash
+.venv/bin/python work/bottle-quality/filter_cohort.py /path/to/inventory.json --bucket gradient-umi-gripper-data --model /path/to/local-whisper-model --out ~/umi-all-sessions
+```
+
+For a small blinded review, run `python work/bottle-quality/sample_review.py path/to/cohort path/to/new-review` in the video environment with PyAV, Pillow and imageio-ffmpeg installed. The default selects up to two distinct sessions per available category with a fixed seed and renders five seconds from each selection. It also samples uncertain task labels. Share the ZIP with reviewers and keep the separate answer key for comparison. Use the same authorized Cloud SDK configuration for cloud sources.
+
+The filter screens each hand for a repeated position followed by a jump, individual abrupt steps, a one-sample excursion that immediately returns, rotation steps, invalid poses, and timestamp gaps. A position step triggers at 1 cm and 1 m/s. A rapid step on its own stays flagged. A possible repair must have locked, contiguous samples and clean neighbors on both sides. For gaps up to 120 ms the motion measured just before and after must predict the opposite endpoint within 3–7 mm and be locally smooth. A one-sample spike gets a time-weighted straight interpolation. A frozen interval gets a straight 3D path with cubic timing from the neighboring velocities. Longer gaps up to 350 ms require independent image observations consistent with the proposed timing. The filter estimates XYZ only. The MCAPs retain the original sensor streams.
+
+The optional [camera evidence](work/bottle-quality/evidence/) is a saved track of two features first identified in the bottle footage, produced by [the original visual check](work/bottle-quality/visual_check.py). The detector discovers candidate intervals before looking for evidence that overlaps them. Supply other tracks with `--evidence DIRECTORY` using the same file naming and columns. Each track gives the wrist feature's pixel position relative to a reference feature, its timestamp on the MCAP log clock, and a match score. The batch filter does not extract new image tracks. A review entry means the interval needs inspection. These pilot thresholds do not establish physical replay feasibility.
+
+To check repair accuracy on your own batch, run the following from the repo root with the run directory printed above. This injects a brief freeze or a 6 cm single-sample spike into previously observed movement and reports errors against the withheld measurements.
+
+```bash
+.venv/bin/python work/bottle-quality/validate_repairs.py ~/umi-filtered/RUN_DIRECTORY
+```
+
 ## Orbit the saved 3D replay
 
 Clone with the robot assets. The submodule pins [Zi Wang's HexFellow simulator](https://github.com/ZiWang1105/hexfellow-deploy-106/tree/9ba8ea5f0aa7115a9d2f9b905c8a456904f92dd9).

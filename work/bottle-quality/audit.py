@@ -3,11 +3,12 @@
 import csv
 import json
 import os
+import sys
 from pathlib import Path
 
 import numpy as np
 from mcap.reader import NonSeekingReader
-from visual_check import check as check_opposing_view
+from pose_filter import analyze, bounded_chord, runs
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "outputs" / "Bottle motion audit"
@@ -34,114 +35,6 @@ def read_session():
     if np.any(np.diff(stamps) <= 0):
         raise ValueError("Non-monotonic pose timestamps across input chunks")
     return rows, stamps, (stamps - stamps[0]) * 1e-9
-
-
-def runs(mask):
-    edges = np.flatnonzero(np.diff(np.r_[False, mask, False].astype(int)))
-    return list(zip(edges[::2], edges[1::2]))
-
-
-def analyze(t, rows, side):
-    observations = [record[side] for _, record in rows]
-    p = np.array([[obs[k] for k in "xyz"] for obs in observations])
-    q = np.array([obs["q"] for obs in observations])
-    lock = np.array([obs["locked"] for obs in observations])
-    norm = np.linalg.norm(q, axis=1)
-    dt = np.diff(t)
-    dp = np.linalg.norm(np.diff(p, axis=0), axis=1)
-    angle = np.degrees(
-        2
-        * np.arccos(
-            np.clip(abs(np.sum(q[:-1] * q[1:], axis=1) / (norm[:-1] * norm[1:])), 0, 1)
-        )
-    )
-    valid = (
-        lock
-        & np.isfinite(p).all(axis=1)
-        & np.isfinite(q).all(axis=1)
-        & (abs(norm - 1) < 0.01)
-    )
-    status = np.full(len(t), "observed", dtype=object)
-    status[~valid] = "invalid_pose"
-    events = []
-    for i in np.flatnonzero((dp >= 0.01) & (dp / dt >= 1.0)):
-        start = i
-        while start > 0 and dp[start - 1] < 1e-9:
-            start -= 1
-        held = t[i] - t[start]
-        restart = i + 1
-        if held >= 0.20:
-            status[start:restart] = "unresolved_hold"
-            kind = "frozen_position_then_jump"
-        else:
-            status[restart] = "review_step"
-            kind = "unexplained_position_step"
-        events.append(
-            dict(
-                side=side,
-                kind=kind,
-                start=int(start),
-                last=int(i),
-                restart=int(restart),
-                step_cm=float(dp[i] * 100),
-                speed=float(dp[i] / dt[i]),
-            )
-        )
-    for start, end in runs(dp < 1e-9):
-        if t[end] - t[start] >= 0.20 and not np.any(
-            status[start : end + 1] != "observed"
-        ):
-            status[start : end + 1] = "review_constant"
-            events.append(
-                dict(
-                    side=side,
-                    kind="constant_position_review",
-                    start=int(start),
-                    last=int(end),
-                )
-            )
-    for i in np.flatnonzero((angle >= 8) & (angle / dt >= 600)):
-        status[i + 1] = "review_rotation"
-        events.append(
-            dict(side=side, kind="orientation_step", start=int(i), last=int(i + 1))
-        )
-    for i in np.flatnonzero(dt > 0.030):
-        events.append(
-            dict(side=side, kind="timestamp_gap", start=int(i), last=int(i + 1))
-        )
-        if status[i + 1] == "observed":
-            status[i + 1] = "review_time_gap"
-    return dict(
-        position=p,
-        quaternion=q,
-        locked=lock,
-        status=status,
-        events=events,
-        angles=angle,
-        valid=valid,
-    )
-
-
-def bounded_chord(t, p, a, b):
-    """Position along the endpoint chord, eased using the observed entry and exit speeds."""
-    delta = p[b] - p[a]
-    length = np.linalg.norm(delta)
-    duration = t[b] - t[a]
-    u = (t[a : b + 1] - t[a]) / duration
-    before = np.where((t >= t[a] - 0.055) & (t < t[a]))[0]
-    after = np.where((t > t[b]) & (t <= t[b] + 0.055))[0]
-    if len(before) < 2 or len(after) < 2 or length < 1e-6:
-        raise ValueError("Insufficient boundary evidence")
-    v0 = (p[a] - p[before[0]]) / (t[a] - t[before[0]])
-    v1 = (p[after[-1]] - p[b]) / (t[after[-1]] - t[b])
-    rates = np.maximum(0, np.array([v0 @ delta, v1 @ delta]) * duration / length**2)
-    rates *= min(1, 3 / max(np.linalg.norm(rates), 1e-12))
-    f = (
-        (-2 * u**3 + 3 * u * u)
-        + (u**3 - 2 * u * u + u) * rates[0]
-        + (u**3 - u * u) * rates[1]
-    )
-    return p[a] + f[:, None] * delta, f
 
 
 def heldout(t, p, status):
@@ -172,19 +65,21 @@ def heldout(t, p, status):
 
 
 def main():
+    from visual_check import check as check_opposing_view
+
     rows, ns, t = read_session()
     data = {side: analyze(t, rows, side) for side in SIDES}
     d = data["left"]
     p = d["position"]
     left_events = d["events"]
+    camera = check_opposing_view(ROOT / "work" / "umi-clip" / SESSION, int(ns[0]))
     event = next(
         e
         for e in left_events
-        if e["kind"] == "frozen_position_then_jump" and 23 < t[e["start"]] < 24
+        if e["kind"] == "frozen_position_then_jump" and camera[0, 0] <= t[e["start"]] < t[e["restart"]] <= camera[-1, 0]
     )
     a, b = event["start"], event["restart"]
     trajectory, fraction = bounded_chord(t, p, a, b)
-    camera = check_opposing_view(ROOT / "work" / "umi-clip" / SESSION, int(ns[0]))
     relative = camera[:, 1:3] - camera[:, 3:5]
     ends = np.array(
         [
@@ -321,4 +216,8 @@ def main():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        from filter_recordings import main as filter_recordings
+
+        sys.exit(filter_recordings())
     main()

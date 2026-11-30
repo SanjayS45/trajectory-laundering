@@ -1,0 +1,14 @@
+{
+  "isolated_spike": {
+    "repaired": 181,
+    "review": 3,
+    "missed": 0,
+    "median_window_max_error_mm": 0.051618100014004235,
+    "worst_sample_error_mm": 0.5615898708968454
+  },
+  "frozen_position_then_jump": {
+    "repaired": 0,
+    "review": 16,
+    "missed": 0
+  }
+}
