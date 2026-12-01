@@ -70,6 +70,9 @@ def table(header, rows):
 
 def main():
     src, dest = Path(sys.argv[1]), Path(sys.argv[2])
+    for name in ("per-recording.csv", "summary.json", "verified-exports.csv", "report.html"):
+        if not (src / name).is_file():
+            sys.exit(f"Missing {src / name}; run report_dataset.py and verify_filtered.py first")
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
