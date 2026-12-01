@@ -13,17 +13,20 @@ import mujoco
 import numpy as np
 
 from model import build
-from replay import DEMO, place_lab_scene, rigid
+from replay import DEMO, place_lab_scene, rigid, shift_support_height
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--hunter-dir", type=Path, required=True)
-    p.add_argument("--fixture", type=Path, default=DEMO / "fixture.json")
+    p.add_argument("--fixture", type=Path, help="Override the saved run fixture")
     p.add_argument("--run", type=Path, required=True)
     p.add_argument("--fps", type=int, default=15)
     a = p.parse_args()
-    fixture = json.loads(a.fixture.read_text())
+    fixture_path = a.fixture or a.run / "run-fixture.json"
+    if a.fixture is None and not fixture_path.exists():
+        fixture_path = DEMO / "fixture.json"
+    fixture = json.loads(fixture_path.read_text())
     reg = json.loads((a.run / "registration.json").read_text())
     if reg.get("clearance_rehearsal"):
         fixture["bottle_placement_adjustment_m"] = [0.30, -0.18, 0.0]
@@ -31,6 +34,7 @@ def main():
         m = build(a.hunter_dir, fixture, Path(tmp) / "plant.xml")
     if reg.get("scene_placement") == "external_registration":
         place_lab_scene(m, fixture, rigid(reg["T_base_tag"]))
+    shift_support_height(m, fixture, reg.get("fixture_height_offset_mm", 0.0))
     d = mujoco.MjData(m)
     wide = mujoco.MjvCamera()
     wide.lookat[:] = [0.25, 0, 0.87]
@@ -56,6 +60,10 @@ def main():
     src = np.load(a.run / "sim-states.npz")
     ts = src["time"]
     poses = src["qpos"]
+    release_latch = (
+        m.equality("cap_thread_engaged").id if "cap_thread" in fixture else None
+    )
+    released = src["cap_released"] if release_latch is not None else None
     with (a.run / "frame-review.csv").open() as f:
         rows = list(csv.DictReader(f))
     w, h = 480, 360
@@ -98,6 +106,8 @@ def main():
             if i and abs(ts[i - 1] - t) < abs(ts[i] - t):
                 i -= 1
             d.qpos[:] = poses[i]
+            if release_latch is not None:
+                d.eq_active[release_latch] = not released[i]
             mujoco.mj_forward(m, d)
             frame = np.empty((h + 52, 2 * w, 3), dtype=np.uint8)
             frame[h:] = [19, 25, 30]
@@ -138,7 +148,12 @@ def main():
             )
             cv2.putText(
                 frame,
-                f"Bottle tilt {tilt:.0f} deg",
+                f"Bottle tilt {tilt:.0f} deg"
+                + (
+                    ("  |  Cap released" if released[i] else "  |  Cap on thread")
+                    if release_latch is not None
+                    else ""
+                ),
                 (w + 12, h + 42),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.48,

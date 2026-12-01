@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+from scipy.spatial.transform import Rotation
 
 from cohort_status import summarize
 from replay import DEMO
@@ -34,6 +35,54 @@ class ReplayTests(unittest.TestCase):
         for a, b in [(0, 1), (2, 3)]:
             self.assertGreater(np.ptp(j[:, a] + j[:, b]), 0.1)
             self.assertGreater(np.ptp(j[:, a] - j[:, b]), 0.1)
+
+    def test_right_grasp_alignment_preserves_recorded_lift_and_left_hand(self):
+        tag = np.eye(4)
+        tag[:3, :3] = Rotation.from_euler("z", 90, degrees=True).as_matrix()
+        original = load_targets(self.timeline, self.fixture, tag, 25)
+        fixture = dict(
+            self.fixture,
+            right_grasp_alignment={
+                "time_and_tag_xyz_m": [
+                    [0, 0, 0, 0],
+                    [20, 0.01, 0, 0],
+                    [26, 0.01, 0, 0],
+                    [30, 0, 0, 0],
+                ]
+            },
+            right_opening_offset_deg=2.8,
+            approach_roll_deg={"right": 12},
+        )
+        t, x, rot, jaws, _ = load_targets(self.timeline, fixture, tag, 25)
+        np.testing.assert_array_equal(t, original[0])
+        np.testing.assert_array_equal(x[:, 0], original[1][:, 0])
+        np.testing.assert_array_equal(rot[:, 0], original[2][:, 0])
+        np.testing.assert_array_equal(jaws[:, :2], original[3][:, :2])
+        carry = (t >= 20) & (t <= 26)
+        offset = x[carry, 1] - original[1][carry, 1]
+        np.testing.assert_allclose(
+            offset, np.broadcast_to([0, 0.01, 0], offset.shape), atol=1e-12
+        )
+        np.testing.assert_allclose(x[t >= 30], original[1][t >= 30])
+        # The fixed orientation offset preserves relative world-frame wrist rotation.
+        base_r = Rotation.from_quat(original[2][:, 1])
+        new_r = Rotation.from_quat(rot[:, 1])
+        residual = (base_r[1:] * base_r[:-1].inv()) * (
+            new_r[1:] * new_r[:-1].inv()
+        ).inv()
+        np.testing.assert_allclose(residual.magnitude(), 0, atol=1e-12)
+        jaw_delta = np.rad2deg(jaws[:, 2:] - original[3][:, 2:])
+        np.testing.assert_allclose(
+            jaw_delta, np.broadcast_to([2.8, -2.8], jaw_delta.shape)
+        )
+
+    def test_invalid_grasp_registration_is_rejected(self):
+        for knots in ([[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0.01, 0, 0], [10, 0, 0, 0]]):
+            fixture = dict(
+                self.fixture, right_grasp_alignment={"time_and_tag_xyz_m": knots}
+            )
+            with self.assertRaisesRegex(ValueError, "Right grasp alignment"):
+                load_targets(self.timeline, fixture, np.eye(4), 25)
 
     def test_withheld_positions_stop_full_recording(self):
         with gzip.open(self.timeline, "rt") as f:

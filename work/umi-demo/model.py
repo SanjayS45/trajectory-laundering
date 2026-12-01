@@ -8,6 +8,7 @@ import mujoco
 import numpy as np
 from scipy.spatial.transform import Rotation
 from table_tag import dictionary
+from cap import add_detachable_cap
 
 HERE = Path(__file__).resolve().parent
 ROBOT = HERE.parents[1] / "work/bottle-replay/wrist-run/plant.xml"
@@ -58,6 +59,44 @@ def add_tag(world, config):
             contype="0",
             conaffinity="0",
         )
+
+
+def split_bottle_neck(root, bottle):
+    """Keep the visual mesh intact. Model the cylindrical neck separately from the shoulder."""
+    body = bottle.find("geom[@name='entity_aquafina_silver_body']")
+    mesh = root.find(f"asset/mesh[@name='{body.get('mesh')}']")
+    vertices = np.fromstring(mesh.get("vertex"), sep=" ").reshape(-1, 3)
+    levels = np.unique(vertices[:, 2])
+    neck_bottom, neck_top = levels[-2:]
+    rings = [vertices[vertices[:, 2] == z, :2] for z in (neck_bottom, neck_top)]
+    radii = np.concatenate([np.linalg.norm(ring, axis=1) for ring in rings])
+    if np.ptp(radii) > 1e-5:
+        raise ValueError("The selected bottle mesh does not have a cylindrical neck")
+    shoulder = vertices[vertices[:, 2] <= neck_bottom]
+    visual = ET.SubElement(bottle, "geom", dict(body.attrib))
+    visual.attrib.update(
+        name="entity_aquafina_bottle_visual", contype="0", conaffinity="0", mass="0"
+    )
+    ET.SubElement(
+        root.find("asset"),
+        "mesh",
+        name="bottle_shoulder_collision",
+        vertex=vec(shoulder.ravel()),
+    )
+    body.attrib.update(mesh="bottle_shoulder_collision", group="3")
+    ET.SubElement(
+        bottle,
+        "geom",
+        name="entity_aquafina_neck",
+        type="cylinder",
+        pos=vec([0, 0, (neck_bottom + neck_top) / 2]),
+        size=vec([radii.mean(), (neck_top - neck_bottom) / 2]),
+        group="3",
+        mass="0",
+        contype=body.get("contype", "1"),
+        conaffinity=str(int(body.get("conaffinity", "1")) | 4),
+        friction=body.get("friction"),
+    )
 
 
 def build(hunter, fixture, out):
@@ -125,6 +164,10 @@ def build(hunter, fixture, out):
         + fixture.get("bottle_placement_adjustment_m", [0.0, 0.0, 0.0])
     )
     bottle.set("pos", vec(center))
+    if "cap_thread" in fixture:
+        if fixture["cap_thread"].get("bottle_geometry") == "separate_neck":
+            split_bottle_neck(root, bottle)
+        add_detachable_cap(root, bottle, fixture["cap_thread"])
     add_tag(world, fixture)
     tree.write(out, encoding="utf-8")
     return mujoco.MjModel.from_xml_path(str(out))

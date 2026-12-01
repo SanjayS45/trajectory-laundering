@@ -2,6 +2,8 @@
 
 [Watch the bottle replay](open-loop.mp4) · [Watch the clearance rehearsal](clearance/open-loop.mp4) · [Inspect each timestamp](frame-review.csv) · [Look up any class recording](cohort-replay-status.csv)
 
+[Compare the original right fingertips with the adjusted detachable-cap replay](recorded-cap/README.md)
+
 ![Both grippers at the bottle](preview.jpg)
 
 This replay uses the entire 71.02-second recording `UMI006_20261121T191133Z`. Its 6,390 paired wrist poses passed the source position filter. The simulated robot uses two seven-joint HexFellow arms and Hunter’s two-actuator UMI tool on each wrist. The bottle stands freely on the table. Both arms, all four jaw hinges, the bottle, and the cap move through MuJoCo dynamics.
@@ -37,6 +39,18 @@ export HUNTER_DIR="$HOME/Downloads/mujoco"
 .venv-umi/bin/python work/umi-demo/replay.py --hunter-dir "$HUNTER_DIR" --out /tmp/umi-bottle-run
 .venv-umi/bin/python work/umi-demo/render.py --hunter-dir "$HUNTER_DIR" --run /tmp/umi-bottle-run
 ```
+
+The saved nominal and clearance videos above used the original hinged cap. Add `--cap-model hinged` to reproduce them. New runs default to a detachable cap. A passive guide raises it as it turns counterclockwise relative to the neck. When it reaches the chosen number of turns, the cap can lift, fall and collide independently. The defaults of one turn and 3 mm travel per turn are simulation assumptions. Enter measured values with `--cap-turns` and `--cap-lead-mm`. The cap stays free after release. The run reports the first release time, turns achieved and cap-to-seat distance in `feasibility.json` and `frame-review.csv`.
+
+Watch the [scripted cap removal](scripted-cap/cap-removal.mp4) or inspect its [physics results](scripted-cap/result.json). To reproduce it with two UMI grippers, run the following command. It uses a separate scripted grasp and four counterclockwise wrist strokes. The bottle is free to move, the left gripper holds it, and the right lifts the cap after it comes off the screw guide. The script writes `cap-removal.mp4`, `cap-clear.jpg` and `result.json`.
+
+```bash
+.venv-umi/bin/python work/umi-demo/cap_removal_demo.py --hunter-dir "$HUNTER_DIR" --out /tmp/umi-cap-removal
+```
+
+New detachable-cap runs model the cylindrical neck separately from the bottle shoulder. This removes a 2.9 mm initial overlap between the old convex bottle hull and the cap. Each saved run fixture selects the matching collision geometry for rendering.
+
+To test tabletop calibration, repeat the same command in a fresh output directory with `--fixture-height-offset-mm -5`. This lowers the table and the initial bottle together by 5 mm after planning. Compare the two `sim-commands.csv` files to verify the input motion is identical. Rendering automatically reads each run’s saved fixture.
 
 For the full clearance rehearsal, add `--clearance-rehearsal` to the replay command and choose a new output directory.
 

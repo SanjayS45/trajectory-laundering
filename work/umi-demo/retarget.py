@@ -67,7 +67,30 @@ def load_targets(path, fixture, base_tag, hz):
         if side == "left":
             floor_anchor = np.array([np.interp(pos_ref, t, v) for v in tip.T])
         tip = np.column_stack([np.interp(times, t, v) for v in tip.T])
-        target_xyz.append(anchor + common_rot.apply(tip - floor_anchor))
+        target = anchor + common_rot.apply(tip - floor_anchor)
+        if side == "right" and "right_grasp_alignment" in fixture:
+            correction = np.asarray(
+                fixture["right_grasp_alignment"]["time_and_tag_xyz_m"], dtype=float
+            )
+            if (
+                correction.ndim != 2
+                or correction.shape[1] != 4
+                or len(correction) < 2
+                or not np.isfinite(correction).all()
+                or np.any(np.diff(correction[:, 0]) <= 0)
+                or np.any(correction[[0, -1], 1:] != 0)
+            ):
+                raise ValueError(
+                    "Right grasp alignment requires increasing times, finite XYZ and zero end offsets"
+                )
+            offset = np.column_stack(
+                [
+                    np.interp(times, correction[:, 0], axis)
+                    for axis in correction[:, 1:].T
+                ]
+            )
+            target += tag_rot.apply(offset)
+        target_xyz.append(target)
         yaw, pitch = np.deg2rad(
             [fixture["approach_yaw_deg"][side], fixture["approach_pitch_deg"][side]]
         )
@@ -76,6 +99,11 @@ def load_targets(path, fixture, base_tag, hz):
         )
         x = fixture["jaw_axis_sign"][side] * np.array([-np.sin(yaw), np.cos(yaw), 0])
         approach = Rotation.from_matrix(np.column_stack([x, np.cross(z, x), z]))
+        roll = fixture.get("approach_roll_deg", {}).get(side, 0.0)
+        if not np.isfinite(roll):
+            raise ValueError("Grasp reference roll must be finite")
+        if roll:
+            approach = approach * Rotation.from_euler("z", roll, degrees=True)
         orientation_ref = fixture.get("orientation_reference_time_s", {}).get(side, ref)
         target_rot.append(
             (common_rot * ori(times) * ori(orientation_ref).inv() * approach).as_quat()
@@ -98,6 +126,11 @@ def load_targets(path, fixture, base_tag, hz):
             - fixture["encoder_zero_deg"][side]
         )
         opening = enc @ fixture["encoder_to_opening"]
+        if side == "right":
+            opening_offset = fixture.get("right_opening_offset_deg", 0.0)
+            if not np.isfinite(opening_offset):
+                raise ValueError("Right opening offset must be finite")
+            opening += opening_offset
         shear = enc @ fixture["encoder_to_shear"]
         jaws.append(
             np.deg2rad(
