@@ -70,6 +70,9 @@ def table(header, rows):
 
 def main():
     src, dest = Path(sys.argv[1]), Path(sys.argv[2])
+    for name in ("per-recording.csv", "summary.json", "verified-exports.csv", "report.html"):
+        if not (src / name).is_file():
+            sys.exit(f"Missing {src / name}; run report_dataset.py and verify_filtered.py first")
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
@@ -244,9 +247,12 @@ def main():
                  ["`by-quality/`, `by-task/`, `by-device/`", "The same rows split by category"],
                  ["`sessions/<device>/<recording>/`", "`audit.json` (every decision and evidence), `segments.csv` (kept and withheld runs per hand), `screen.json` (narration and task hint)"]]),
           "",
-          "The per-sample `poses.csv` and `timeline.csv` files total about 8 GB and are attached to the "
-          "[full-cohort release](https://github.com/maxwellarmstrong/c106a-hexfellow-bottle-replay/releases/tag/full-cohort-v1) as one ZIP per device. Each ZIP unpacks to "
-          "`<recording>/poses.csv` and `<recording>/timeline.csv`, matching the folder names here.",
+          "The complete per-sample exports (about 8 GB of `poses.csv` and `timeline.csv`) are on the "
+          "original output drive. To regenerate them from the bucket, run [the cohort "
+          "filter](../../work/bottle-quality/filter_cohort.py) as described in the [checkpoint "
+          "instructions](../filtering-checkpoint/README.md#run-from-the-checkpoint). The [mounted-gripper "
+          "demo](../UMI%20mounted%20demo/) includes its own compressed input timeline. The categorization "
+          "command below builds these summary tables from finished exports.",
           "",
           "## Reproduce",
           "",
