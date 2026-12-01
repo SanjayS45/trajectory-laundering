@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261121T224453Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T224453Z/20261121T224453Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T224453Z/20261121T224523Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992953194616",
+    "1795992953202836"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 40.913896472000005,
+  "kept": 6981,
+  "interpolated": 0,
+  "withheld_for_review": 385,
+  "review_events": 3,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "Pick up or so, just got both and just got down. Put both or down, pick up or so, just got close. Set go so down",
+  "task_evidence": "extended_audio"
+}

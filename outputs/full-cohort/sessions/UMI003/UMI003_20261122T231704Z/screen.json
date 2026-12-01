@@ -1,0 +1,24 @@
+{
+  "session": "UMI003_20261122T231704Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI003/20261122T231704Z/20261122T231704Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI003/20261122T231704Z/20261122T231734Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI003/20261122T231704Z/20261122T231804Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992696097733",
+    "1795992686271210",
+    "1795992695739548"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 74.886726366,
+  "kept": 13427,
+  "interpolated": 0,
+  "withheld_for_review": 41,
+  "review_events": 5,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": ". Go. Go. We should have. off. We should have. . It does feel a little bit loose on the right, I would say. I'm pretty like this one. Okay.",
+  "task_evidence": "previous_full_audio"
+}

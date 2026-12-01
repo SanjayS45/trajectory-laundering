@@ -1,0 +1,42 @@
+{
+  "session": "UMI008_20261122T203944Z",
+  "chunks": 12,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T203944Z/20261122T203944Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T203944Z/20261122T204014Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T203944Z/20261122T204044Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T203944Z/20261122T204114Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T203944Z/20261122T204144Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T203944Z/20261122T204214Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T203944Z/20261122T204244Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T203944Z/20261122T204314Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T203944Z/20261122T204344Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T203944Z/20261122T204414Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T203944Z/20261122T204444Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T203944Z/20261122T204514Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795993019636048",
+    "1795993019641593",
+    "1795993019687121",
+    "1795993019723012",
+    "1795993019747082",
+    "1795993019773698",
+    "1795993019813283",
+    "1795993019829260",
+    "1795993019859285",
+    "1795993019897216",
+    "1795993019907322",
+    "1795993024953115"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 349.667224105,
+  "kept": 62704,
+  "interpolated": 0,
+  "withheld_for_review": 166,
+  "review_events": 73,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "Yeah, and I was like, I stopped recording. Wait, is this the same? Yeah. Okay. Okay. Okay, that's fine. Okay. I was fine. Where are you going? I'm OK. Send her the dog. They all fight. I didn't see the thing that I was like, it's like the waxing. Like the wax. Like that. Yeah. Like, I did it for a bit. Yeah. Oh, this is it. Yeah. Take care. Yeah.      Done.",
+  "task_evidence": "extended_audio"
+}

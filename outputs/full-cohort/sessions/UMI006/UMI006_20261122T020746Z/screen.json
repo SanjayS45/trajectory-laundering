@@ -1,0 +1,22 @@
+{
+  "session": "UMI006_20261122T020746Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T020746Z/20261122T020746Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T020746Z/20261122T020816Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992990186523",
+    "1795992985191131"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 46.686649547,
+  "kept": 8404,
+  "interpolated": 0,
+  "withheld_for_review": 2,
+  "review_events": 2,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Take a bottle This cap open That cap down The bottle down",
+  "task_evidence": "extended_audio"
+}

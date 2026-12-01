@@ -1,0 +1,22 @@
+{
+  "session": "UMI007_20261121T233829Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261121T233829Z/20261121T233829Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261121T233829Z/20261121T233859Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992997120558",
+    "1795992997148866"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 57.822902375000005,
+  "kept": 10354,
+  "interpolated": 0,
+  "withheld_for_review": 52,
+  "review_events": 4,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "Pick up on our two-scaled door.",
+  "task_evidence": "extended_audio"
+}

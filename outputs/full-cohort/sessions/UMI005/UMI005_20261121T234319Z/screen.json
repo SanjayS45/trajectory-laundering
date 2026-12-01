@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261121T234319Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T234319Z/20261121T234319Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T234319Z/20261121T234349Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992958508584",
+    "1795992958517277"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 53.523558874,
+  "kept": 9607,
+  "interpolated": 0,
+  "withheld_for_review": 29,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "big bottle just kept open",
+  "task_evidence": "opening_audio"
+}

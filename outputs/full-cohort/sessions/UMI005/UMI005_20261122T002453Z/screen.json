@@ -1,0 +1,24 @@
+{
+  "session": "UMI005_20261122T002453Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T002453Z/20261122T002453Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T002453Z/20261122T002523Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T002453Z/20261122T002553Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992960194031",
+    "1795992960224735",
+    "1795992960261086"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 67.822964985,
+  "kept": 12189,
+  "interpolated": 0,
+  "withheld_for_review": 19,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "pick up both of them, two scap open, two scap down, both of them both of them down, pick up both of them, two scap close, flip the cap.",
+  "task_evidence": "extended_audio"
+}

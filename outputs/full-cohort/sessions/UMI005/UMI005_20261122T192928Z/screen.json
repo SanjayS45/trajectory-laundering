@@ -1,0 +1,24 @@
+{
+  "session": "UMI005_20261122T192928Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T192928Z/20261122T192928Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T192928Z/20261122T192958Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T192928Z/20261122T193028Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992965320605",
+    "1795992965326334",
+    "1795992965368767"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 66.089277886,
+  "kept": 11866,
+  "interpolated": 0,
+  "withheld_for_review": 22,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "pick up bottle, twist cap open",
+  "task_evidence": "opening_audio"
+}

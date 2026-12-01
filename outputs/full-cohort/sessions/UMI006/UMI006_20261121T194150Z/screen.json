@@ -1,0 +1,24 @@
+{
+  "session": "UMI006_20261121T194150Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T194150Z/20261121T194150Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T194150Z/20261121T194220Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T194150Z/20261121T194250Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992976785571",
+    "1795992976809817",
+    "1795992976828146"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 71.721571989,
+  "kept": 12818,
+  "interpolated": 0,
+  "withheld_for_review": 92,
+  "review_events": 16,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up bottle. Just tap open.",
+  "task_evidence": "opening_audio"
+}

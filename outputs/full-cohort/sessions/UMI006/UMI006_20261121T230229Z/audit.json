@@ -1,0 +1,80 @@
+{
+  "session": "UMI006_20261121T230229Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T230229Z/20261121T230229Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T230229Z/20261121T230259Z/data.mcap"
+  ],
+  "time_origin_ns": 1795302149950568074,
+  "duration_s": 45.921728273,
+  "paired_timestamps": 4134,
+  "hand_samples": {
+    "observed": 8179,
+    "estimated": 0,
+    "review": 89
+  },
+  "repaired_intervals": 0,
+  "review_events": 5,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI006_20261121T230229Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 9.787948058000001,
+      "end_s": 9.799732018,
+      "start_ns": 1795302159738516132,
+      "end_ns": 1795302159750300092
+    },
+    {
+      "session": "UMI006_20261121T230229Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 10.587925482000001,
+      "end_s": 11.166503092000001,
+      "start_ns": 1795302160538493556,
+      "end_ns": 1795302161117071166
+    },
+    {
+      "session": "UMI006_20261121T230229Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 11.64352517,
+      "end_s": 12.042788804,
+      "start_ns": 1795302161594093244,
+      "end_ns": 1795302161993356878
+    },
+    {
+      "session": "UMI006_20261121T230229Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 28.320237561000003,
+      "end_s": 28.333232041000002,
+      "start_ns": 1795302178270805635,
+      "end_ns": 1795302178283800115
+    },
+    {
+      "session": "UMI006_20261121T230229Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 28.521013727000003,
+      "end_s": 28.533012269,
+      "start_ns": 1795302178471581801,
+      "end_ns": 1795302178483580343
+    }
+  ]
+}

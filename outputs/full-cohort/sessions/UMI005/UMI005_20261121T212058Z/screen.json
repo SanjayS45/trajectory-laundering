@@ -1,0 +1,24 @@
+{
+  "session": "UMI005_20261121T212058Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T212058Z/20261121T212058Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T212058Z/20261121T212128Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T212058Z/20261121T212158Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992949176768",
+    "1795992949205053",
+    "1795992949224586"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 71.532788636,
+  "kept": 10931,
+  "interpolated": 0,
+  "withheld_for_review": 1945,
+  "review_events": 2,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick a bottle, wrist cap.",
+  "task_evidence": "opening_audio"
+}

@@ -1,0 +1,3 @@
+session,chunks,filter_status,task_hint,task_evidence,duration_s,kept,interpolated,withheld_for_review,review_events,timeline_exported,error,session_quality,device,withheld_pct,quality_tier,replay_ready
+UMI005_20261121T224635Z,8,error,,,,,,,,,ValueError: No tracking poses in /Volumes/Lexar/umi-c106a/umi-all-sessions/tmp0qcj6x7o/UMI005_20261121T224635Z/2.mcap,Input error,UMI005,,6-failed,False
+UMI008_20261122T222007Z,2,error,,,,,,,,,ValueError: No tracking poses in /Volumes/Lexar/umi-c106a/umi-all-sessions/tmp0qcj6x7o/UMI008_20261122T222007Z/1.mcap,Input error,UMI008,,6-failed,False

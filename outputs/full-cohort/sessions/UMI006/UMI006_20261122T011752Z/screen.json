@@ -1,0 +1,22 @@
+{
+  "session": "UMI006_20261122T011752Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T011752Z/20261122T011752Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T011752Z/20261122T011822Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992984282448",
+    "1795992984299101"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 48.167915893,
+  "kept": 8396,
+  "interpolated": 0,
+  "withheld_for_review": 266,
+  "review_events": 9,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Start. Pick a bottle.",
+  "task_evidence": "opening_audio"
+}

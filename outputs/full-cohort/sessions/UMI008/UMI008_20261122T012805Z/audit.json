@@ -1,0 +1,68 @@
+{
+  "session": "UMI008_20261122T012805Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T012805Z/20261122T012805Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T012805Z/20261122T012835Z/data.mcap"
+  ],
+  "time_origin_ns": 1795310885942036667,
+  "duration_s": 53.990594181000006,
+  "paired_timestamps": 4855,
+  "hand_samples": {
+    "observed": 9706,
+    "estimated": 0,
+    "review": 4
+  },
+  "repaired_intervals": 0,
+  "review_events": 4,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI008_20261122T012805Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 36.799539447,
+      "end_s": 36.809212313,
+      "start_ns": 1795310922741576114,
+      "end_ns": 1795310922751248980
+    },
+    {
+      "session": "UMI008_20261122T012805Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 36.865592735,
+      "end_s": 36.876498986,
+      "start_ns": 1795310922807629402,
+      "end_ns": 1795310922818535653
+    },
+    {
+      "session": "UMI008_20261122T012805Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 36.931620763000005,
+      "end_s": 36.942735243,
+      "start_ns": 1795310922873657430,
+      "end_ns": 1795310922884771910
+    },
+    {
+      "session": "UMI008_20261122T012805Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 37.999536911,
+      "end_s": 38.009245974,
+      "start_ns": 1795310923941573578,
+      "end_ns": 1795310923951282641
+    }
+  ]
+}

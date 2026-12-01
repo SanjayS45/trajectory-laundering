@@ -26,8 +26,15 @@ From the repository root, extract the ZIP **once into a new output directory**. 
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install numpy 'mcap>=1,<2' 'protobuf>=4,<7' google-crc32c faster-whisper av Pillow imageio-ffmpeg matplotlib
+.venv/bin/python -m pip install numpy 'mcap>=1,<2' 'protobuf>=4,<7' google-crc32c faster-whisper 'av==14.2.0' Pillow imageio-ffmpeg matplotlib
 unzip -q outputs/filtering-checkpoint/filtered-sessions.zip -d ~/umi-all-sessions
+```
+
+Recent PyAV releases (19.0.2 was tested) reject an argument that faster-whisper passes when decoding audio, which makes every session report `audio_error`; keep `av` at 14.2.0. If downloads fail with `CERTIFICATE_VERIFY_FAILED` (common with the python.org installer on macOS), point Python at the certifi bundle before running the cohort command:
+
+```bash
+.venv/bin/python -m pip install certifi
+export SSL_CERT_FILE="$(.venv/bin/python -c 'import certifi; print(certifi.where())')"
 ```
 
 Set `UMI_ASR_MODEL` to a local faster-whisper model directory. If you need a compatible English speech model, this example downloads one into your cache.
@@ -51,5 +58,7 @@ After the run, check the per-recording coverage, verify the saved samples and ge
 .venv/bin/python work/bottle-quality/sample_review.py ~/umi-all-sessions ~/umi-review --per-group 4 --seed 106
 .venv/bin/python work/bottle-quality/review_panels.py ~/umi-review ~/umi-all-sessions ~/umi-review/panels
 ```
+
+Then build the categorized summary with `work/bottle-quality/categorize_cohort.py ~/umi-all-sessions outputs/full-cohort`. The completed run is published in [outputs/full-cohort](../full-cohort/README.md).
 
 Report the number of sessions processed, failed, and pending. Count disputed or unjudgeable cases separately during human review. Keep the original observations and the timestamps of every decision alongside the filtered trajectory.

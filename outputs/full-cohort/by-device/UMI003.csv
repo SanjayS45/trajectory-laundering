@@ -1,0 +1,20 @@
+session,chunks,filter_status,task_hint,task_evidence,duration_s,kept,interpolated,withheld_for_review,review_events,timeline_exported,error,session_quality,device,withheld_pct,quality_tier,replay_ready
+UMI003_20261122T231651Z,1,filtered,unknown,previous_full_audio,5.877929023,1060,0,0,0,True,,All positions kept,UMI003,0.000,1-clean,False
+UMI003_20261122T231704Z,3,filtered,unknown,previous_full_audio,74.886726366,13427,0,41,5,True,,Contains withheld positions,UMI003,0.304,2-minor,False
+UMI003_20261122T231937Z,5,filtered,unknown,previous_full_audio,133.57833065100002,23839,0,189,24,True,,Contains withheld positions,UMI003,0.787,2-minor,False
+UMI003_20261122T232234Z,11,filtered,unknown,extended_audio,326.000907632,57910,0,672,134,True,,Contains withheld positions,UMI003,1.147,3-moderate,False
+UMI003_20261122T233257Z,2,filtered,unknown,extended_audio,49.088669630000005,8746,0,82,17,True,,Contains withheld positions,UMI003,0.929,2-minor,False
+UMI003_20261122T233356Z,2,filtered,unknown,extended_audio,48.51173551,8726,0,0,0,True,,All positions kept,UMI003,0.000,1-clean,False
+UMI003_20261122T233457Z,3,filtered,unknown,extended_audio,60.210846102000005,10830,0,6,6,True,,Contains withheld positions,UMI003,0.055,2-minor,False
+UMI003_20261122T233650Z,16,filtered,unknown,extended_audio,451.39060475900004,80486,0,642,491,True,,Contains withheld positions,UMI003,0.791,2-minor,False
+UMI003_20261122T234705Z,1,filtered,unknown,extended_audio,8.075852992,1454,0,0,0,True,,All positions kept,UMI003,0.000,1-clean,False
+UMI003_20261122T234738Z,17,filtered,unknown,extended_audio,500.980547198,89556,0,464,208,True,,Contains withheld positions,UMI003,0.515,2-minor,False
+UMI003_20261123T001738Z,14,filtered,unknown,extended_audio,396.256357287,70480,0,726,287,True,,Contains withheld positions,UMI003,1.020,3-moderate,False
+UMI003_20261123T002909Z,2,filtered,unknown,extended_audio,39.267311099000004,5747,0,1315,20,True,,Contains withheld positions,UMI003,18.621,4-heavy,False
+UMI003_20261123T003150Z,14,filtered,unknown,extended_audio,393.88898679100004,67944,0,2850,206,True,,Contains withheld positions,UMI003,4.026,3-moderate,False
+UMI003_20261123T004451Z,1,filtered,unknown,extended_audio,6.58872576,684,0,502,1,True,,Contains withheld positions,UMI003,42.327,4-heavy,False
+UMI003_20261123T004504Z,14,filtered,unknown,extended_audio,414.690337353,62089,0,12429,494,True,,Contains withheld positions,UMI003,16.679,4-heavy,False
+UMI003_20261123T005951Z,13,filtered,unknown,extended_audio,371.48077148500005,64179,0,2593,712,False,,Contains withheld positions,UMI003,3.883,3-moderate,False
+UMI003_20261123T010614Z,1,filtered,unknown,extended_audio,24.288255336000002,4317,0,51,51,True,,Contains withheld positions,UMI003,1.168,3-moderate,False
+UMI003_20261123T011010Z,12,filtered,unknown,extended_audio,337.977998096,58767,0,1971,813,True,,Contains withheld positions,UMI003,3.245,3-moderate,False
+UMI003_20261123T011557Z,3,filtered,unknown,extended_audio,60.28893866200001,10749,0,91,91,True,,Contains withheld positions,UMI003,0.839,2-minor,False

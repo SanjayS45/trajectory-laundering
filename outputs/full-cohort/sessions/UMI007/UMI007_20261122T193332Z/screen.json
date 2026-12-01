@@ -1,0 +1,22 @@
+{
+  "session": "UMI007_20261122T193332Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261122T193332Z/20261122T193332Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261122T193332Z/20261122T193402Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795993001136665",
+    "1795993001164771"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 53.277274318,
+  "kept": 9539,
+  "interpolated": 0,
+  "withheld_for_review": 49,
+  "review_events": 3,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "",
+  "task_evidence": "extended_audio"
+}

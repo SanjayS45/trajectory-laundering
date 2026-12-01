@@ -1,0 +1,24 @@
+{
+  "session": "UMI006_20261121T223525Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T223525Z/20261121T223525Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T223525Z/20261121T223555Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T223525Z/20261121T223625Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992978695861",
+    "1795992983735849",
+    "1795992978743961"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 73.122684003,
+  "kept": 13160,
+  "interpolated": 0,
+  "withheld_for_review": 4,
+  "review_events": 4,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Take out the honor. This cap opened.",
+  "task_evidence": "opening_audio"
+}

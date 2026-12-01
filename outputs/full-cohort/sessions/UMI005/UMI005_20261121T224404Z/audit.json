@@ -1,0 +1,68 @@
+{
+  "session": "UMI005_20261121T224404Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T224404Z/20261121T224404Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T224404Z/20261121T224434Z/data.mcap"
+  ],
+  "time_origin_ns": 1795301044734857084,
+  "duration_s": 43.034172672000004,
+  "paired_timestamps": 3874,
+  "hand_samples": {
+    "observed": 7196,
+    "estimated": 0,
+    "review": 552
+  },
+  "repaired_intervals": 0,
+  "review_events": 4,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI005_20261121T224404Z",
+      "hand": "left",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "missing_boundary",
+      "estimated_samples": 0,
+      "start_s": 0.0,
+      "end_s": 3.2995217350000003,
+      "start_ns": 1795301044734857084,
+      "end_ns": 1795301048034378819
+    },
+    {
+      "session": "UMI005_20261121T224404Z",
+      "hand": "left",
+      "kind": "constant_position_review",
+      "decision": "review",
+      "reason": "constant_position_review",
+      "estimated_samples": 0,
+      "start_s": 14.700473183000001,
+      "end_s": 14.911689610000002,
+      "start_ns": 1795301059435330267,
+      "end_ns": 1795301059646546694
+    },
+    {
+      "session": "UMI005_20261121T224404Z",
+      "hand": "left",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 19.288964421000003,
+      "end_s": 20.292614365000002,
+      "start_ns": 1795301064023821505,
+      "end_ns": 1795301065027471449
+    },
+    {
+      "session": "UMI005_20261121T224404Z",
+      "hand": "left",
+      "kind": "constant_position_review",
+      "decision": "review",
+      "reason": "constant_position_review",
+      "estimated_samples": 0,
+      "start_s": 41.422902772,
+      "end_s": 43.034172672000004,
+      "start_ns": 1795301086157759856,
+      "end_ns": 1795301087769029756
+    }
+  ]
+}

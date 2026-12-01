@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261121T214257Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T214257Z/20261121T214257Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T214257Z/20261121T214327Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992950339749",
+    "1795992950384070"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 44.721601226000004,
+  "kept": 6285,
+  "interpolated": 0,
+  "withheld_for_review": 1767,
+  "review_events": 6,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up the phone. Twist the cap open.",
+  "task_evidence": "opening_audio"
+}

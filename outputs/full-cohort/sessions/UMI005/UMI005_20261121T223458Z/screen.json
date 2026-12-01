@@ -1,0 +1,24 @@
+{
+  "session": "UMI005_20261121T223458Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T223458Z/20261121T223458Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T223458Z/20261121T223528Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T223458Z/20261121T223558Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992951971191",
+    "1795992952068902",
+    "1795992952157662"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 64.72382790600001,
+  "kept": 11171,
+  "interpolated": 0,
+  "withheld_for_review": 473,
+  "review_events": 3,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "P-Cup Botal. 2-Scup Open. Just let 2-Scup Down. 2-Scup Low Down. P-Cup Botal. 2-Scup Open. Just... CapColf. Set the button down. Recovered.",
+  "task_evidence": "extended_audio"
+}

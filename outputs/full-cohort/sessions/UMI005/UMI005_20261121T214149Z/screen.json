@@ -1,0 +1,20 @@
+{
+  "session": "UMI005_20261121T214149Z",
+  "chunks": 1,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T214149Z/20261121T214149Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992950292738"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 29.423036734,
+  "kept": 4507,
+  "interpolated": 0,
+  "withheld_for_review": 791,
+  "review_events": 2,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up bottle, press cap open.",
+  "task_evidence": "opening_audio"
+}

@@ -1,0 +1,22 @@
+{
+  "session": "UMI006_20261122T025844Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T025844Z/20261122T025844Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T025844Z/20261122T025914Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992986806914",
+    "1795992986841818"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 43.901695259,
+  "kept": 7896,
+  "interpolated": 0,
+  "withheld_for_review": 0,
+  "review_events": 0,
+  "timeline_exported": true,
+  "task_hint": "other_task_candidate",
+  "narration": "Paper bottle",
+  "task_evidence": "opening_audio"
+}

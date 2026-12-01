@@ -25,6 +25,8 @@ The simulated bottle is a free-standing approximation of a 16 oz aluminum bottle
 
 ## Filter a folder of UMI recordings
 
+**[Full-cohort results: all 1,051 recordings, categorized by quality, task, and device](outputs/full-cohort/README.md)** · [Replay-ready shortlist](outputs/full-cohort/replay-ready.csv)
+
 **[Team filtering checkpoint, sample clips, and validation instructions](outputs/filtering-checkpoint/README.md)** · [Per-recording results](outputs/filtering-checkpoint/per-recording.csv)
 
 From the repo root, use an environment with Python 3.10+, NumPy, MCAP, and protobuf. The simulator environment also includes these packages.
