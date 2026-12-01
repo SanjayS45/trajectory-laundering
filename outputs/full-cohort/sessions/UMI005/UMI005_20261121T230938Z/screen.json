@@ -1,0 +1,24 @@
+{
+  "session": "UMI005_20261121T230938Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T230938Z/20261121T230938Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T230938Z/20261121T231008Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T230938Z/20261121T231038Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992954353643",
+    "1795992954439727",
+    "1795992954517984"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 60.009927645000005,
+  "kept": 10802,
+  "interpolated": 0,
+  "withheld_for_review": 0,
+  "review_events": 0,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Click up Auto, press Cap Open",
+  "task_evidence": "opening_audio"
+}

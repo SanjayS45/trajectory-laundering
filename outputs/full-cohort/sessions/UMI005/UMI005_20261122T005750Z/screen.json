@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261122T005750Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T005750Z/20261122T005750Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T005750Z/20261122T005820Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992963211939",
+    "1795992963252880"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 38.622760411,
+  "kept": 6931,
+  "interpolated": 0,
+  "withheld_for_review": 21,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "So, pick up both of these cap open,",
+  "task_evidence": "opening_audio"
+}

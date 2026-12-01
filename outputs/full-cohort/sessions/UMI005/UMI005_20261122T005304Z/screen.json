@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261122T005304Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T005304Z/20261122T005304Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T005304Z/20261122T005334Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992962560524",
+    "1795992962599388"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 44.221231749000005,
+  "kept": 7933,
+  "interpolated": 0,
+  "withheld_for_review": 29,
+  "review_events": 2,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "Pick up both of them, twist, tap open, tap down, put both of them, pick up both of them, twist, tap close. Set the whole down, down.",
+  "task_evidence": "extended_audio"
+}

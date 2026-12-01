@@ -1,0 +1,22 @@
+{
+  "session": "UMI006_20261121T230701Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T230701Z/20261121T230701Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T230701Z/20261121T230731Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992979645452",
+    "1795992979646940"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 52.723665200000006,
+  "kept": 9158,
+  "interpolated": 0,
+  "withheld_for_review": 334,
+  "review_events": 8,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up bottle to escape open",
+  "task_evidence": "opening_audio"
+}

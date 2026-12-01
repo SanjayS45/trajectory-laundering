@@ -1,0 +1,80 @@
+{
+  "session": "UMI006_20261122T022732Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T022732Z/20261122T022732Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T022732Z/20261122T022802Z/data.mcap"
+  ],
+  "time_origin_ns": 1795314452103789949,
+  "duration_s": 50.676214059,
+  "paired_timestamps": 4561,
+  "hand_samples": {
+    "observed": 8353,
+    "estimated": 0,
+    "review": 769
+  },
+  "repaired_intervals": 0,
+  "review_events": 5,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI006_20261122T022732Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 10.800053419000001,
+      "end_s": 11.721654397,
+      "start_ns": 1795314462903843368,
+      "end_ns": 1795314463825444346
+    },
+    {
+      "session": "UMI006_20261122T022732Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 15.988790291,
+      "end_s": 18.965713868,
+      "start_ns": 1795314468092580240,
+      "end_ns": 1795314471069503817
+    },
+    {
+      "session": "UMI006_20261122T022732Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 32.699127684000004,
+      "end_s": 36.410481752,
+      "start_ns": 1795314484802917633,
+      "end_ns": 1795314488514271701
+    },
+    {
+      "session": "UMI006_20261122T022732Z",
+      "hand": "right",
+      "kind": "constant_position_review",
+      "decision": "review",
+      "reason": "constant_position_review",
+      "estimated_samples": 0,
+      "start_s": 37.932779664,
+      "end_s": 38.576402905,
+      "start_ns": 1795314490036569613,
+      "end_ns": 1795314490680192854
+    },
+    {
+      "session": "UMI006_20261122T022732Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "insufficient_motion_or_camera_evidence",
+      "estimated_samples": 0,
+      "start_s": 40.599314617000005,
+      "end_s": 40.933332359000005,
+      "start_ns": 1795314492703104566,
+      "end_ns": 1795314493037122308
+    }
+  ]
+}

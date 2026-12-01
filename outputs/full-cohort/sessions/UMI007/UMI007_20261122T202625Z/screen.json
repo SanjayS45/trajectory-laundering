@@ -1,0 +1,20 @@
+{
+  "session": "UMI007_20261122T202625Z",
+  "chunks": 1,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261122T202625Z/20261122T202625Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795993002776170"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 14.178621464,
+  "kept": 2543,
+  "interpolated": 0,
+  "withheld_for_review": 11,
+  "review_events": 11,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "",
+  "task_evidence": "extended_audio"
+}

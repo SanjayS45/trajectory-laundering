@@ -1,0 +1,22 @@
+{
+  "session": "UMI006_20261122T001612Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T001612Z/20261122T001612Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T001612Z/20261122T001642Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992982090600",
+    "1795992982128771"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 36.022322442000004,
+  "kept": 6482,
+  "interpolated": 0,
+  "withheld_for_review": 0,
+  "review_events": 0,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Take a bottle Tiss-cap open set cap down For bottle down Take a bottle Tiss cap close Set bottle down",
+  "task_evidence": "extended_audio"
+}

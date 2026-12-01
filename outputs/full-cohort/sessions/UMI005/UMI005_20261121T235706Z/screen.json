@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261121T235706Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T235706Z/20261121T235706Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T235706Z/20261121T235736Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992958888251",
+    "1795992958890846"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 41.322267085,
+  "kept": 7438,
+  "interpolated": 0,
+  "withheld_for_review": 0,
+  "review_events": 0,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up all the First cap open",
+  "task_evidence": "opening_audio"
+}

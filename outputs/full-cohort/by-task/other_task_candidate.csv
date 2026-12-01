@@ -1,0 +1,5 @@
+session,chunks,filter_status,task_hint,task_evidence,duration_s,kept,interpolated,withheld_for_review,review_events,timeline_exported,error,session_quality,device,withheld_pct,quality_tier,replay_ready
+UMI005_20261122T235706Z,9,filtered,other_task_candidate,extended_audio,241.777327627,42035,0,1439,55,False,,Contains withheld positions,UMI005,3.310,3-moderate,False
+UMI005_20261123T011638Z,8,filtered,other_task_candidate,extended_audio,233.010193785,41897,0,11,11,True,,Contains withheld positions,UMI005,0.026,2-minor,False
+UMI005_20261123T013526Z,11,filtered,other_task_candidate,extended_audio,304.9983983,54846,0,2,2,True,,Contains withheld positions,UMI005,0.004,2-minor,False
+UMI006_20261122T025844Z,2,filtered,other_task_candidate,opening_audio,43.901695259,7896,0,0,0,True,,All positions kept,UMI006,0.000,1-clean,False

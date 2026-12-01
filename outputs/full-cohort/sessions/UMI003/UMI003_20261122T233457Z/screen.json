@@ -1,0 +1,24 @@
+{
+  "session": "UMI003_20261122T233457Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI003/20261122T233457Z/20261122T233457Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI003/20261122T233457Z/20261122T233527Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI003/20261122T233457Z/20261122T233557Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992589849772",
+    "1795992589868097",
+    "1795992595985142"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 60.210846102000005,
+  "kept": 10830,
+  "interpolated": 0,
+  "withheld_for_review": 6,
+  "review_events": 6,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "Yeah, you'll be drugged.",
+  "task_evidence": "extended_audio"
+}

@@ -1,0 +1,22 @@
+{
+  "session": "UMI008_20261121T230449Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261121T230449Z/20261121T230449Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261121T230449Z/20261121T230519Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795993012350783",
+    "1795993012364017"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 44.621893404000005,
+  "kept": 8034,
+  "interpolated": 0,
+  "withheld_for_review": 0,
+  "review_events": 0,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up all the toys cap open",
+  "task_evidence": "opening_audio"
+}

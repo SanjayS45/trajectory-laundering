@@ -1,0 +1,34 @@
+{
+  "session": "UMI005_20261123T011638Z",
+  "chunks": 8,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T011638Z/20261123T011638Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T011638Z/20261123T011708Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T011638Z/20261123T011738Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T011638Z/20261123T011808Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T011638Z/20261123T011838Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T011638Z/20261123T011908Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T011638Z/20261123T011938Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T011638Z/20261123T012008Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992974961032",
+    "1795992974978213",
+    "1795992974979339",
+    "1795992975003852",
+    "1795992980030248",
+    "1795992975047977",
+    "1795992975086914",
+    "1795992975123175"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 233.010193785,
+  "kept": 41897,
+  "interpolated": 0,
+  "withheld_for_review": 11,
+  "review_events": 11,
+  "timeline_exported": true,
+  "task_hint": "other_task_candidate",
+  "narration": "We just like it lots and lots and lots and lots and lots and lots and lots and lots. Actually this is too...  I'll even demoted down the paper again. Thank you, bye.",
+  "task_evidence": "extended_audio"
+}

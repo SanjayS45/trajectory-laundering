@@ -1,0 +1,45 @@
+{
+  "session": "UMI007_20261121T225029Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261121T225029Z/20261121T225029Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261121T225029Z/20261121T225059Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261121T225029Z/20261121T225129Z/data.mcap"
+  ],
+  "time_origin_ns": 1795301429275497189,
+  "duration_s": 62.213185937000006,
+  "paired_timestamps": 5600,
+  "hand_samples": {
+    "observed": 11193,
+    "estimated": 0,
+    "review": 7
+  },
+  "repaired_intervals": 0,
+  "review_events": 2,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI007_20261121T225029Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 60.289471839,
+      "end_s": 60.301437726,
+      "start_ns": 1795301489564969028,
+      "end_ns": 1795301489576934915
+    },
+    {
+      "session": "UMI007_20261121T225029Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "insufficient_motion_or_camera_evidence",
+      "estimated_samples": 0,
+      "start_s": 60.623861404,
+      "end_s": 60.70122880700001,
+      "start_ns": 1795301489899358593,
+      "end_ns": 1795301489976725996
+    }
+  ]
+}

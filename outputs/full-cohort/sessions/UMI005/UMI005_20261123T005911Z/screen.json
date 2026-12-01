@@ -1,0 +1,24 @@
+{
+  "session": "UMI005_20261123T005911Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T005911Z/20261123T005911Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T005911Z/20261123T005941Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T005911Z/20261123T010011Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992974633603",
+    "1795992974638660",
+    "1795992974638057"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 86.08938607600001,
+  "kept": 15482,
+  "interpolated": 0,
+  "withheld_for_review": 0,
+  "review_events": 0,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "What were the troubleshooting techniques? See that? Here's a respondent. Yeah. It's like that to be a tip. Yes, you don't have to say it's a real. Does that just randomly happen? Well, it is just like a map for the city, or more of the sections. Okay. Should come back. I think the only spaces are for this, you hold it for it in place. Resert the top. Okay, this is good. This is probably the one.",
+  "task_evidence": "extended_audio"
+}

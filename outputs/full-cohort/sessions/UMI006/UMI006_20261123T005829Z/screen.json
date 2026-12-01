@@ -1,0 +1,40 @@
+{
+  "session": "UMI006_20261123T005829Z",
+  "chunks": 11,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T005829Z/20261123T005829Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T005829Z/20261123T005859Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T005829Z/20261123T005929Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T005829Z/20261123T005959Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T005829Z/20261123T010029Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T005829Z/20261123T010059Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T005829Z/20261123T010129Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T005829Z/20261123T010159Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T005829Z/20261123T010229Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T005829Z/20261123T010259Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T005829Z/20261123T010329Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992993079689",
+    "1795992993126849",
+    "1795992993171853",
+    "1795992993210801",
+    "1795992993259056",
+    "1795992993291092",
+    "1795992993339128",
+    "1795992993378558",
+    "1795992993419178",
+    "1795992993455699",
+    "1795992993494721"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 301.978405968,
+  "kept": 54121,
+  "interpolated": 0,
+  "withheld_for_review": 195,
+  "review_events": 8,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "and we do off business, all the time. And yeah, I was just like, I think that's what it is. You know, you can't do that to me. This is like your happens before. I'm sorry. I'm going to go to the other side. I'm going to go to the other side. I'm going to get this stuff. Say bye. I'm going to get this stuff.",
+  "task_evidence": "extended_audio"
+}

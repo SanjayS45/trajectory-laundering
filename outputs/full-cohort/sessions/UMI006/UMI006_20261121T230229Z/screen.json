@@ -1,0 +1,22 @@
+{
+  "session": "UMI006_20261121T230229Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T230229Z/20261121T230229Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T230229Z/20261121T230259Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992979509343",
+    "1795992979520290"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 45.921728273,
+  "kept": 8179,
+  "interpolated": 0,
+  "withheld_for_review": 89,
+  "review_events": 5,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up bottle. Please cap open. Step tap down. Put bottle down. Pick up bottle. This cap close.",
+  "task_evidence": "extended_audio"
+}

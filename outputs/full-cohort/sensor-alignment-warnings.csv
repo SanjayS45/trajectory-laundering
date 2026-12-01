@@ -1,0 +1,14 @@
+session,chunks,filter_status,task_hint,task_evidence,duration_s,kept,interpolated,withheld_for_review,review_events,timeline_exported,error,session_quality,device,withheld_pct,quality_tier,replay_ready
+UMI003_20261123T005951Z,13,filtered,unknown,extended_audio,371.48077148500005,64179,0,2593,712,False,,Contains withheld positions,UMI003,3.883,3-moderate,False
+UMI005_20261121T174003Z,1,filtered,unknown,extended_audio,16.222359846,554,0,2368,3,False,,Contains withheld positions,UMI005,81.040,4-heavy,False
+UMI005_20261121T204248Z,14,filtered,unknown,extended_audio,408.02535918800004,59308,0,14096,66,False,,Contains withheld positions,UMI005,19.203,4-heavy,False
+UMI005_20261122T200730Z,9,filtered,unknown,extended_audio,257.907854338,42222,0,1420,43,False,,Contains withheld positions,UMI005,3.254,3-moderate,False
+UMI005_20261122T235706Z,9,filtered,other_task_candidate,extended_audio,241.777327627,42035,0,1439,55,False,,Contains withheld positions,UMI005,3.310,3-moderate,False
+UMI006_20261121T224141Z,3,filtered,bottle_candidate,opening_audio,65.534211893,11793,0,5,6,False,,Contains withheld positions,UMI006,0.042,2-minor,False
+UMI006_20261121T230908Z,3,filtered,bottle_candidate,extended_audio,71.523638323,12848,0,26,9,False,,Contains withheld positions,UMI006,0.202,2-minor,False
+UMI007_20261121T210455Z,3,filtered,bottle_candidate,extended_audio,67.523536674,11118,0,1032,14,False,,Contains withheld positions,UMI007,8.494,3-moderate,False
+UMI007_20261121T231543Z,3,filtered,unknown,extended_audio,64.124505607,10779,0,759,6,False,,Contains withheld positions,UMI007,6.578,3-moderate,False
+UMI007_20261123T020251Z,5,filtered,unknown,extended_audio,145.189076859,25458,0,642,388,False,,Contains withheld positions,UMI007,2.460,3-moderate,False
+UMI008_20261122T005152Z,2,filtered,bottle_candidate,opening_audio,49.723009329,8681,0,269,9,False,,Contains withheld positions,UMI008,3.006,3-moderate,False
+UMI008_20261122T005432Z,2,filtered,bottle_candidate,extended_audio,59.221896577,9259,0,1403,10,False,,Contains withheld positions,UMI008,13.159,4-heavy,False
+UMI008_20261122T193550Z,3,filtered,bottle_candidate,opening_audio,66.387735467,11211,0,731,9,False,,Contains withheld positions,UMI008,6.121,3-moderate,False

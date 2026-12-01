@@ -1,0 +1,22 @@
+{
+  "session": "UMI006_20261121T192516Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T192516Z/20261121T192516Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T192516Z/20261121T192546Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992976257068",
+    "1795992976276888"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 57.922928478,
+  "kept": 10397,
+  "interpolated": 0,
+  "withheld_for_review": 31,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Take a photo. Close cap open.",
+  "task_evidence": "opening_audio"
+}

@@ -1,0 +1,68 @@
+{
+  "session": "UMI008_20261122T012924Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T012924Z/20261122T012924Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T012924Z/20261122T012954Z/data.mcap"
+  ],
+  "time_origin_ns": 1795310964575881668,
+  "duration_s": 50.067120248,
+  "paired_timestamps": 4501,
+  "hand_samples": {
+    "observed": 8998,
+    "estimated": 0,
+    "review": 4
+  },
+  "repaired_intervals": 0,
+  "review_events": 4,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI008_20261122T012924Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 32.533394127,
+      "end_s": 32.544104596000004,
+      "start_ns": 1795310997109275795,
+      "end_ns": 1795310997119986264
+    },
+    {
+      "session": "UMI008_20261122T012924Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 32.544104596000004,
+      "end_s": 32.555898452,
+      "start_ns": 1795310997119986264,
+      "end_ns": 1795310997131780120
+    },
+    {
+      "session": "UMI008_20261122T012924Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 32.555898452,
+      "end_s": 32.56574564,
+      "start_ns": 1795310997131780120,
+      "end_ns": 1795310997141627308
+    },
+    {
+      "session": "UMI008_20261122T012924Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 34.765999974,
+      "end_s": 34.777047058,
+      "start_ns": 1795310999341881642,
+      "end_ns": 1795310999352928726
+    }
+  ]
+}

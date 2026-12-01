@@ -1,0 +1,22 @@
+{
+  "session": "UMI006_20261121T224719Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T224719Z/20261121T224719Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T224719Z/20261121T224749Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992979078128",
+    "1795992979094224"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 44.622048664000005,
+  "kept": 7892,
+  "interpolated": 0,
+  "withheld_for_review": 140,
+  "review_events": 7,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Take a bottle, twist cap open.",
+  "task_evidence": "opening_audio"
+}

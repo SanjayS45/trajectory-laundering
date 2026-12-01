@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261121T225943Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T225943Z/20261121T225943Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T225943Z/20261121T230013Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992953730661",
+    "1795992953732168"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 54.733421390000004,
+  "kept": 9823,
+  "interpolated": 0,
+  "withheld_for_review": 29,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up or go to this cap open.",
+  "task_evidence": "opening_audio"
+}

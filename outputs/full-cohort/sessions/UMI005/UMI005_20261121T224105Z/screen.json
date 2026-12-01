@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261121T224105Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T224105Z/20261121T224105Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T224105Z/20261121T224135Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992952970257",
+    "1795992952985716"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 43.922991876000005,
+  "kept": 7639,
+  "interpolated": 0,
+  "withheld_for_review": 269,
+  "review_events": 3,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up all the time. Twist cap open.",
+  "task_evidence": "opening_audio"
+}

@@ -1,0 +1,79 @@
+{
+  "session": "UMI007_20261123T010737Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261123T010737Z/20261123T010737Z/data.mcap"
+  ],
+  "time_origin_ns": 1795396057567621980,
+  "duration_s": 9.588553038,
+  "paired_timestamps": 862,
+  "hand_samples": {
+    "observed": 1687,
+    "estimated": 0,
+    "review": 37
+  },
+  "repaired_intervals": 0,
+  "review_events": 5,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI007_20261123T010737Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 3.9362459650000003,
+      "end_s": 3.9444326320000003,
+      "start_ns": 1795396061503867945,
+      "end_ns": 1795396061512054612
+    },
+    {
+      "session": "UMI007_20261123T010737Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 3.9678750820000004,
+      "end_s": 3.978687636,
+      "start_ns": 1795396061535497062,
+      "end_ns": 1795396061546309616
+    },
+    {
+      "session": "UMI007_20261123T010737Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 3.978687636,
+      "end_s": 3.987952324,
+      "start_ns": 1795396061546309616,
+      "end_ns": 1795396061555574304
+    },
+    {
+      "session": "UMI007_20261123T010737Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 4.02215665,
+      "end_s": 4.032626599,
+      "start_ns": 1795396061589778630,
+      "end_ns": 1795396061600248579
+    },
+    {
+      "session": "UMI007_20261123T010737Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 7.177668423,
+      "end_s": 7.555285596,
+      "start_ns": 1795396064745290403,
+      "end_ns": 1795396065122907576
+    }
+  ]
+}

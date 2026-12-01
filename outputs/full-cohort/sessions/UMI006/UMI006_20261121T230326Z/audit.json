@@ -1,0 +1,116 @@
+{
+  "session": "UMI006_20261121T230326Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T230326Z/20261121T230326Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T230326Z/20261121T230356Z/data.mcap"
+  ],
+  "time_origin_ns": 1795302206183489584,
+  "duration_s": 46.221886271,
+  "paired_timestamps": 4161,
+  "hand_samples": {
+    "observed": 8087,
+    "estimated": 0,
+    "review": 235
+  },
+  "repaired_intervals": 0,
+  "review_events": 8,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI006_20261121T230326Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 8.54487106,
+      "end_s": 9.543373607000001,
+      "start_ns": 1795302214728360644,
+      "end_ns": 1795302215726863191
+    },
+    {
+      "session": "UMI006_20261121T230326Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 15.200370212000001,
+      "end_s": 16.111228897,
+      "start_ns": 1795302221383859796,
+      "end_ns": 1795302222294718481
+    },
+    {
+      "session": "UMI006_20261121T230326Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 17.944493611000002,
+      "end_s": 17.95556757,
+      "start_ns": 1795302224127983195,
+      "end_ns": 1795302224139057154
+    },
+    {
+      "session": "UMI006_20261121T230326Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "nearby_tracking_event",
+      "estimated_samples": 0,
+      "start_s": 18.121922951000002,
+      "end_s": 18.222008430000002,
+      "start_ns": 1795302224305412535,
+      "end_ns": 1795302224405498014
+    },
+    {
+      "session": "UMI006_20261121T230326Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 18.266611872000002,
+      "end_s": 18.666456026000002,
+      "start_ns": 1795302224450101456,
+      "end_ns": 1795302224849945610
+    },
+    {
+      "session": "UMI006_20261121T230326Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 31.612149243,
+      "end_s": 31.621247213000004,
+      "start_ns": 1795302237795638827,
+      "end_ns": 1795302237804736797
+    },
+    {
+      "session": "UMI006_20261121T230326Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 32.677494974000005,
+      "end_s": 32.688469298,
+      "start_ns": 1795302238860984558,
+      "end_ns": 1795302238871958882
+    },
+    {
+      "session": "UMI006_20261121T230326Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "insufficient_motion_or_camera_evidence",
+      "estimated_samples": 0,
+      "start_s": 33.077948452,
+      "end_s": 33.299850453000005,
+      "start_ns": 1795302239261438036,
+      "end_ns": 1795302239483340037
+    }
+  ]
+}

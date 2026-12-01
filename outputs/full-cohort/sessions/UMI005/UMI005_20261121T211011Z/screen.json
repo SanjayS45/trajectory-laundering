@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261121T211011Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T211011Z/20261121T211011Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T211011Z/20261121T211041Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992948787649",
+    "1795992948803136"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 48.71071855,
+  "kept": 6910,
+  "interpolated": 0,
+  "withheld_for_review": 1860,
+  "review_events": 9,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick a file. Twist cap open.",
+  "task_evidence": "opening_audio"
+}

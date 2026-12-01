@@ -1,0 +1,24 @@
+{
+  "session": "UMI006_20261121T193742Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T193742Z/20261121T193742Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T193742Z/20261121T193812Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T193742Z/20261121T193842Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992976697056",
+    "1795992976735810",
+    "1795992976763054"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 61.223329589,
+  "kept": 10980,
+  "interpolated": 0,
+  "withheld_for_review": 42,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Take a bottle to stop opening.",
+  "task_evidence": "opening_audio"
+}

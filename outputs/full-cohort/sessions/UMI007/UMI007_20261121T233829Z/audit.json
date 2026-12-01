@@ -1,0 +1,68 @@
+{
+  "session": "UMI007_20261121T233829Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261121T233829Z/20261121T233829Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261121T233829Z/20261121T233859Z/data.mcap"
+  ],
+  "time_origin_ns": 1795304309450960678,
+  "duration_s": 57.822902375000005,
+  "paired_timestamps": 5203,
+  "hand_samples": {
+    "observed": 10354,
+    "estimated": 0,
+    "review": 52
+  },
+  "repaired_intervals": 0,
+  "review_events": 4,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI007_20261121T233829Z",
+      "hand": "right",
+      "kind": "constant_position_review",
+      "decision": "review",
+      "reason": "constant_position_review",
+      "estimated_samples": 0,
+      "start_s": 27.133412755000002,
+      "end_s": 27.411180439000002,
+      "start_ns": 1795304336584373433,
+      "end_ns": 1795304336862141117
+    },
+    {
+      "session": "UMI007_20261121T233829Z",
+      "hand": "right",
+      "kind": "constant_position_review",
+      "decision": "review",
+      "reason": "constant_position_review",
+      "estimated_samples": 0,
+      "start_s": 49.978048989,
+      "end_s": 50.234257661,
+      "start_ns": 1795304359429009667,
+      "end_ns": 1795304359685218339
+    },
+    {
+      "session": "UMI007_20261121T233829Z",
+      "hand": "left",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 54.867388591,
+      "end_s": 54.878661665,
+      "start_ns": 1795304364318349269,
+      "end_ns": 1795304364329622343
+    },
+    {
+      "session": "UMI007_20261121T233829Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 55.933284426,
+      "end_s": 55.945512604,
+      "start_ns": 1795304365384245104,
+      "end_ns": 1795304365396473282
+    }
+  ]
+}

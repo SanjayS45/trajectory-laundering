@@ -1,0 +1,22 @@
+{
+  "session": "UMI006_20261121T191902Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T191902Z/20261121T191902Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T191902Z/20261121T191932Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992976061104",
+    "1795992976080369"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 59.923276126000005,
+  "kept": 10610,
+  "interpolated": 0,
+  "withheld_for_review": 172,
+  "review_events": 2,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Take a bottle, just tap open, set cap down, put bottle down, take a bottle.",
+  "task_evidence": "extended_audio"
+}

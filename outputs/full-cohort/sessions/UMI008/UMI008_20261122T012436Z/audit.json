@@ -1,0 +1,80 @@
+{
+  "session": "UMI008_20261122T012436Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T012436Z/20261122T012436Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T012436Z/20261122T012506Z/data.mcap"
+  ],
+  "time_origin_ns": 1795310676029043856,
+  "duration_s": 55.178642684,
+  "paired_timestamps": 4967,
+  "hand_samples": {
+    "observed": 9909,
+    "estimated": 0,
+    "review": 25
+  },
+  "repaired_intervals": 0,
+  "review_events": 5,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI008_20261122T012436Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 39.156522859,
+      "end_s": 39.166757391000004,
+      "start_ns": 1795310715185566715,
+      "end_ns": 1795310715195801247
+    },
+    {
+      "session": "UMI008_20261122T012436Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 39.166757391000004,
+      "end_s": 39.177118017000005,
+      "start_ns": 1795310715195801247,
+      "end_ns": 1795310715206161873
+    },
+    {
+      "session": "UMI008_20261122T012436Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 39.177118017000005,
+      "end_s": 39.188968539,
+      "start_ns": 1795310715206161873,
+      "end_ns": 1795310715218012395
+    },
+    {
+      "session": "UMI008_20261122T012436Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 39.188968539,
+      "end_s": 39.199906717000005,
+      "start_ns": 1795310715218012395,
+      "end_ns": 1795310715228950573
+    },
+    {
+      "session": "UMI008_20261122T012436Z",
+      "hand": "right",
+      "kind": "constant_position_review",
+      "decision": "review",
+      "reason": "constant_position_review",
+      "estimated_samples": 0,
+      "start_s": 39.322992146000004,
+      "end_s": 39.54366696,
+      "start_ns": 1795310715352036002,
+      "end_ns": 1795310715572710816
+    }
+  ]
+}

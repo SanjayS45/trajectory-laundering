@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261122T003352Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T003352Z/20261122T003352Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T003352Z/20261122T003422Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992961014462",
+    "1795992961052871"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 41.121889565000004,
+  "kept": 7403,
+  "interpolated": 0,
+  "withheld_for_review": 1,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Click up both of the twist cap open.",
+  "task_evidence": "opening_audio"
+}

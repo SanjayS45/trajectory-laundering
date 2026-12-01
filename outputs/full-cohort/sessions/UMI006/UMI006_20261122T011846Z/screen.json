@@ -1,0 +1,22 @@
+{
+  "session": "UMI006_20261122T011846Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T011846Z/20261122T011846Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T011846Z/20261122T011916Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992984305097",
+    "1795992984327604"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 36.091555315,
+  "kept": 6210,
+  "interpolated": 0,
+  "withheld_for_review": 284,
+  "review_events": 2,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Take that bottle. Twist cap off then.",
+  "task_evidence": "opening_audio"
+}

@@ -1,0 +1,24 @@
+{
+  "session": "UMI005_20261121T225411Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T225411Z/20261121T225411Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T225411Z/20261121T225441Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T225411Z/20261121T225511Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992953527554",
+    "1795992953532966",
+    "1795992953544078"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 70.12259287100001,
+  "kept": 12600,
+  "interpolated": 0,
+  "withheld_for_review": 20,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Peacock bottle twist cup down twist cap open",
+  "task_evidence": "opening_audio"
+}

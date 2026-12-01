@@ -1,0 +1,22 @@
+{
+  "session": "UMI006_20261121T231416Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T231416Z/20261121T231416Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T231416Z/20261121T231446Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992984859286",
+    "1795992979866712"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 54.923312138,
+  "kept": 9845,
+  "interpolated": 0,
+  "withheld_for_review": 43,
+  "review_events": 3,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up file to this cap open",
+  "task_evidence": "opening_audio"
+}

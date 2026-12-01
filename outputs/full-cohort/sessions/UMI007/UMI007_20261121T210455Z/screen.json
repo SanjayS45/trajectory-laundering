@@ -1,0 +1,24 @@
+{
+  "session": "UMI007_20261121T210455Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261121T210455Z/20261121T210455Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261121T210455Z/20261121T210525Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261121T210455Z/20261121T210555Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992994531140",
+    "1795992994537541",
+    "1795992994568274"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 67.523536674,
+  "kept": 11118,
+  "interpolated": 0,
+  "withheld_for_review": 1032,
+  "review_events": 14,
+  "timeline_exported": false,
+  "task_hint": "bottle_candidate",
+  "narration": "or says lots recording open bottles in my view recording like when you press refresh it says recording",
+  "task_evidence": "extended_audio"
+}

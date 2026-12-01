@@ -1,0 +1,17 @@
+hand,first_sample_s,last_sample_s,samples,filter_action
+left,0.000000000,6.134416340,553,kept
+left,6.144709570,6.166867281,3,withheld_for_review
+left,6.178634886,6.178634886,1,kept
+left,6.188795929,6.200237857,2,withheld_for_review
+left,6.212379629,6.212379629,1,kept
+left,6.222309890,6.222309890,1,withheld_for_review
+left,6.233638381,6.233638381,1,kept
+left,6.243671715,6.254448383,2,withheld_for_review
+left,6.267233072,6.267233072,1,kept
+left,6.277407552,6.277407552,1,withheld_for_review
+left,6.288345001,6.300335107,2,kept
+left,6.310531305,6.310531305,1,withheld_for_review
+left,6.321339952,6.333844589,2,kept
+left,6.344136778,6.344136778,1,withheld_for_review
+left,6.354870945,14.178621464,705,kept
+right,0.000000000,14.178621464,1277,kept

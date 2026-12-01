@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261121T225106Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T225106Z/20261121T225106Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T225106Z/20261121T225136Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992953415632",
+    "1795992958428640"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 47.123545424,
+  "kept": 8403,
+  "interpolated": 0,
+  "withheld_for_review": 77,
+  "review_events": 3,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Peacock both of them. Twist cap open.",
+  "task_evidence": "opening_audio"
+}
