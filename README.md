@@ -4,6 +4,8 @@
 
 [Watch the original recording beside the simulation at the bottle tip and table contact](outputs/Table%20height%20sensitivity/README.md). This page includes all five table-height runs and the earlier set-down at 30.7 seconds.
 
+[Run the arm and UMI gripper driver rehearsal](work/umi-bridge/README.md) or [inspect the per-waypoint driver limits](outputs/UMI%20driver%20bridge/README.md).
+
 ## Earlier GP80 simulation
 
 **[Download and watch the 43-second replay (MP4, 8.6 MiB)](https://github.com/maxwellarmstrong/c106a-hexfellow-bottle-replay/releases/download/v1.0.0/bottle-replay.mp4)**

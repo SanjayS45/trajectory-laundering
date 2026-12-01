@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import tempfile
 from pathlib import Path
@@ -439,6 +440,7 @@ def main():
             + [m.actuator(j).name + "_rad" for j in ids]
         )
         w.writerows(np.round(np.column_stack([times, original_times, controls]), 8))
+    report["command_sha256"] = hashlib.sha256((out / "sim-commands.csv").read_bytes()).hexdigest()
     write_json(out / "feasibility.json", report)
     print(json.dumps(report), flush=True)
     if args.plan_only:

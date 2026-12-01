@@ -1,0 +1,102 @@
+{
+  "waypoints": 1777,
+  "waypoints_limited": 174,
+  "by_driver_limit": {
+    "left:range": 87,
+    "right:range": 162,
+    "left:contact_floor": 1
+  },
+  "intervals_over_finger_speed": 559,
+  "track_limits_deg_s": [
+    30.0,
+    30.0
+  ],
+  "arm_feedback": "ideal joint-position bench",
+  "gripper_backend": "Raj software boards",
+  "physical_devices_opened": false,
+  "mount": "simulated, shear sign +1 both hands",
+  "command_sha256": "070bf4e116580d00b7211f525cfd9ef55a1b777156818392db9aea3e45af9ff1",
+  "trials": [
+    {
+      "trial": "Initial full controller rehearsal",
+      "status": "completed",
+      "controller_ticks": 6439,
+      "replay_seconds": 71.39310181,
+      "max_commanded_arm_travel_rad": 1.8049485720223006,
+      "max_measured_software_grip_travel_deg": 22.00037956237793,
+      "sim_board_close_status": {
+        "003L": {
+          "1": "released",
+          "2": "released"
+        },
+        "003R": {
+          "1": "released",
+          "2": "released"
+        }
+      }
+    },
+    {
+      "trial": "Repeat with full position and rate audit",
+      "status": "stopped",
+      "reason": "Software gripper feedback stale",
+      "sim_board_close_status": {
+        "003L": {
+          "1": "released",
+          "2": "released"
+        },
+        "003R": {
+          "1": "released",
+          "2": "released"
+        }
+      }
+    },
+    {
+      "trial": "Repeat with single-thread BLAS",
+      "status": "stopped",
+      "reason": "Interactive target requires a fresh E enable",
+      "sim_board_close_status": {
+        "003L": {
+          "1": "released",
+          "2": "released"
+        },
+        "003R": {
+          "1": "released",
+          "2": "released"
+        }
+      }
+    },
+    {
+      "trial": "25 Hz command updates",
+      "status": "stopped",
+      "reason": "Gripper feedback is stale: ['003L: newest valid sample 68 ms old', '003R: newest valid sample 66 ms old', '003L: newest force 68 ms old (nulled or no data)', '003R: newest force 67 ms old (nulled or no data)']",
+      "sim_board_close_status": {
+        "003L": {
+          "1": "released",
+          "2": "released"
+        },
+        "003R": {
+          "1": "released",
+          "2": "released"
+        }
+      }
+    },
+    {
+      "trial": "25 Hz updates with bounded fresh-sample wait",
+      "status": "completed",
+      "controller_ticks": 6413,
+      "replay_seconds": 71.39310181,
+      "max_commanded_arm_travel_rad": 1.7431004768813023,
+      "max_measured_software_grip_travel_deg": 21.959266662597656,
+      "sim_board_close_status": {
+        "003L": {
+          "1": "released",
+          "2": "released"
+        },
+        "003R": {
+          "1": "released",
+          "2": "released"
+        }
+      }
+    }
+  ]
+}
