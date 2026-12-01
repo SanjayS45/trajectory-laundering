@@ -2,6 +2,8 @@
 
 [Watch the synchronized replay](original-and-retargeted-cap.mp4) or [see both views at 24.66 seconds](grasp-at-24-66s.jpg). The left panel is the original right wrist camera. The right panel shows saved physics states matched to the camera timestamp on the recording clock. The clip covers recording seconds 9–26 and pauses at the separation. The full open-loop simulation used all 71.02 seconds of UMI006_20261121T191133Z.
 
+[Watch the bottle tip and the right finger contact the table](../../Table%20height%20sensitivity/README.md). The comparison also shows what happens when the same commands run against a lower table.
+
 **Physical demo status.** Use the video for the demo. The recorded trajectory needs further work before hardware replay. All 1,777 paired poses passed inverse kinematics, but 75 waypoints were flagged during motion. The right tool contacted the simulated table at 33 intervals between recording seconds 24.99 and 26.27. Registration used a simulated camera. The lab setup still needs measured table and tool frames, jaw calibration and a verified driver. [Run summary](feasibility.json) · [Per-waypoint checks](frame-review.csv)
 
 The blue cap skirt lies between the two inner pad faces, roughly three quarters of the way from their bases to their tips. The median image estimate was 77% in the early loaded grasps and 76% in the later hold. At 24.66 seconds the bottle neck is visibly clear and the cap is still in the original right hand. The two original fingertip loads were 1.56 N and 1.53 N at that time.

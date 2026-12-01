@@ -13,3 +13,9 @@ work/bottle-replay/*/trajectory.jsonl
 work/bottle-replay/*/evaluation.jsonl
 .venv-umi/
 MUJOCO_LOG.TXT
+work/recorded-cap/frames.json
+work/setdown-review/frames.json
+work/recorded-cap/left-*.jpg
+work/recorded-cap/right-*.jpg
+work/setdown-review/left-*.jpg
+work/setdown-review/right-*.jpg

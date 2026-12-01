@@ -2,6 +2,8 @@
 
 **December 1 lab demo.** The [mounted UMI gripper replay](outputs/UMI%20mounted%20demo/README.md) includes the full bottle simulation, camera registration, per-frame feasibility checks, and instructions for Zi’s workstation. The [cohort report](outputs/full-cohort/README.md) accounts for all 1,051 recordings.
 
+[Watch the original recording beside the simulation at the bottle tip and table contact](outputs/Table%20height%20sensitivity/README.md). This page includes all five table-height runs and the earlier set-down at 30.7 seconds.
+
 ## Earlier GP80 simulation
 
 **[Download and watch the 43-second replay (MP4, 8.6 MiB)](https://github.com/maxwellarmstrong/c106a-hexfellow-bottle-replay/releases/download/v1.0.0/bottle-replay.mp4)**
