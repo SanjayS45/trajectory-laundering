@@ -3,6 +3,7 @@
 import argparse
 import base64
 import csv
+import errno
 import json
 import os
 import shutil
@@ -57,7 +58,12 @@ class Store:
                 for block in iter(lambda: src.read(1024*1024), b""):
                     checksum.update(block)
             if base64.b64encode(checksum.digest()).decode() == obj["crc32c"]:
-                os.link(cache_file, dest)
+                try:
+                    os.link(cache_file, dest)
+                except OSError as exc:
+                    if exc.errno != errno.EXDEV:
+                        raise
+                    shutil.copyfile(cache_file, dest)
                 return dest
         url = ("https://storage.googleapis.com/download/storage/v1/b/" + self.bucket
                + "/o/" + quote(obj["name"], safe="") + "?alt=media&generation=" + obj["generation"])

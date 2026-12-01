@@ -111,7 +111,7 @@ Sudden position steps are the most frequent event but each covers one or two sam
 | `by-quality/`, `by-task/`, `by-device/` | The same rows split by category |
 | `sessions/<device>/<recording>/` | `audit.json` (every decision and evidence), `segments.csv` (kept and withheld runs per hand), `screen.json` (narration and task hint) |
 
-The per-sample `poses.csv` and `timeline.csv` files total about 8 GB and are attached to the [full-cohort release](https://github.com/maxwellarmstrong/c106a-hexfellow-bottle-replay/releases/tag/full-cohort-v1) as one ZIP per device. Each ZIP unpacks to `<recording>/poses.csv` and `<recording>/timeline.csv`, matching the folder names here.
+The generated per-sample `poses.csv` and `timeline.csv` files total about 8 GB according to the cohort export notes. On December 1 the team repository listed only release `v1.0.0`. The previously referenced `full-cohort-v1` release and its per-device ZIP files were unavailable. The checked-in session audits, segments, and verification ledger are available above. The [mounted-gripper demo](../UMI%20mounted%20demo/) includes its own compressed input timeline. To obtain other per-sample exports, use the original output drive or reproduce the selected recordings from the bucket.
 
 ## Reproduce
 

@@ -1,0 +1,123 @@
+{
+  "source_recording": "UMI006_20261121T191133Z",
+  "source_duration_s": 71.02224796,
+  "replay_duration_s": 73.21598333305815,
+  "original_speed_exceeded_intervals": 4,
+  "original_acceleration_exceeded_frames": 17,
+  "frames": 1777,
+  "tag_source": "simulated_head_camera",
+  "physics_step_s": 0.0005,
+  "encoder_missing_rows": {
+    "left": 1,
+    "right": 1
+  },
+  "ik_p95_mm": [
+    0.707334439234252,
+    0.6762887501233587
+  ],
+  "ik_max_mm": [
+    0.7986927885416095,
+    1.303643929395124
+  ],
+  "ik_max_angle_deg": [
+    0.34306519155929155,
+    1.1810565640932469
+  ],
+  "ik_outside_tolerance_frames": 0,
+  "out_of_range_control_frames": 0,
+  "speed_limit_exceeded_frames": 0,
+  "arm_acceleration_exceeded_frames": 0,
+  "max_required_arm_rad_s": [
+    0.9515410447363025,
+    0.4758497513377709,
+    0.5815431778602056,
+    0.9118480752804894,
+    1.4132221170708956,
+    1.7156334334809198,
+    1.088595534437258,
+    1.071974753718194,
+    0.9247140209155471,
+    2.2699220407222023,
+    1.2990165428021672,
+    1.2580429770572341,
+    2.0918234114526366,
+    2.183814079026712
+  ],
+  "max_required_gripper_rad_s": [
+    5.066895406124923,
+    2.1995480420951505,
+    5.82200030621287,
+    4.586850763821167
+  ],
+  "physical_run": "pending lab calibration and driver",
+  "thresholds": {
+    "position_mm": 10,
+    "angle_deg": 8,
+    "sim_speed_rad_s": [
+      2.286727218795019,
+      2.286727218795019,
+      2.32667009174036,
+      2.32667009174036,
+      7.732889869381436,
+      7.732889869381436,
+      7.732889869381436,
+      2.286727218795019,
+      2.286727218795019,
+      2.32667009174036,
+      2.32667009174036,
+      7.732889869381436,
+      7.732889869381436,
+      7.732889869381436,
+      7.9,
+      7.9,
+      7.9,
+      7.9
+    ]
+  },
+  "dynamic_p95_mm": [
+    13.352307732466624,
+    5.868577906720828
+  ],
+  "dynamic_max_mm": [
+    27.68523225093944,
+    15.227767866377482
+  ],
+  "dynamic_outside_tolerance_frames": 194,
+  "contact_sample_counts": {
+    "bottle / left tool": 630,
+    "bottle / right tool": 5,
+    "bottle / table": 1187,
+    "cap / right tool": 140,
+    "cap / table": 1,
+    "left_umi_l_pad on bottle": 623,
+    "left_umi_r_pad on bottle": 622,
+    "right_umi_r_pad on cap": 4
+  },
+  "collision_review_frames": 0,
+  "frames_passing_motion_screen": 1583,
+  "actual_joint_range_exceeded_frames": 0,
+  "actual_joint_speed_exceeded_frames": 0,
+  "max_jaw_following_error_deg": [
+    5.21550258974128,
+    3.1897731715267077,
+    3.1014195349387177,
+    3.875255437166628
+  ],
+  "actual_joint_state_sample_note": "At replay waypoints; contact pairs checked every physics step.",
+  "gripper_jaw_force_commanded": false,
+  "max_bottle_tilt_deg": 94.56198978440536,
+  "final_bottle_displacement_m": [
+    -0.007847905413296385,
+    -0.018944423862246876,
+    0.03268252745209943
+  ],
+  "cap_yaw_change_deg": -151.99757802018044,
+  "first_tip_over_45_recording_s": 30.672333437680184,
+  "final_bottle_tilt_deg": 89.97953172182497,
+  "peak_bottle_lift_mm": 70.0837247535736,
+  "contact_check_interval_s": 0.0005,
+  "numeric_warnings": 0,
+  "entire_path_passes_sim_screen": false,
+  "cad_grasp_success": "unverified; free bottle and hinged cap have no screw thread model",
+  "purpose": "bottle_contact"
+}

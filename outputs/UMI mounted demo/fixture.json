@@ -1,0 +1,107 @@
+{
+  "recording": "UMI006_20261121T191133Z",
+  "sim_tag_xyz_m": [
+    0.52,
+    0.19,
+    0.66015
+  ],
+  "sim_tag_yaw_rad": 0.0,
+  "sim_lift_m": 0.3,
+  "physics_step_s": 0.0005,
+  "dictionary": "DICT_4X4_50",
+  "id": 23,
+  "black_square_m": 0.085,
+  "bottle_center_in_tag_m": [
+    -0.09,
+    -0.19,
+    0
+  ],
+  "bottle_grasp_height_m": 0.11,
+  "reference_time_s": 10.0,
+  "floor_to_tag_yaw_deg": 0,
+  "tracker_to_grasp_local_m": {
+    "left": [
+      0.037807433687747534,
+      0.1332967452777758,
+      -0.04613758495153772
+    ],
+    "right": [
+      0.03165498194466092,
+      -0.10369361218449956,
+      -0.10813555466507083
+    ]
+  },
+  "approach_yaw_deg": {
+    "left": -45,
+    "right": 65.0
+  },
+  "approach_pitch_deg": {
+    "left": -2,
+    "right": 0.0
+  },
+  "jaw_axis_sign": {
+    "left": 1,
+    "right": 1
+  },
+  "encoder_zero_deg": {
+    "left": [
+      0,
+      0
+    ],
+    "right": [
+      0,
+      0
+    ]
+  },
+  "encoder_to_opening": [
+    0.5,
+    -0.5
+  ],
+  "encoder_to_shear": [
+    0.5,
+    0.5
+  ],
+  "initial_lift_note": "Simulation fixture. Verify all placement, tracker-to-tool and encoder calibration values on the lab rig.",
+  "tag_fixture_note": "Tag on table, aligned with common fixture yaw. The marked bottle outline is at the configured offset from the tag; a single marker does not localize the bottle independently.",
+  "tool_reference_note": "Camera side up on both mirrored tools at the reference pose. Reference approach angles and tracker offsets are estimates.",
+  "position_reference_time_s": 5.277589275,
+  "placement_note": "Place the bottle at the first sustained bilateral left-finger load above 1 N for 12 pose rows. Assumed grip height is 110 mm. Left orientation is referenced there; right orientation is referenced at 10 s.",
+  "contact_alignment_note": "Within-recording estimate from wrist poses during simultaneous fingertip loading. The first interval fits a common cap-location constraint; the second checks consistency. Contact location and upright initial bottle are assumptions. Confirm the fitted offsets with physical landmarks.",
+  "orientation_reference_time_s": {
+    "left": 5.277589275,
+    "right": 10.0
+  },
+  "bottle_placement_adjustment_m": [
+    0,
+    0,
+    0
+  ],
+  "contact_fit": {
+    "prior_tracker_to_grasp_local_m": {
+      "left": [
+        0.06505,
+        0.16088,
+        -0.07781
+      ],
+      "right": [
+        0.04966,
+        -0.11158,
+        -0.08388
+      ]
+    },
+    "first_grasp_min_pose_rows": 12,
+    "left_min_tip_force_N": 1,
+    "right_min_tip_force_N": 0.65,
+    "fit_window_s": [
+      9,
+      24.5
+    ],
+    "second_window_s": [
+      42,
+      61.5
+    ],
+    "stride": 5,
+    "prior_weight": 1,
+    "assumed_cap_height_m": 0.177
+  }
+}

@@ -11,3 +11,5 @@ work/bottle-replay/*/plant.mjb
 work/bottle-replay/*/countertop.yaml
 work/bottle-replay/*/trajectory.jsonl
 work/bottle-replay/*/evaluation.jsonl
+.venv-umi/
+MUJOCO_LOG.TXT

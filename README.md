@@ -1,5 +1,9 @@
 # HexFellow bottle replay
 
+**December 1 lab demo.** The [mounted UMI gripper replay](outputs/UMI%20mounted%20demo/README.md) includes the full bottle simulation, camera registration, per-frame feasibility checks, and instructions for Zi’s workstation. The [cohort report](outputs/full-cohort/README.md) accounts for all 1,051 recordings.
+
+## Earlier GP80 simulation
+
 **[Download and watch the 43-second replay (MP4, 8.6 MiB)](https://github.com/maxwellarmstrong/c106a-hexfellow-bottle-replay/releases/download/v1.0.0/bottle-replay.mp4)**
 
 [![Side-by-side view of the UMI cameras and the HexFellow holding the bottle](outputs/HexFellow%20wrist%20replay/replay-preview.jpg)](https://github.com/maxwellarmstrong/c106a-hexfellow-bottle-replay/releases/download/v1.0.0/bottle-replay.mp4)
