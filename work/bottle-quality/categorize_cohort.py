@@ -244,9 +244,9 @@ def main():
                  ["`by-quality/`, `by-task/`, `by-device/`", "The same rows split by category"],
                  ["`sessions/<device>/<recording>/`", "`audit.json` (every decision and evidence), `segments.csv` (kept and withheld runs per hand), `screen.json` (narration and task hint)"]]),
           "",
-          "The per-sample `poses.csv` and `timeline.csv` files total about 8 GB and are attached to the "
-          "[full-cohort release](https://github.com/maxwellarmstrong/c106a-hexfellow-bottle-replay/releases/tag/full-cohort-v1) as one ZIP per device. Each ZIP unpacks to "
-          "`<recording>/poses.csv` and `<recording>/timeline.csv`, matching the folder names here.",
+          "The per-sample `poses.csv` and `timeline.csv` files (about 8 GB) are not in the repository. "
+          "Rerun the cohort command below to regenerate them; they land in `<recording>/` under the output "
+          "directory, matching the folder names here.",
           "",
           "## Reproduce",
           "",

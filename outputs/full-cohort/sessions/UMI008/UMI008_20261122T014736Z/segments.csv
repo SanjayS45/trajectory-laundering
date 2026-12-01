@@ -1,9 +1,0 @@
-hand,first_sample_s,last_sample_s,samples,filter_action
-left,0.000000000,50.479507997,4532,kept
-right,0.000000000,32.910901351,2957,kept
-right,32.922196248,32.922196248,1,withheld_for_review
-right,32.933351718,34.778291902,166,kept
-right,34.788251955,34.788251955,1,withheld_for_review
-right,34.800092164,35.112082456,29,kept
-right,35.122062769,35.122062769,1,withheld_for_review
-right,35.134360843,50.479507997,1377,kept
