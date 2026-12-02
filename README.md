@@ -1,6 +1,6 @@
 # HexFellow bottle replay
 
-[Download the 10-slide EECS 106A presentation with embedded videos](outputs/C106A%20-%20Retargeting%20UMI%20demonstrations.pptx)
+[Download the presentation with visible video controls](outputs/C106A%20-%20Playable%20video%20presentation.html) and open the saved HTML file in Chrome. All slides and four videos are inside the file. Use the arrow keys to present. [Editable PowerPoint](outputs/C106A%20-%20Retargeting%20UMI%20demonstrations.pptx)
 
 **December 1 lab demo.** The [mounted UMI gripper replay](outputs/UMI%20mounted%20demo/README.md) includes the full bottle simulation, camera registration, per-frame feasibility checks, and instructions for Zi’s workstation. The [cohort report](outputs/full-cohort/README.md) accounts for all 1,051 recordings.
 
