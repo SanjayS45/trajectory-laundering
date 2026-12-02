@@ -9,12 +9,17 @@ audit.json, segments.csv and screen.json grouped by device. The large per-sample
 poses.csv and timeline.csv files are not copied.
 """
 
+import argparse
 import csv
 import json
 import shutil
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "umi-demo"))
+from cohort_status import add_screen_options, configured_screen, write_status
 
 # Quality tiers by share of hand-position samples withheld for review. These
 # cut points are a presentation choice, not filter thresholds.
@@ -69,14 +74,36 @@ def table(header, rows):
 
 
 def main():
-    src, dest = Path(sys.argv[1]), Path(sys.argv[2])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("destination", type=Path)
+    add_screen_options(parser)
+    args = parser.parse_args()
+    src, dest = args.source, args.destination
+    screen = configured_screen(args)
     for name in ("per-recording.csv", "summary.json", "verified-exports.csv", "report.html"):
         if not (src / name).is_file():
             sys.exit(f"Missing {src / name}; run report_dataset.py and verify_filtered.py first")
-    if dest.exists():
-        shutil.rmtree(dest)
-    dest.mkdir(parents=True)
+    if src.resolve().is_relative_to(dest.resolve()):
+        parser.error("Output must be separate from the source cohort")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=dest.parent) as tmp:
+        stage = Path(tmp) / "report"
+        stage.mkdir()
+        publish(src, stage, args, screen)
+        previous = Path(tmp) / "previous"
+        if dest.exists():
+            dest.rename(previous)
+        try:
+            stage.rename(dest)
+        except OSError:
+            if previous.exists():
+                previous.rename(dest)
+            raise
+    print(f"Published {dest}")
 
+
+def publish(src, dest, args, screen):
     with (src / "per-recording.csv").open() as f:
         rows = list(csv.DictReader(f))
     base = list(rows[0].keys())
@@ -93,6 +120,8 @@ def main():
                                 and r["timeline_exported"] == "True")
     fields = base + EXTRA
     write_csv(dest / "recordings.csv", rows, fields)
+    write_status(dest / "recordings.csv", dest / "retargeting.csv", args.run,
+                 [src, *args.exports], screen, args.driver_report)
     for name in ("summary.json", "verified-exports.csv", "report.html", "per-recording.csv"):
         shutil.copy2(src / name, dest / name)
 
@@ -156,6 +185,13 @@ def main():
           f"passed the export check; {s['input_errors']} failed on input; none are pending.** "
           f"The filtered recordings cover {hours:.1f} hours.",
           "",
+          "## Can the HexFellow reproduce the recording?",
+          "",
+          "The [per-recording retargeting report](retargeting.csv) checks the full bimanual path for every task. "
+          "It gives the source decision, the outcome of inverse kinematics (IK) at the reference placement, and any task simulation or driver results. "
+          "A source block applies to the full path as exported. Continuous portions may still be usable. "
+          "Untested means the required evidence was unavailable. [How to run and interpret the checks](../../work/umi-demo/RETARGETING.md)",
+          "",
           "## Hand-position samples",
           "",
           table(["Decision", "Samples", "Share"],
@@ -201,7 +237,7 @@ def main():
           "",
           "## Shortlists",
           "",
-          f"- {link('replay-ready.csv', 'Replay-ready')} ({len(ready)}): bottle candidate, clean or minor tier, "
+          f"- {link('replay-ready.csv', 'Bottle source-quality shortlist')} ({len(ready)}): bottle candidate, clean or minor tier, "
           "and a joined sensor timeline. A starting point for retargeting; withheld spans in minor recordings "
           "should still be treated as gaps.",
           f"- {link('sensor-alignment-warnings.csv', 'Sensor-alignment warnings')} ({len(no_timeline)}): poses "
@@ -239,7 +275,7 @@ def main():
           "## Files",
           "",
           table(["File", "Contents"],
-                [[link("recordings.csv", "recordings.csv"), "One row per recording: `per-recording.csv` plus device, withheld %, quality tier and replay-ready flag"],
+                [[link("recordings.csv", "recordings.csv"), "One row per recording: `per-recording.csv` plus device, withheld %, quality tier and bottle shortlist flag"],
                  [link("per-recording.csv", "per-recording.csv"), "Unmodified output of `report_dataset.py`"],
                  [link("summary.json", "summary.json"), "Cohort totals"],
                  [link("verified-exports.csv", "verified-exports.csv"), "Output of `verify_filtered.py`"],
@@ -263,7 +299,7 @@ def main():
           "```",
           ""]
     (dest / "README.md").write_text("\n".join(md))
-    print(f"{len(rows)} recordings, {len(events)} events, {len(ready)} replay-ready -> {dest}")
+    print(f"{len(rows)} recordings, {len(events)} events, {len(ready)} bottle candidates on the quality shortlist")
 
 
 if __name__ == "__main__":

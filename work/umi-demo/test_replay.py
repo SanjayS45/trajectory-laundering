@@ -3,6 +3,7 @@
 import csv
 import gzip
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,9 +11,10 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from cohort_status import summarize
+from cohort_status import index_runs, summarize
 from replay import DEMO
-from retarget import load_targets
+from retarget import load_targets, pose_and_range_checks
+from retarget_inputs import read_timeline
 
 
 class ReplayTests(unittest.TestCase):
@@ -99,6 +101,65 @@ class ReplayTests(unittest.TestCase):
                 w.writerows(rows)
             with self.assertRaisesRegex(ValueError, "Unresolved pose"):
                 load_targets(path, fixture, np.eye(4), 25)
+
+    def test_either_arm_or_jaw_can_fail_the_reference_screen(self):
+        class Model:
+            actuator_ctrlrange = np.tile([-1., 1.], (18, 1))
+
+        from types import SimpleNamespace
+        arms = [SimpleNamespace(act=list(range(7)), jaws=[14, 15]),
+                SimpleNamespace(act=list(range(7, 14)), jaws=[16, 17])]
+        errors = np.zeros((4, 2, 2))
+        errors[1, 0, 0] = .011
+        errors[2, 1, 1] = np.deg2rad(9)
+        jaws = np.zeros((4, 4))
+        jaws[3, 3] = 1.1
+        pose, ranges = pose_and_range_checks(Model(), arms, np.zeros((4, 14)), jaws, errors)
+        self.assertEqual(pose.tolist(), [True, False, False, True])
+        self.assertEqual(ranges.tolist(), [True, True, True, False])
+
+    @unittest.skipUnless(os.environ.get("HUNTER_DIR"), "requires Hunter's mounted gripper model")
+    def test_mounted_model_accepts_reachable_motion_and_flags_unreachable_target(self):
+        from kinematic_screen import KinematicScreen
+
+        screen = KinematicScreen(Path(os.environ["HUNTER_DIR"]), DEMO / "fixture.json")
+        t, hands = read_timeline(self.timeline)
+        # A short prefix is a regression fixture. Cohort classification always uses the whole path.
+        keep = t < .5
+        for hand in hands.values():
+            hand.xyz = hand.xyz[keep].copy()
+            hand.quat = hand.quat[keep]
+            hand.encoders = hand.encoders[keep]
+            hand.has_encoders = hand.has_encoders[keep]
+        timeline = t[keep], hands
+        reachable = screen.check(self.timeline, timeline)
+        self.assertEqual(reachable["reference_ik"], "passed")
+        hands["right"].xyz[:, 0] += 5.0
+        unreachable = screen.check(self.timeline, timeline)
+        self.assertEqual(unreachable["reference_ik_failures"], unreachable["reference_waypoints"])
+
+    def test_clean_source_and_task_ik_do_not_override_motion_or_driver_failures(self):
+        recordings = DEMO.parent / "full-cohort/recordings.csv"
+        run = DEMO.parent / "Recorded cap alignment/late-mid"
+        driver = DEMO.parent / "UMI driver bridge/bench-runs.json"
+        results = list(summarize(recordings, [run, DEMO / "clearance"], [DEMO], driver_reports=[driver]))
+        bottle = next(r for r in results if r["session"] == self.fixture["recording"])
+        self.assertEqual(bottle["full_path_input"], "passed")
+        self.assertEqual(bottle["task_ik_and_range"], "passed")
+        self.assertEqual(bottle["retargeting_status"], "revise_tested_task_mapping")
+        self.assertEqual(bottle["task_driver_limits"], "needs_revision")
+        self.assertEqual(bottle["task_motion_flagged_waypoints"], 75)
+        self.assertTrue(any(r["retargeting_status"] == "source_untested" for r in results))
+        self.assertTrue(any(r["retargeting_status"] == "source_blocked" for r in results))
+        self.assertEqual({r["hardware_replay"] for r in results}, {"untested"})
+
+    def test_driver_evidence_must_match_commands(self):
+        driver = json.loads((DEMO.parent / "UMI driver bridge/bench-runs.json").read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "wrong.json"
+            path.write_text(json.dumps(dict(driver, command_sha256="different")))
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                index_runs([DEMO.parent / "Recorded cap alignment/late-mid"], [path])
 
     def test_clearance_pass_and_contact_failure_are_distinct(self):
         rows = list(

@@ -26,7 +26,7 @@ from filter_recordings import NAME, process
 
 FIELDS = ["session", "chunks", "filter_status", "task_hint", "task_evidence",
           "duration_s", "kept", "interpolated", "withheld_for_review", "review_events",
-          "timeline_exported", "error"]
+          "timeline_exported", "retarget_input_status", "retarget_input_reason", "error"]
 
 
 def write_json(path, value):
@@ -142,7 +142,8 @@ def filter_session(name, paths, objs, args, model, out):
                source_generations=[o["generation"] for o in objs], filter_status="filtered",
                duration_s=report["duration_s"], kept=counts["observed"], interpolated=counts["estimated"],
                withheld_for_review=counts["review"], review_events=report["review_events"],
-               timeline_exported=report["timeline_exported"])
+               timeline_exported=report["timeline_exported"], retarget_input_status=report["retarget_input"]["status"],
+               retarget_input_reason=report["retarget_input"]["reason"])
     prior = args.prior / name / "screen.json" if args.prior else None
     try:
         if prior and prior.is_file() and (old := json.loads(prior.read_text()))["source_files"] == sources:
@@ -207,7 +208,8 @@ def main():
                 out.rename(dest / name)
                 rows[name] = row
             except Exception as exc:
-                rows[name].update(filter_status="error", error=f"{type(exc).__name__}: {exc}")
+                rows[name].update(filter_status="error", error=f"{type(exc).__name__}: {exc}",
+                                  retarget_input_status="blocked", retarget_input_reason=str(exc))
                 write_json(dest / f"{name}.error.json", rows[name])
                 # Finish in-flight writes before releasing the session staging area.
                 for job in jobs:

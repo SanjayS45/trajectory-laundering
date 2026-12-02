@@ -1,6 +1,6 @@
 # Mounted UMI grippers on the HexFellow
 
-[Watch the bottle replay](open-loop.mp4) · [Watch the clearance rehearsal](clearance/open-loop.mp4) · [Inspect each timestamp](frame-review.csv) · [Look up any class recording](cohort-replay-status.csv)
+[Watch the bottle replay](open-loop.mp4) · [Watch the clearance rehearsal](clearance/open-loop.mp4) · [Inspect each timestamp](frame-review.csv) · [Look up any class recording](../full-cohort/retargeting.csv)
 
 [Compare the original right fingertips with the adjusted detachable-cap replay](recorded-cap/README.md)
 
@@ -87,9 +87,9 @@ Hunter’s mounting transform attaches each model to HexFellow link 7. IK tracks
 
 ## Cohort coverage
 
-The pinned GCS inventory contains 3,139 MCAPs totaling 180.15 GB (167.78 GiB) across 1,051 recordings. All 1,051 have a result. The team’s ledger records 1,049 verified pose exports and two input failures from chunks without tracking poses. Thirteen successfully filtered sessions lack a joined sensor timeline. Only the recording on this page has a mounted-gripper feasibility run in this branch. Other sessions need usable poses, jaw measurements and a defensible placement for their task before replay.
+The pinned GCS inventory contains 3,139 MCAPs totaling 180.15 GB (167.78 GiB) across 1,051 recordings. All 1,051 have a result. The team’s ledger records 1,049 verified pose exports and two input failures from chunks without tracking poses. Thirteen successfully filtered sessions lack a joined sensor timeline. The full-cohort retargeting report identifies missing inputs, reference IK results and task-specific motion evidence separately. The bottle recording on this page also has contact and clearance simulation results.
 
-The existing [bucket runner](../../work/bottle-quality/filter_cohort.py) checks object generations, fetches recording chunks, and runs the filter on the machine executing the command. It can resume from saved outputs. The [cohort report](../full-cohort/README.md) and [Kenny’s clip review](../filtering-checkpoint/review.csv) are included on this branch. [Per-recording robot and source status](cohort-replay-status.csv)
+The existing [bucket runner](../../work/bottle-quality/filter_cohort.py) checks object generations, fetches recording chunks, and runs the filter on the machine executing the command. It can resume from saved outputs. The [cohort report](../full-cohort/README.md) and [Kenny’s clip review](../filtering-checkpoint/review.csv) are included on this branch. [Per-recording robot and source status](../full-cohort/retargeting.csv)
 
 To rebuild just one recording from the bucket, use the [filter environment](../filtering-checkpoint/README.md#run-from-the-checkpoint) with an account that can read the class bucket. The following command fetches only that session’s generation-pinned chunks, checks their CRC32C, reruns the pose filter, and checks its decisions against the published audit and segments. It reuses the existing speech label and removes its temporary MCAPs. The recovery command reproduced the published audit and segments from a local checksum-matched UMI003 recording containing 530 pose pairs. The Mac’s GCS token needed reauthentication for a fresh remote read during this check.
 
@@ -97,9 +97,4 @@ To rebuild just one recording from the bucket, use the [filter environment](../f
 .venv/bin/python work/bottle-quality/restore_session.py UMI006_20261121T191133Z --out /tmp/restored-umi
 ```
 
-To update the status table after another simulation, pass its run with an additional `--run`.
-
-```bash
-python work/umi-demo/cohort_status.py --recordings outputs/full-cohort/recordings.csv \
-  --run 'outputs/UMI mounted demo' --run 'outputs/UMI mounted demo/clearance' --out /tmp/cohort-replay-status.csv
-```
+To refresh the status table, use the per-session exports and Hunter’s model. Include each task or clearance run and any matching gripper-driver report. [Command and column definitions](../../work/umi-demo/RETARGETING.md)

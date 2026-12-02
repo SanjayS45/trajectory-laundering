@@ -15,6 +15,7 @@ from mcap.reader import NonSeekingReader
 
 from full_task import POSE_FIELDS, SIDES, join_poses, read_streams
 from pose_filter import filter_hand
+from retarget_inputs import check_timeline
 
 STAMP = r"\d{8}T\d{6}Z"
 NAME = re.compile(rf"(?:C106a_)?(UMI\d+)_({STAMP})_({STAMP})_data\.mcap", re.I)
@@ -255,6 +256,8 @@ def process(paths, device, session, dest, evidence):
         repaired_intervals=sum(e["decision"] == "repaired" for e in events),
         review_events=sum(e["decision"] == "review" for e in events),
         timeline_exported=timeline,
+        retarget_input=check_timeline(dest / "timeline.csv") if timeline else
+            {"status": "blocked", "reason": "No joined pose and encoder timeline"},
         events=events,
     )
     (dest / "audit.json").write_text(
@@ -332,6 +335,8 @@ def main():
         "repaired_intervals",
         "review_events",
         "timeline_exported",
+        "retarget_input_status",
+        "retarget_input_reason",
     ]
     video_rows = []
     for result in summary:
@@ -339,6 +344,8 @@ def main():
             action: result.get("hand_samples", {}).get(state, "")
             for state, action in DISPOSITION.items()
         }
+        decision = result.get("retarget_input", {"status": "blocked", "reason": result.get("reason", "")})
+        counts.update(retarget_input_status=decision["status"], retarget_input_reason=decision["reason"])
         video_rows.append([(result | counts).get(key, "") for key in video_fields])
     write_csv(run / "per_video.csv", video_fields, video_rows)
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

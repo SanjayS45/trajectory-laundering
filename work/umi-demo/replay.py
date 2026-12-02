@@ -16,7 +16,7 @@ from scipy.ndimage import maximum_filter1d, gaussian_filter1d
 
 from model import build
 from cap import ThreadRelease
-from retarget import load_targets, solve_plan
+from retarget import pose_and_range_checks, load_targets, solve_plan
 from table_tag import register, rigid
 
 DEMO = Path(__file__).resolve().parents[2] / "outputs/UMI mounted demo"
@@ -348,12 +348,9 @@ def main():
     arms, cmd, ik = solve_plan(m, times, xyz, rot)
     controls = np.column_stack([cmd, jaw])
     ids = [a for arm in arms for a in arm.act] + [a for arm in arms for a in arm.jaws]
-    lower, upper = m.actuator_ctrlrange[ids].T
-    oob = ((controls < lower - 1e-8) | (controls > upper + 1e-8)).any(axis=1)
+    ik_good, in_range = pose_and_range_checks(m, arms, cmd, jaw, ik)
+    oob = ~in_range
     rates = abs(np.diff(controls, axis=0)) / np.diff(times)[:, None]
-    ik_good = (ik[:, :, 0].max(axis=1) <= 0.01) & (
-        ik[:, :, 1].max(axis=1) <= np.deg2rad(8)
-    )
     # These are candidate screening limits. A lab controller can impose tighter bounds.
     profile = (
         DEMO.parents[1]

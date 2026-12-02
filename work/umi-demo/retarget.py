@@ -1,7 +1,7 @@
 """Build common-frame wrist targets and solve joint-limited IK for both UMI tools."""
 
-import csv
-import gzip
+from pathlib import Path
+import sys
 
 import mujoco
 import numpy as np
@@ -9,25 +9,12 @@ from scipy.spatial.transform import Rotation, Slerp
 
 from model import SIDES, STEMS
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bottle-quality"))
+from retarget_inputs import read_timeline
 
-def load_targets(path, fixture, base_tag, hz):
-    opener = gzip.open if path.suffix == ".gz" else open
-    with opener(path, "rt") as stream:
-        rows = list(csv.DictReader(stream))
 
-    def col(key):
-        return np.array([float(r[key]) if r[key] else np.nan for r in rows])
-
-    t = col("seconds_from_first_pose")
-    if (
-        len(t) < 2
-        or not np.isfinite(t).all()
-        or np.any(np.diff(t) <= 0)
-        or np.max(np.diff(t)) > 0.1
-    ):
-        raise ValueError(
-            "Timeline needs consecutive increasing pose times with no gap over 100 ms"
-        )
+def load_targets(path, fixture, base_tag, hz, *, timeline=None):
+    t, hands = read_timeline(path) if timeline is None else timeline
     ref = fixture["reference_time_s"]
     pos_ref = fixture.get("position_reference_time_s", ref)
     if not (t[0] <= ref <= t[-1] and t[0] <= pos_ref <= t[-1]):
@@ -43,24 +30,8 @@ def load_targets(path, fixture, base_tag, hz):
     )
     target_xyz, target_rot, jaws, missing = [], [], [], {}
     for side in SIDES:
-
-        def columns(keys):
-            return np.column_stack([col(side + "_" + key) for key in keys])
-
-        xyz = columns(["candidate_floor_" + a + "_m" for a in "xyz"])
-        quat = columns(["raw_floor_q" + a for a in "xyzw"])
-        if (
-            not np.isfinite(xyz).all()
-            or not np.isfinite(quat).all()
-            or np.max(abs(np.linalg.norm(quat, axis=1) - 1)) > 0.01
-        ):
-            raise ValueError(
-                "Unresolved pose or invalid orientation in " + side + " trajectory"
-            )
-        if any(
-            r[side + "_position_status"] not in {"observed", "estimated"} for r in rows
-        ):
-            raise ValueError("Review unresolved position status before replay")
+        hand = hands[side]
+        xyz, quat = hand.xyz, hand.quat
         tracker = Rotation.from_quat(quat)
         ori = Slerp(t, tracker)
         tip = xyz + tracker.apply(fixture["tracker_to_grasp_local_m"][side])
@@ -108,19 +79,8 @@ def load_targets(path, fixture, base_tag, hz):
         target_rot.append(
             (common_rot * ori(times) * ori(orientation_ref).inv() * approach).as_quat()
         )
-        enc = columns(["jaw_left_encoder_deg", "jaw_right_encoder_deg"])
-        good = np.isfinite(enc).all(axis=1)
+        enc, good = hand.encoders, hand.has_encoders
         missing[side] = int((~good).sum())
-        if (
-            not good.any()
-            or t[good][0] - t[0] > 0.03
-            or t[-1] - t[good][-1] > 0.03
-            or np.max(np.diff(t[good]), initial=0) > 0.1
-        ):
-            raise ValueError("Encoder gap exceeds short alignment tolerance on " + side)
-        ages = col(side + "_sensor_age_ms")
-        if np.any(~np.isfinite(ages[good])) or np.max(abs(ages[good])) > 100:
-            raise ValueError("Stale joined encoder samples on " + side)
         enc = (
             np.column_stack([np.interp(times, t[good], v[good]) for v in enc.T])
             - fixture["encoder_zero_deg"][side]
@@ -227,3 +187,13 @@ def solve_plan(m, times, xyz, rot):
             commands[i, 7 * j : 7 * j + 7] = q
             errors[i, j] = [pe, re]
     return arms, commands, errors
+
+
+def pose_and_range_checks(model, arms, commands, jaws, errors):
+    """Per-waypoint IK tolerance and actuator range under the mounted-gripper model."""
+    ids = [act for arm in arms for act in arm.act] + [act for arm in arms for act in arm.jaws]
+    lower, upper = model.actuator_ctrlrange[ids].T
+    controls = np.column_stack([commands, jaws])
+    within_range = (np.isfinite(controls) & (controls >= lower - 1e-8) & (controls <= upper + 1e-8)).all(axis=1)
+    ik_good = (errors[:, :, 0].max(axis=1) <= .01) & (errors[:, :, 1].max(axis=1) <= np.deg2rad(8))
+    return ik_good, within_range

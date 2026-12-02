@@ -59,8 +59,13 @@ def main():
             chunks, device, session, rebuilt, Path(__file__).with_name("evidence")
         )
         audit["source_files"] = urls
+        # Historical audits predate retarget_input. Still compare every historical decision
+        # and reject any other unexpected changes.
+        comparable = dict(audit)
+        if "retarget_input" not in expected:
+            comparable.pop("retarget_input", None)
         if (
-            audit != expected
+            comparable != expected
             or (rebuilt / "segments.csv").read_text()
             != (reference / "segments.csv").read_text()
         ):
@@ -68,6 +73,8 @@ def main():
                 "Rebuilt decisions differ from the published audit or segments"
             )
         write_json(rebuilt / "audit.json", audit)
+        screen.update(retarget_input_status=audit["retarget_input"]["status"],
+                      retarget_input_reason=audit["retarget_input"]["reason"])
         write_json(rebuilt / "screen.json", screen)
         rebuilt.rename(dest)
     print(

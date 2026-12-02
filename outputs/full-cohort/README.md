@@ -2,6 +2,10 @@
 
 Every recording in the [generation-pinned inventory](../filtering-checkpoint/mcap-inventory.json) was run through `filter_cohort.py`, resuming from the 18-session checkpoint. **1,049 of 1,051 recordings were filtered and all 1,049 passed the export check; 2 failed on input; none are pending.** The filtered recordings cover 21.7 hours.
 
+## Can the HexFellow reproduce the recording?
+
+The [per-recording retargeting report](retargeting.csv) checks the full bimanual path for every task. It gives the source decision, the outcome of inverse kinematics (IK) at the reference placement, and any task simulation or driver results. A source block applies to the full path as exported. Continuous portions may still be usable. Untested means the required evidence was unavailable. [How to run and interpret the checks](../../work/umi-demo/RETARGETING.md)
+
 ## Hand-position samples
 
 | Decision | Samples | Share |
@@ -60,7 +64,7 @@ Speech screening is a hint. Confirm task labels against wrist video before count
 
 ## Shortlists
 
-- [Replay-ready](replay-ready.csv) (505): bottle candidate, clean or minor tier, and a joined sensor timeline. A starting point for retargeting; withheld spans in minor recordings should still be treated as gaps.
+- [Bottle source-quality shortlist](replay-ready.csv) (505): bottle candidate, clean or minor tier, and a joined sensor timeline. A starting point for retargeting; withheld spans in minor recordings should still be treated as gaps.
 - [Sensor-alignment warnings](sensor-alignment-warnings.csv) (13): poses filtered, but jaw encoders and fingertip forces could not be joined, so there is no `timeline.csv`.
 - All withheld: `UMI005_20261122T082527Z`, `UMI005_20261122T082547Z`, `UMI006_20261122T082418Z`, `UMI008_20261122T082634Z`, `UMI008_20261122T082649Z`. All five start between 08:24 and 08:27 UTC on November 22, on three devices. Several of the heaviest recordings below start in the same window, which points to a tracking outage rather than the filter.
 - Failed: `UMI005_20261121T224635Z` (ValueError: No tracking poses, chunk 3 of 8); `UMI008_20261122T222007Z` (ValueError: No tracking poses, chunk 2 of 2). The named chunk has no `/tracking/poses` messages even though its cameras and sensors recorded normally; the filter rejects the whole recording.
@@ -103,7 +107,7 @@ Sudden position steps are the most frequent event but each covers one or two sam
 
 | File | Contents |
 | --- | --- |
-| [recordings.csv](recordings.csv) | One row per recording: `per-recording.csv` plus device, withheld %, quality tier and replay-ready flag |
+| [recordings.csv](recordings.csv) | One row per recording: `per-recording.csv` plus device, withheld %, quality tier and bottle shortlist flag |
 | [per-recording.csv](per-recording.csv) | Unmodified output of `report_dataset.py` |
 | [summary.json](summary.json) | Cohort totals |
 | [verified-exports.csv](verified-exports.csv) | Output of `verify_filtered.py` |
