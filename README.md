@@ -2,7 +2,7 @@
 
 [Download the presentation with visible video controls](outputs/C106A%20-%20Playable%20video%20presentation.html) and open the saved HTML file in Chrome. All slides and four videos are inside the file. Use the arrow keys to present. [Editable PowerPoint](outputs/C106A%20-%20Retargeting%20UMI%20demonstrations.pptx)
 
-**December 1 lab demo.** The [mounted UMI gripper replay](outputs/UMI%20mounted%20demo/README.md) includes the full bottle simulation, camera registration, per-frame feasibility checks, and instructions for Zi’s workstation. The [cohort report](outputs/full-cohort/README.md) accounts for all 1,051 recordings.
+**December 1 lab demo.** The [mounted UMI gripper replay](outputs/UMI%20mounted%20demo/README.md) includes the full bottle simulation, camera registration, per-frame feasibility checks, and instructions for Zi’s workstation. The [cohort report](outputs/full-cohort/README.md) accounts for all 1,051 recordings. The [clip decision table](outputs/full-cohort/clip-retargeting.csv) gives timestamps for 998 recordings with a reachable excerpt, identifies 44 for review and excludes nine lacking paired motion.
 
 [Watch the original recording beside the simulation at the bottle tip and table contact](outputs/Table%20height%20sensitivity/README.md). This page includes all five table-height runs and the earlier set-down at 30.7 seconds.
 

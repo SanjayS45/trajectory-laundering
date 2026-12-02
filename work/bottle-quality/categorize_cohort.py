@@ -19,6 +19,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "umi-demo"))
+from clip_screen import report as write_clip_report
+from clip_results import write_report as write_clip_results
 from cohort_status import add_screen_options, configured_screen, write_status
 
 # Quality tiers by share of hand-position samples withheld for review. These
@@ -78,6 +80,7 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("destination", type=Path)
     add_screen_options(parser)
+    parser.add_argument("--clip-probes", action="append", type=Path, default=[])
     args = parser.parse_args()
     src, dest = args.source, args.destination
     screen = configured_screen(args)
@@ -164,6 +167,9 @@ def publish(src, dest, args, screen):
               ["session", "device", "task_hint", "hand", "kind", "decision", "reason",
                "start_s", "end_s", "duration_s", "start_ns", "end_ns", "estimated_samples"])
 
+    write_clip_report(dest, dest)
+    write_clip_results(dest, args.clip_probes, dest / "clip-retargeting.csv", dest / "clip-probes.csv")
+
     # README.
     s = json.loads((src / "summary.json").read_text())
     hs = s["hand_samples"]
@@ -191,6 +197,11 @@ def publish(src, dest, args, screen):
           "It gives the source decision, the outcome of inverse kinematics (IK) at the reference placement, and any task simulation or driver results. "
           "A source block applies to the full path as exported. Continuous portions may still be usable. "
           "Untested means the required evidence was unavailable. [How to run and interpret the checks](../../work/umi-demo/RETARGETING.md)",
+          "",
+          "The [clip screen](clip-screen.csv) counts uninterrupted paired-hand position intervals and "
+          "distinguishes complete paths, partial candidates, missing inputs and recordings with no paired motion. "
+          "[Candidate start and end times](candidate-intervals.csv) use the recording clock. "
+          "The [clip retargeting results](clip-retargeting.csv) identify a passing interval per recording when available.",
           "",
           "## Hand-position samples",
           "",

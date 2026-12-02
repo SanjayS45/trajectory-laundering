@@ -102,7 +102,7 @@ def summarize(recordings, runs, exports=(), screen=None, driver_reports=()):
     for row in rows:
         session = row["session"]
         status, reason, reference = source_check(row, recordings, exports, screen)
-        standard = dict(reference_ik="untested", reference_waypoints="", reference_ik_failures="",
+        standard = dict(reference_clip_start_s="", reference_clip_end_s="", reference_usable_waypoints="", reference_longest_usable_waypoints="", reference_ik="untested", reference_waypoints="", reference_ik_failures="",
                         reference_range_failures="", first_reference_failure_s="", reference_fixture_sha256="")
         standard.update(reference)
         runs_for_session = by_id.get(session, {})
@@ -133,7 +133,8 @@ def summarize(recordings, runs, exports=(), screen=None, driver_reports=()):
             verdict = ("reference_ik_passed_task_untested" if standard["reference_ik"] == "passed"
                        else "revise_reference_placement")
         yield dict(session=session, retargeting_status=verdict, full_path_input=status, input_reason=reason,
-                   **standard, task_ik_and_range=task_ik, task_motion_flagged_waypoints=(
+                   **standard, task_ik_and_range=task_ik, task_waypoints=report.get("frames",""),
+                   task_source_duration_s=report.get("source_duration_s",""), task_motion_flagged_waypoints=(
                        report["frames"] - report["frames_passing_motion_screen"] if "frames_passing_motion_screen" in report else ""),
                    task_driver_limits=jaw, driver_position_limited_waypoints=driver["waypoints_limited"] if driver else "",
                    driver_speed_limited_intervals=driver["intervals_over_finger_speed"] if driver else "",

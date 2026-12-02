@@ -4,7 +4,19 @@ Every recording in the [generation-pinned inventory](../filtering-checkpoint/mca
 
 ## Can the HexFellow reproduce the recording?
 
+**998 recordings contain a verified reachable clip, 44 need review and 9 have no consecutive accepted paired positions.** Of the 998, 937 have a verified interval of at least 0.5 seconds, and 318 have one of at least one second. These are lengths of the intervals actually demonstrated by the screen. The [decision table](clip-retargeting.csv) identifies the interval, placement and evidence for each result. The [verified totals](clip-validation.json) cover all 1,051 recording IDs and 3,139 pinned MCAP files.
+
+The complete-path screen admitted 417 recordings with aligned source inputs. At the standard virtual placement, three passed every paired waypoint and 414 required a change. The other 634 had a full-path source block. A passing excerpt does not establish table clearance, grasp success or hardware readiness.
+
 The [per-recording retargeting report](retargeting.csv) checks the full bimanual path for every task. It gives the source decision, the outcome of inverse kinematics (IK) at the reference placement, and any task simulation or driver results. A source block applies to the full path as exported. Continuous portions may still be usable. Untested means the required evidence was unavailable. [How to run and interpret the checks](../../work/umi-demo/RETARGETING.md)
+
+The [clip screen](clip-screen.csv) counts uninterrupted paired-hand position intervals and distinguishes complete paths, partial candidates, missing inputs and recordings with no paired motion. [Candidate start and end times](candidate-intervals.csv) use the recording clock. The [clip retargeting results](clip-retargeting.csv) identify recordings with an actual passing interval at a tested placement.
+
+The [recovery audit](input-recovery.json) records what could be read when the whole export failed, including the outcome for each MCAP file in the two sessions with missing tracking. The recovery pass found a joined, IK-valid window in 14 of the 15 incomplete exports. It filtered eight tracked files across the two initially failed sessions and retained a missing-tracking decision for one file in each. The remaining incomplete export had no consecutive accepted paired positions. The [window report](clip-probes.csv) records the measured times and the IK results where we tested shorter excerpts.
+
+## Repair validation
+
+We injected 754 above-threshold spikes and freezes into previously accepted movement from one fresh recording on each of the five devices. The filter repaired 670 faults, withheld 84 and missed zero in this experiment. The worst accepted repair differed from the hidden tracker measurement by 1.25 mm. This test measures reconstruction of known samples under two fault types. [Recording IDs, selection and per-device results](repair-holdout.json)
 
 ## Hand-position samples
 
