@@ -1,5 +1,7 @@
 # HexFellow bottle replay
 
+[Download the 10-slide EECS 106A presentation with embedded videos](outputs/C106A%20-%20Retargeting%20UMI%20demonstrations.pptx)
+
 **December 1 lab demo.** The [mounted UMI gripper replay](outputs/UMI%20mounted%20demo/README.md) includes the full bottle simulation, camera registration, per-frame feasibility checks, and instructions for Zi’s workstation. The [cohort report](outputs/full-cohort/README.md) accounts for all 1,051 recordings.
 
 [Watch the original recording beside the simulation at the bottle tip and table contact](outputs/Table%20height%20sensitivity/README.md). This page includes all five table-height runs and the earlier set-down at 30.7 seconds.
