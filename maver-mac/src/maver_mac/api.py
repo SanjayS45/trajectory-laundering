@@ -23,8 +23,57 @@ import urllib.request
 from .panel import SESSION_FILE
 
 
+MOVE_SPEED_M_S = 0.1          # default hand speed for move_to / move_by / run_waypoints
+MOVE_SPEED_RAD_S = 0.4        # default hand turn rate (23 deg/s)
+MOVE_STEP_S = 0.1             # one intermediate target every 0.1 s
+
+
 class MaverError(RuntimeError):
     pass
+
+
+def _quat_angle(a, b):
+    """Angle (rad) between two unit quaternions (x, y, z, w)."""
+    d = abs(sum(x * y for x, y in zip(a, b)))
+    return 2. * math.acos(min(1., d))
+
+
+def _slerp(a, b, f):
+    """Spherical interpolation between unit quaternions a and b (xyzw), f in [0, 1]."""
+    d = sum(x * y for x, y in zip(a, b))
+    if d < 0:
+        b, d = [-x for x in b], -d
+    if d > .9995:
+        q = [x + f * (y - x) for x, y in zip(a, b)]
+    else:
+        theta = math.acos(d)
+        wa, wb = math.sin((1 - f) * theta) / math.sin(theta), math.sin(f * theta) / math.sin(theta)
+        q = [wa * x + wb * y for x, y in zip(a, b)]
+    n = math.sqrt(sum(x * x for x in q))
+    return [x / n for x in q]
+
+
+def interpolate_poses(current, targets, speed_m_s, speed_rad_s, step_s):
+    """Intermediate targets (excluding the final one) so no hand moves faster than speed_m_s / speed_rad_s.
+
+    current: {side: pose} now; targets: {side: pose} (a missing quaternion keeps the current one).
+    Every hand in `targets` arrives at the same time."""
+    if speed_m_s <= 0 or speed_rad_s <= 0:
+        raise ValueError("speeds must be positive")
+    plan, duration = {}, 0.
+    for side, pose in targets.items():
+        p0, q0 = current[side]["position_m"], current[side]["quaternion_xyzw"]
+        p1, q1 = pose["position_m"], pose.get("quaternion_xyzw", q0)
+        plan[side] = (p0, q0, p1, q1)
+        duration = max(duration, math.dist(p0, p1) / speed_m_s, _quat_angle(q0, q1) / speed_rad_s)
+    n = math.ceil(duration / step_s - 1e-9)
+    steps = []
+    for i in range(1, n):
+        f = i / n
+        steps.append({side: dict(position_m=[a + f * (b - a) for a, b in zip(p0, p1)],
+                                 quaternion_xyzw=_slerp(q0, q1, f))
+                      for side, (p0, q0, p1, q1) in plan.items()})
+    return steps
 
 
 class MaverClient:
@@ -79,14 +128,25 @@ class MaverClient:
         """Stop all motion (constrained braking) and keep the current pose."""
         return self._call("/api/hold", {})
 
-    def move_to(self, left=None, right=None, wait=True, tolerance_m=0.01, timeout_s=30.):
+    def move_to(self, left=None, right=None, wait=True, tolerance_m=0.01, timeout_s=30.,
+                speed_m_s=MOVE_SPEED_M_S, speed_rad_s=MOVE_SPEED_RAD_S):
         """Move hands to poses. Each pose: {"position_m": [x,y,z], "quaternion_xyzw": [...] (optional)}.
 
-        A hand you leave out keeps its current pose.
+        A hand you leave out keeps its current pose. The hands travel in a straight line at most `speed_m_s`
+        (default 0.1 m/s, like drag mode) and turn at most `speed_rad_s` (default 0.4 rad/s, 23 deg/s): this sends
+        a target 10 times a second along the way. deploy's own limits are much higher (its motion profile allows
+        2 m/s), so without this a far target is reached as fast as the joints allow. speed_m_s=None sends the
+        target in one step (only for small, already-slow steps, e.g. a streamed replay).
         """
         body = {k: v for k, v in (("left", left), ("right", right)) if v is not None}
         if not body:
             raise ValueError("give a target for left and/or right")
+        if speed_m_s is not None:
+            current = self.tcp()
+            for step in interpolate_poses(current, body, speed_m_s, speed_rad_s, MOVE_STEP_S):
+                t = time.monotonic()
+                self._call("/api/target", step)
+                time.sleep(max(0., MOVE_STEP_S - (time.monotonic() - t)))
         self._call("/api/target", body)
         if not wait:
             return self.tcp()

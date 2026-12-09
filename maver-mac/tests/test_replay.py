@@ -73,7 +73,7 @@ def _traj(n=100, rate=50., slowdown=1.):
     pos = {s: np.zeros((n, 3)) for s in replay.SIDES}
     pos["right"][:, 0] = np.linspace(0, .1, n)          # right hand 10 cm forward
     quat = {s: np.tile([0, 0, 0, 1.], (n, 1)) for s in replay.SIDES}
-    quat["right"] = Rotation.from_euler("z", np.linspace(0, 30, n), degrees=True).as_quat()
+    quat["right"] = Rotation.from_euler("z", np.linspace(0, 30, n).reshape(n, 1), degrees=True).as_quat()
     opening = {s: np.linspace(10, 20, n) for s in replay.SIDES}
     shear = {s: np.zeros(n) for s in replay.SIDES}
     return replay.Trajectory(meta=dict(slowdown=slowdown, rate_hz=rate), t_replay=t, t_rec=t / slowdown,
@@ -140,7 +140,12 @@ class FakeClient:
     def tcp(self, side=None):
         return self.tcp_now if side is None else self.tcp_now[side]
 
-    def move_to(self, left=None, right=None, wait=True):
+    def move_to(self, left=None, right=None, wait=True, speed_m_s=None, **kw):
+        if wait:                                          # anchored replays: one slow, speed-capped move first
+            self.start_moves = getattr(self, "start_moves", []) + [dict(left=left, right=right, **kw)]
+            self.tcp_now = dict(left=dict(left), right=dict(right))
+            return self.tcp_now
+        assert speed_m_s is None                          # the replay streams small steps directly
         if self.fail_after is not None and len(self.sent) >= self.fail_after:
             raise replay.ReplayStopped("controller fault: test")
         self.sent.append(dict(left=left, right=right))
@@ -222,3 +227,149 @@ def test_gripper_fault_stops_arms(tmp_path):
 def test_needs_something_to_replay():
     with pytest.raises(ValueError):
         replay.Replayer(_traj(), None, {}).run()
+
+
+def test_replay_refuses_paths_faster_than_its_cap():
+    fast = _traj(n=20)                                    # right hand 10 cm in 0.4 s = 0.25 m/s
+    targets = replay.arm_targets(fast, TCP0, 0, len(fast.t_rec))
+    problems = replay.check_speeds(targets, fast.rate_hz)
+    assert problems and "m/s" in problems[0]
+    slow = _traj(n=100)                                   # 10 cm in 2 s = 0.05 m/s, 30 deg in 2 s
+    assert replay.check_speeds(replay.arm_targets(slow, TCP0, 0, 100), slow.rate_hz) == []
+    with pytest.raises(replay.ReplayStopped):
+        player = replay.Replayer(fast, FakeClient(), {}, say=lambda *_: None)
+        player.plan_arms()
+
+
+def test_plan_arms_accepts_the_per_step_acceptance_wait():
+    """deploy shows phase waiting_for_acceptance for a few ms every step: the session is running (2026-12-09)."""
+    class Waiting(FakeClient):
+        def __init__(self, phase):
+            super().__init__()
+            self.phase = phase
+
+        def state(self):
+            return dict(super().state(), phase=self.phase)
+
+    slow = _traj(n=100)
+    assert replay.Replayer(slow, Waiting("waiting_for_acceptance"), {}, say=lambda *_: None).plan_arms()
+    with pytest.raises(replay.ReplayStopped):
+        replay.Replayer(slow, Waiting("starting"), {}, say=lambda *_: None).plan_arms()
+
+
+# ------------------------------------------------------------------ grip mode
+def test_find_holds_merges_short_pauses_and_needs_both_tips():
+    t = np.arange(0, 10, .01)
+    f = np.zeros((len(t), 2))
+    f[(t >= 1) & (t < 3)] = 2.0                         # a hold 1..3 s
+    f[(t >= 3) & (t < 3.2)] = 0.0                       # a 0.2 s pause: same hold
+    f[(t >= 3.2) & (t < 4)] = 1.5
+    f[(t >= 6) & (t < 8), 0] = 5.0                      # one tip only: a hand on one finger, not an object
+    holds = replay.find_holds(t, f)
+    assert len(holds) == 1 and holds[0][0] == pytest.approx(1.0) and holds[0][1] == pytest.approx(3.99, abs=.02)
+    assert holds[0][2] == pytest.approx(2.0)
+
+
+def test_forces_survive_save_load_and_old_files_have_none(tmp_path):
+    traj = _traj(n=500, rate=50., slowdown=1.)
+    traj.force = {s: np.zeros((500, 2)) for s in replay.SIDES}
+    traj.force["left"][100:300] = 3.0                     # recording 2..6 s
+    traj.save(tmp_path / "t.npz")
+    back = replay.Trajectory.load(tmp_path / "t.npz")
+    h = back.holds()
+    assert h["right"] == [] and len(h["left"]) == 1 and h["left"][0][:2] == pytest.approx((2.0, 5.98), abs=.03)
+    assert back.holds(start_at=7.)["left"] == []
+    traj.force = None
+    traj.save(tmp_path / "old.npz")
+    assert replay.Trajectory.load(tmp_path / "old.npz").holds() is None
+
+
+def _script(*args, timeout=120):
+    import subprocess
+    import sys
+    from pathlib import Path
+    script = Path(__file__).resolve().parents[1] / "scripts" / "replay_umi.py"
+    return subprocess.run([sys.executable, str(script), *map(str, args)], capture_output=True, text=True,
+                          timeout=timeout)
+
+
+def _grip_traj(tmp_path, slowdown=1.):
+    """6 s: fingers open at 20 deg, close to 8 deg (an object 12 deg wide stops them) for 1.5..4.5 s, open again."""
+    n, rate = 300, 50.
+    traj = _traj(n=n, rate=rate, slowdown=slowdown)
+    t = np.arange(n) / rate                                         # recording seconds
+    traj.t_rec, traj.t_replay = t, t * slowdown
+    closing = np.clip(np.minimum(t - 1.0, 5.0 - t), 0, .5) / .5    # 0 -> 1 -> 0 ramps
+    for s in replay.SIDES:
+        traj.opening[s] = 20. - 12. * closing
+    traj.force = {s: np.where((closing > .6)[:, None], 3.0, 0.0) * np.ones((n, 2)) for s in replay.SIDES}
+    traj.save(tmp_path / "grip.npz")
+    return tmp_path / "grip.npz"
+
+
+def test_grip_replay_holds_an_object_on_the_software_grippers(tmp_path):
+    import json
+    path = _grip_traj(tmp_path)
+    out = _script("run", path, "--grippers-only", "--jaws-empty", "--yes", "--sim-grippers", "--grip", 6,
+                  "--sim-object", 12.0, "--log-dir", tmp_path / "log")
+    assert out.returncode == 0, out.stdout[-3000:] + out.stderr[-3000:]
+    assert "Grip mode ON" in out.stdout and "load cells: Zeroed" in out.stdout
+    final = json.loads((tmp_path / "log" / "final.json").read_text())
+    assert final["status"] == "ok", final
+    for name in ("003L", "003R"):
+        assert final["grip_mode"][name]["contacts"] >= 1            # each gripper felt the object
+        assert 0.5 < final["grip_mode"][name]["peak_n"] < 6 * 1.5   # and squeezed it, near the limit at most
+    rows = [json.loads(line) for line in open(tmp_path / "log" / "replay.jsonl")]
+    held = [r["grip"]["left"] for r in rows if r["grip"].get("left", {}).get("contact")]
+    assert held and min(h["measured"][0] for h in held) > 11.0       # the object stops the fingers at ~12 deg
+
+
+def test_grip_refuses_holds_longer_than_the_driver_allows(tmp_path):
+    path = _grip_traj(tmp_path, slowdown=50.)                       # the 3 s hold lasts 150 s in the replay
+    out = _script("run", path, "--grippers-only", "--jaws-empty", "--yes", "--sim-grippers", "--grip", 6,
+                  "--log-dir", tmp_path / "log")
+    assert out.returncode != 0 and "longest hold" in out.stdout + out.stderr
+
+
+def test_grip_refuses_trajectories_without_forces(tmp_path):
+    traj = _traj(n=100)
+    traj.save(tmp_path / "old.npz")
+    out = _script("run", tmp_path / "old.npz", "--grippers-only", "--jaws-empty", "--yes", "--sim-grippers",
+                  "--grip", 6, "--log-dir", tmp_path / "log")
+    assert out.returncode != 0 and "prepare it again" in out.stdout + out.stderr
+
+
+# ------------------------------------------------------------------ anchored on a bottle
+def _anchored_traj():
+    from scipy.spatial.transform import Rotation as R
+    traj = _traj(n=1000, rate=50.)                                   # 20 s at 1x
+    traj.pos = {"left": np.tile([.4, .3, 1.], (1000, 1)), "right": np.tile([.4, -.3, 1.2], (1000, 1))}
+    traj.quat = {s: np.tile(R.from_euler("z", 10, degrees=True).as_quat(), (1000, 1)) for s in replay.SIDES}
+    return traj
+
+
+def test_anchored_replay_moves_to_the_first_pose_then_streams(tmp_path):
+    from maver_mac import anchor
+    traj, client = _anchored_traj(), FakeClient()
+    place, mount = anchor.Placement(cap_m=(.45, 0., .75)), anchor.RobotMount(pad_z_m=.05)
+    player = replay.Replayer(traj, client, {}, duration=1., log_dir=tmp_path / "log", say=lambda *_: None,
+                             anchor=(place, mount), table_z=.5)
+    summary = player.run()
+    assert summary["status"] == "ok", summary
+    assert len(client.start_moves) == 3                               # up, across, down, before the stream
+    up, across, down = (m["right"]["position_m"] for m in client.start_moves)
+    assert np.allclose(up[:2], TCP0["right"]["position_m"][:2])       # straight up from where it was
+    assert up[2] >= .5 + replay.START_CLEAR_M - 1e-9 and across[2] == up[2]
+    assert np.allclose(down, player.targets["right"][0][0])
+    _, pads = anchor.anchored_targets(traj, place, mount)
+    assert np.allclose(np.median(pads["right"][1][(traj.t_rec >= 7) & (traj.t_rec <= 15)], axis=0), [.45, 0, .75])
+
+
+def test_anchored_replay_refuses_pads_under_the_table(tmp_path):
+    from maver_mac import anchor
+    traj, client = _anchored_traj(), FakeClient()
+    place = anchor.Placement(cap_m=(.45, 0., .75), hold_below_cap_m=.2)  # left pads at 0.55 m
+    player = replay.Replayer(traj, client, {}, say=lambda *_: None, anchor=(place, anchor.RobotMount()), table_z=.54)
+    with pytest.raises(replay.ReplayStopped, match="under the table"):
+        player.plan_arms()
+    assert client.sent == [] and not getattr(client, "start_moves", [])

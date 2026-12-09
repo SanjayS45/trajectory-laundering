@@ -1,4 +1,4 @@
-# maver-mac — control the Maver X4 from this Mac over Ethernet
+# maver-mac — control a Maver X4 from macOS over Ethernet
 
 `hexfellow-deploy-106` is the lab's control software for the customised Maver X4
 (swerve base, Theta lift, two Archer X7 arms). It only runs on Ubuntu.
@@ -12,7 +12,39 @@
 | Drag the robot's hands with the mouse (like deploy) | `maver-mac robot drag -i en5 --execute --confirm-onsite-ready` |
 | Drive the base, set the lift height, run Python scripts | `maver-mac robot api -i en5 --execute --confirm-onsite-ready [--lift 0.30]` |
 
-## Quick start: drag the real robot's arms (after setup)
+## Install on an Apple Silicon Mac
+
+Clone or download the full GitHub repository into a directory of your choice.
+Keep `maver-mac/`, `hexfellow-deploy-106/`, and `umi_gripper_driver/` side by side.
+The deployment directory contains the runtime, robot configuration, and model resources.
+The UMI driver is used by the replay and gripper tools.
+
+Install `uv` and the Xcode Command Line Tools (`xcode-select --install`).
+Use a native Apple Silicon terminal. The setup script creates a Python 3.10
+environment in `.venv/`, installs the simulation and replay dependencies, and
+builds the deployment's collision kernel. The robot SDK is pinned to
+`hex-device==1.4.10`.
+
+From the repository root, run:
+
+```bash
+cd maver-mac
+bash setup-macos.sh
+.venv/bin/python -m pytest -q
+.venv/bin/maver-mac sim api
+```
+
+Run the examples below from `maver-mac/`. You can activate the environment with
+`source .venv/bin/activate` to use `maver-mac` and `python` directly.
+If you move an installed checkout, recreate its virtual environment with the setup
+script. Git excludes `.venv/`, `runs/`, and other generated files.
+
+The real-robot examples use the bundled lab Maver X4 configuration. Use the
+deployment configuration and calibration verified for the robot you are connecting to.
+Preflight and robot sessions accept `--deployment-config` for another compatible
+configuration.
+
+## Quick start: drag the real robot's arms (after turning the Mac on)
 
 Nothing has to be reinstalled after a restart. Every time, do these steps in order.
 
@@ -39,7 +71,7 @@ Nothing has to be reinstalled after a restart. Every time, do these steps in ord
 8. Open **Terminal** (press Cmd+Space, type `Terminal`, press Return), then run:
 
    ```bash
-   cd /path/to/hexfellow_on_mac/maver-mac
+   cd "/path/to/your/checkout/maver-mac"
    ```
 
 ### D. Find the adapter's name
@@ -50,18 +82,16 @@ Nothing has to be reinstalled after a restart. Every time, do these steps in ord
    networksetup -listallhardwareports
    ```
 
-   Find the block for the USB Ethernet adapter. On this Mac it is
-   `Hardware Port: AX88179A`. The line under it, `Device: en13`, is the name to use.
-   It was `en13` on 2026-12-07, but it **can change** if you use another USB-C port or
-   another adapter, so check it each time. The commands below use `en13`; replace it if
-   yours differs.
+   Find the block for the wired adapter and use the value on its `Device:` line.
+   Replace `en5` in the examples with your device name. Check again if you change
+   adapters or ports.
 
 ### E. Check everything (sends nothing to the robot)
 
 10. Run:
 
     ```bash
-    .venv/bin/maver-mac preflight -i en13
+    .venv/bin/maver-mac preflight -i en5
     ```
 
     Every line must say **PASS**. If one says FAIL, fix it and run preflight again:
@@ -78,7 +108,7 @@ Nothing has to be reinstalled after a restart. Every time, do these steps in ord
 11. To check the robot answers, without any way to move it:
 
     ```bash
-    .venv/bin/maver-mac monitor -i en13 --seconds 10
+    .venv/bin/maver-mac monitor -i en5 --seconds 10
     ```
 
     It shows lift height and joint angles. Every "session holder" should be `0 (free)`.
@@ -88,7 +118,7 @@ Nothing has to be reinstalled after a restart. Every time, do these steps in ord
 12. Run:
 
     ```bash
-    .venv/bin/maver-mac robot drag -i en13 --execute --confirm-onsite-ready
+    .venv/bin/maver-mac robot drag -i en5 --execute --confirm-onsite-ready
     ```
 
 13. Preflight runs again, then a safety checklist is printed. Check every item for
@@ -121,7 +151,7 @@ The window message and the Terminal say why. Most common:
   a communication timeout. Clear it, then start again from step 12:
 
   ```bash
-  .venv/bin/python scripts/clear_arm_stop.py -i en13 --side left
+  .venv/bin/python scripts/clear_arm_stop.py -i en5 --side left
   ```
 
   This only clears stops the robot marks as clearable by software, and sends nothing else.
@@ -169,6 +199,9 @@ maver-mac adds a few rules of its own:
 * a preflight check before every real-robot session;
 * a typed safety checklist;
 * base speed caps of 0.2 m/s and 0.2 rad/s by default;
+* hand moves through the Python API (`move_to`, `move_by`, `run_waypoints`) at most 0.1 m/s and 23°/s by
+  default. deploy's own limits on this robot are far higher (its motion profile allows 2 m/s), so without this cap a
+  far target is reached as fast as the joints allow;
 * base commands that expire after 0.2 s, so the robot stops if your script, browser
   or network goes quiet;
 * the Mac is kept awake while a session runs.
@@ -182,35 +215,6 @@ maver-mac adds a few rules of its own:
 3. Nobody stands within reach of the arms or in the base's path.
 4. Always run the motion in the simulator first (`sim`), then on the robot.
 5. Plug in the Mac's charger and turn **Low Power Mode off** (System Settings → Battery).
-
-## One-time setup on Apple Silicon macOS
-
-The included `hexfellow-deploy-106` folder provides the deployment software.
-The UMI recordings used by the replay examples are also not included. Install Python
-3.10, the `uv` package manager, and the Xcode Command Line Tools (`xcode-select --install`)
-before running the following commands from the repository root:
-
-```bash
-cd maver-mac
-uv venv --python 3.10 .venv
-uv pip install --python .venv/bin/python "cmeel-eigen>=3.4,<3.5" "hex-device==1.4.10"
-uv pip install --python .venv/bin/python -e "../hexfellow-deploy-106[sim,dev]" -e .
-# Build deploy's collision kernel (a small C++ add-on deploy requires).
-# The `env -u ...` part matters: Homebrew LLVM paths in the shell profile break the build.
-cd ../hexfellow-deploy-106
-env -u CPLUS_INCLUDE_PATH -u LIBRARY_PATH ../maver-mac/.venv/bin/python setup.py -q build_ext --inplace
-cd ../maver-mac && .venv/bin/python -m pytest -q tests     # run the test suite
-```
-
-Notes:
-
-* **The SDK version must be exactly 1.4.10.** deploy relies on internals of that version.
-  Never install the `hex_device_python` folder (1.4.14) into this environment.
-* **Nothing in `hexfellow-deploy-106` is edited.** The build only adds ignored files:
-  `build/`, `*.egg-info`, and the kernel `.so`.
-
-The commands below start with `.venv/bin/maver-mac`. Typing
-`source .venv/bin/activate` first lets you write just `maver-mac`.
 
 ## 1. Practise in the simulator
 
@@ -287,8 +291,11 @@ robot.hold()
 
 Positions are in metres, in the robot base's frame: x forward, y left, z up.
 
+`move_to` and `move_by` move the hand along a straight line at **0.1 m/s and 23°/s** at most (the defaults
+`speed_m_s=0.1`, `speed_rad_s=0.4`). Pass other values to change them, never above what you have checked.
+
 **Grippers.** maver-mac controls no gripper: not the GP80 (removed 2026-12-01), and not the UMI grippers 003L/003R
-(those have their own driver, `../umi_gripper_driver`). Drag mode never moves a gripper
+(see the [UMI driver notes](../umi_gripper_driver/README.md)). Drag mode never moves a gripper
 (deploy's drag control leaves the jaws alone). In api mode, if the robot reports a gripper on either hand, arm
 targets are **refused**. Every target carries a gripper value, so without this guard a configured GP80 would be
 commanded closed on every move.
@@ -305,10 +312,20 @@ cameras or force feedback ("open loop"), and there is no object to grasp: the ro
   every target just above finger contact (no squeezing) and caps finger speed at 30°/s.
 * The lift and base don't move.
 
-First, on the computer only (needs `uv pip install --python .venv/bin/python mcap` once; already done here):
+Use your own recording session directory, with one `data.mcap` per chunk
+subdirectory. The setup script installs the MCAP reader.
+
+The bundled driver facts and replay mapping describe the lab grippers 003L and
+003R. Verify the hardware calibration and mounting before running gripper
+motion. The [UMI driver notes](../umi_gripper_driver/README.md) describe the local
+mounting file. The optional `scripts/mount_check.py` tool requires `ffmpeg` on
+`PATH` with AVFoundation support and macOS camera permission for the terminal.
+Allow at least 500 MB of free space on the volume holding the gripper logs.
+
+To prepare the recording offline:
 
 ```bash
-.venv/bin/python scripts/replay_umi.py prepare ../UMI005_data/UMI005_first_3_files/20261121T223458Z
+.venv/bin/python scripts/replay_umi.py prepare "/path/to/recording/session"
 ```
 
 This writes `runs/replay_prep_<time>/trajectory.npz` and prints a report: how far each hand travels, and how often
@@ -318,8 +335,9 @@ part of the recording (S is seconds of the *recording*).
 On the real robot, do the steps in this order. Each one is a new kind of motion: do one, check its result, and only
 then go on to the next.
 
-1. Start an arm session in a first Terminal, **without `--lift`**:
-   `.venv/bin/maver-mac robot api -i en13 --execute --confirm-onsite-ready`
+1. Start an arm session in a first Terminal, **without `--lift`** (for steps 3 and 5: start `replay_umi.py run`
+   first and the session when it says so):
+   `.venv/bin/maver-mac robot api -i en5 --execute --confirm-onsite-ready`
    Check it answers (second Terminal): `.venv/bin/python -c "from maver_mac.api import MaverClient as M; print(M().state()['phase'])"`
 2. A 2 cm test move of the right hand, up and back down:
    `.venv/bin/python -c "from maver_mac.api import MaverClient as M; r=M(); r.move_by('right', dz=0.02); r.move_by('right', dz=-0.02); r.hold()"`
@@ -329,10 +347,9 @@ then go on to the next.
    `.venv/bin/python scripts/replay_umi.py run <trajectory.npz> --grippers-only --jaws-empty`
 5. Everything together: `.venv/bin/python scripts/replay_umi.py run <trajectory.npz> --jaws-empty --confirm-onsite-ready`
 
-**Don't run other heavy programs on the Mac during a robot session.** On 2026-12-08 a few seconds of number
-crunching in another program made the robot time out (`API communication timeout`, or `Fixed lift brake lost or
-measured lift moved` with the lift standing still) three times. Since then every thread of the session's robot
-processes runs at macOS's top priority, and `replay_umi.py` does its heavy preparation at background priority.
+Start replay before the robot session. Loading libraries such as NumPy and SciPy
+during a session can interrupt the control loop. Replay loads its dependencies
+first, then prompts you to start the session.
 
 Before anything moves, `run` prints where each arm will go and waits for you to type `ready`. **Ctrl-C** stops it:
 the arms HOLD, the grippers open to 33° and turn their motors off. That is not an emergency stop; the physical E-STOP
@@ -340,11 +357,8 @@ is (it also cuts the grippers' power). If a gripper faults, or the arm session r
 stop the same way. Each run writes `runs/replay_<time>/replay.jsonl` (commanded vs measured, 10 times a second) and
 `final.json` (`"status": "ok"` when it reached the end).
 
-Session 2 of UMI005 (10x slower, 10.8 min): the hands move at most 25 cm from where they start, at 0.015 m/s or less
-(95% of the time), so the arms can follow closely. The right gripper's fingers are still faster than 30°/s 7% of the
-time, and its shear (sideways tilt, up to ±40°) is trimmed to the fingers' limits 16% of the time. At those moments
-the fingers lag a little or tilt less than recorded. The left controller lost position tracking for 0–3.0 s and
-25.0–26.7 s of the recording; those stretches are filled with a smooth straight move.
+Before anything moves, `run` checks the whole planned path: it refuses to start if a hand would have to move
+faster than **0.15 m/s or 26°/s** (the replay's own cap; deploy would allow far more).
 
 ## Where the logs go
 
@@ -357,36 +371,13 @@ Each session writes `runs/<kind>_<time>/`. The important files:
 
 `.venv/bin/python -m maver_mac.timing runs/<folder>` prints control-loop timing.
 
-## Timing on this Mac (read before using the real robot)
+## Check timing on your Mac
 
-**Status (2026-12-07):** the first real-robot drag session worked: 159 s, no fault, both arms
-dragged. On the robot, steps were typically 11.5 ms apart (worst 26 ms); the robot confirmed
-each command in about 4.7 ms. The simulator soak below misses the strict 12 ms p99 target;
-the supervisor accepted that for drag sessions. Base driving, lift and the Python API are
-not yet tested on the real robot.
-
-The plan's rule before any real-robot motion was a 10-minute simulator soak
-(`.venv/bin/python scripts/soak_sim.py --minutes 10`) with no fault and a control-step
-interval p99 below 12 ms. Results on this M1:
-
-| Measurement | On battery, Low Power Mode on | On charger, Low Power Mode off |
-|---|---|---|
-| Soak length | faulted after 96 s | **11 min, no fault, all 51,623 frames accepted** |
-| IK work per step: typical / p99 / worst | 4.1 / 6.4 / 57 ms | 3.8 / 6.7 / 13 ms |
-| Step interval (target 10 ms): typical / p99 / worst | 13 / 15.7 / 72 ms | 12.9 / **16.4** / 22 ms |
-
-The step interval is still above 12 ms. Each step waits for the robot side to acknowledge
-the previous one, and the IK solve is slower here than on deploy's Ubuntu PC (about
-4 ms instead of about 2 ms). So the loop runs at about 77 steps per second instead of 100.
-deploy brakes the robot if a step is more than 100 ms late; the worst step seen was 22 ms.
-
-**Always use the charger and turn Low Power Mode off.** On battery, the control loop
-stalled long enough for deploy's watchdog to brake the robot.
-
-Separate observation: late in the soak, deploy's IK sometimes would not bring the left
-hand back down its last 4–5 cm ("boundary_constraints_infeasible", then "tracking
-stalled"). It held the arm still each time, which is the safe behaviour, and the session
-carried on. These were scripted test moves, not a timing problem.
+Run `.venv/bin/python scripts/soak_sim.py --minutes 10` with the charger connected
+and Low Power Mode off. Review the resulting `timing_report.json` for watchdog
+faults and control-step latency under the conditions you plan to use. The lab's
+qualification target was a fault-free 10-minute soak with a p99 step interval
+below 12 ms.
 
 ## Troubleshooting
 
@@ -419,5 +410,5 @@ src/maver_mac/
 scripts/      soak_sim.py (timing qualification), ik_speed.py (IK speed benchmark),
               replay_umi.py (replay a UMI recording, section 5)
 examples/     wave_and_drive.py
-tests/        40 tests (no robot needed)
+tests/        automated tests (no robot needed)
 ```

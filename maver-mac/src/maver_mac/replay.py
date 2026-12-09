@@ -36,9 +36,11 @@ SIDES = ("left", "right")
 TF_FRAMES = {"head": "head", "left": "left_controller", "right": "right_controller"}
 SENSOR_TOPICS = {"/left/sensors": "left", "/right/sensors": "right"}
 
-# Limits used by the report (the robot enforces its own; these only tell you how closely it can follow).
-ARM_LIMIT_M_S = 0.15            # deploy ik_core.target_linear_velocity_limit default
-ARM_LIMIT_RAD_S = 0.45          # deploy ik_core.target_angular_velocity_limit default
+# The replay's own speed cap for the hands, checked on the planned path at the arm command rate before anything moves.
+# deploy's motion profile on this robot allows far more (x7-gp80-general-trajectory-sim-v2: 2.0 m/s, 4.0 rad/s), so
+# this cap is what keeps a replay slow. Session 2 of UMI005 at 10x peaks around 0.05 m/s.
+ARM_LIMIT_M_S = 0.15
+ARM_LIMIT_RAD_S = 0.45          # 26 deg/s
 FINGER_LIMIT_DEG_S = 30.0       # UMI driver speed cap (config.speed_cap_pct 9)
 OPENING_RANGE = (-3.0, 34.0)    # driver: closed stop and encoder clamp (safety.clamp_grip)
 Z_ENVELOPE = (0.32, 1.78)       # deploy's 0.3..1.8 m command envelope with 2 cm margin
@@ -50,6 +52,11 @@ FINGER_SMOOTH_S = 0.04          # finger angle moving average (recording time)
 FORWARD_WINDOW_S = 1.0          # head yaw averaged over the recording's first second defines "forward"
 
 ARM_HZ = 10.0
+
+# A recorded hold: both fingertips pressed on something (grip.py's contact rule: mean >= 0.5 N, each tip >= 0.3 N),
+# pauses shorter than HOLD_MERGE_S joined. Grip mode faults after DriverConfig.grip_max_s in one contact, so a replay
+# with grip mode on must check how long each hold lasts once slowed down.
+HOLD_MEAN_N, HOLD_TIP_N, HOLD_MERGE_S, HOLD_MIN_S = 0.5, 0.3, 0.3, 0.2
 
 
 # ======================================================================== reading the recording
@@ -116,6 +123,7 @@ def read_recording(session_dir):
     frame_to_key = {v: k for k, v in TF_FRAMES.items()}
     poses = {k: [] for k in TF_FRAMES}
     encoders = {s: [] for s in SIDES}
+    forces = {s: [] for s in SIDES}
     info = None
     for path in chunks:
         with open(path, "rb") as f:
@@ -133,6 +141,9 @@ def read_recording(session_dir):
                     enc = row.get("encodersDeg") or [None, None]
                     if None not in enc:
                         encoders[SENSOR_TOPICS[channel.topic]].append([t, float(enc[0]), float(enc[1])])
+                    force = row.get("forceN") or [None, None]
+                    if None not in force:
+                        forces[SENSOR_TOPICS[channel.topic]].append([t, float(force[0]), float(force[1])])
 
     def tidy(rows, what):
         a = np.asarray(rows, dtype=float)
@@ -142,7 +153,8 @@ def read_recording(session_dir):
         return a[np.concatenate([[True], np.diff(a[:, 0]) > 0])]     # drop repeated timestamps
     return dict(chunks=[str(c) for c in chunks], info=info,
                 poses={k: tidy(v, f"/tf {TF_FRAMES[k]}") for k, v in poses.items()},
-                encoders={s: tidy(v, f"/{s}/sensors") for s, v in encoders.items()})
+                encoders={s: tidy(v, f"/{s}/sensors") for s, v in encoders.items()},
+                forces={s: tidy(v, f"/{s}/sensors forceN") if len(v) >= 10 else None for s, v in forces.items()})
 
 
 # ======================================================================== cleaning and resampling
@@ -221,7 +233,7 @@ def finger_angles(enc_l, enc_r):
 
 
 def _driver_module(name):
-    root = str(PROJECT_ROOT.parent)                     # repository root, which holds umi_gripper_driver
+    root = str(PROJECT_ROOT.parent)
     if root not in sys.path:
         sys.path.insert(0, root)
     import importlib
@@ -240,6 +252,7 @@ class Trajectory:
     quat: dict                      # side -> (N, 4) xyzw
     opening: dict                   # side -> (N,) deg, board terms
     shear: dict                     # side -> (N,) deg, board terms
+    force: dict = None              # side -> (N, 2) recorded tip forces in N, or None (trajectories before 2026-12-09)
 
     @property
     def rate_hz(self):
@@ -250,6 +263,8 @@ class Trajectory:
         for s in SIDES:
             arrays.update({f"{s}_pos": self.pos[s], f"{s}_quat": self.quat[s],
                            f"{s}_opening": self.opening[s], f"{s}_shear": self.shear[s]})
+            if self.force and self.force.get(s) is not None:
+                arrays[f"{s}_force"] = self.force[s]
         np.savez_compressed(path, **arrays)
 
     @classmethod
@@ -257,7 +272,17 @@ class Trajectory:
         z = np.load(path, allow_pickle=False)
         return cls(meta=json.loads(str(z["meta"])), t_replay=z["t_replay"], t_rec=z["t_rec"],
                    pos={s: z[f"{s}_pos"] for s in SIDES}, quat={s: z[f"{s}_quat"] for s in SIDES},
-                   opening={s: z[f"{s}_opening"] for s in SIDES}, shear={s: z[f"{s}_shear"] for s in SIDES})
+                   opening={s: z[f"{s}_opening"] for s in SIDES}, shear={s: z[f"{s}_shear"] for s in SIDES},
+                   force={s: z[f"{s}_force"] if f"{s}_force" in z.files else None for s in SIDES})
+
+    def holds(self, start_at=0., duration=None):
+        """Recorded holds inside the window: side -> [(start s, end s, peak mean force N)] in recording time.
+        None if this trajectory has no forces (prepared before 2026-12-09: prepare it again)."""
+        if not self.force or any(self.force.get(s) is None for s in SIDES):
+            return None
+        i0, i1 = self.window(start_at, duration)
+        t = self.t_rec[i0:i1]
+        return {s: find_holds(t, self.force[s][i0:i1]) for s in SIDES}
 
     def window(self, start_at=0., duration=None):
         """Index range [i0, i1) for a part of the recording (recording seconds from the trajectory start)."""
@@ -267,6 +292,21 @@ class Trajectory:
         if not 0 <= i0 < i1 - 1:
             raise ValueError(f"empty window: start {start_at} s, duration {duration} s, recording {rec[-1]:.1f} s")
         return i0, i1
+
+
+def find_holds(t, f):
+    """[(start, end, peak mean N)] where both tips press (HOLD_* rules). Example: 2 N on both tips from 3.0 to 14.0 s
+    -> [(3.0, 14.0, 2.0)]."""
+    f = np.asarray(f, float)
+    on = (f.mean(axis=1) >= HOLD_MEAN_N) & (f.min(axis=1) >= HOLD_TIP_N)
+    spans = []
+    for k in np.flatnonzero(on):
+        if spans and t[k] - spans[-1][1] <= HOLD_MERGE_S:
+            spans[-1][1] = t[k]
+            spans[-1][2] = max(spans[-1][2], f[k].mean())
+        else:
+            spans.append([t[k], t[k], f[k].mean()])
+    return [(round(float(a), 2), round(float(b), 2), round(float(p), 2)) for a, b, p in spans if b - a >= HOLD_MIN_S]
 
 
 def prepare(session_dir, slowdown=10., rate_hz=50.):
@@ -293,7 +333,7 @@ def prepare(session_dir, slowdown=10., rate_hz=50.):
     first = grid - grid[0] <= FORWARD_WINDOW_S
     M = forward_axes(head_q[first])
     M_rot = Rotation.from_matrix(M)
-    pos, quat, opening, shear, gaps = {}, {}, {}, {}, {}
+    pos, quat, opening, shear, gaps, force = {}, {}, {}, {}, {}, {}
     for s in SIDES:
         p, q, gaps[s] = pose_on_grid(poses[s])
         pos[s] = p @ M.T
@@ -304,6 +344,8 @@ def prepare(session_dir, slowdown=10., rate_hz=50.):
         o, sh = finger_angles(enc_l, enc_r)
         opening[s] = _moving_average(np.asarray(o, float), finger_window)
         shear[s] = _moving_average(np.asarray(sh, float), finger_window)
+        fr = rec["forces"].get(s)
+        force[s] = None if fr is None else np.stack([np.interp(grid, fr[:, 0], fr[:, c]) for c in (1, 2)], axis=1)
     t_rec = grid - rec_start(rec)
     meta = dict(session_dir=str(Path(session_dir).resolve()), chunks=rec["chunks"], slowdown=float(slowdown),
                 rate_hz=float(rate_hz), recording_span_s=[float(t_rec[0]), float(t_rec[-1])],
@@ -312,7 +354,7 @@ def prepare(session_dir, slowdown=10., rate_hz=50.):
                 headset=(rec["info"] or {}).get("headset"),
                 created=time.strftime("%Y-%m-%d %H:%M:%S"))
     return Trajectory(meta=meta, t_replay=(grid - grid[0]) * slowdown, t_rec=t_rec,
-                      pos=pos, quat=quat, opening=opening, shear=shear)
+                      pos=pos, quat=quat, opening=opening, shear=shear, force=force)
 
 
 def rec_start(rec):
@@ -392,7 +434,49 @@ def check_envelope(targets):
     return problems
 
 
+TABLE_MARGIN_M = 0.03           # finger-pad centres stay this far above the table top (the fingertips reach below them)
+START_CLEAR_M = 0.15            # anchored start: the TCPs rise to this far above the table top before moving across
+
+
+def check_table(pads, table_z, margin_m=TABLE_MARGIN_M):
+    """Anchored replays: refuse a pad centre lower than the table top plus the margin. pads: side -> (R, p)."""
+    if table_z is None:
+        return []
+    out = []
+    for s, (_, p) in pads.items():
+        low = float(np.min(p[:, 2]))
+        if low < table_z + margin_m:
+            out.append(f"{s} finger pads go down to {low:.3f} m, under the table top {table_z:.3f} m + "
+                       f"{margin_m * 100:.0f} cm")
+    return out
+
+
+def check_speeds(targets, rate_hz, arm_hz=ARM_HZ, max_m_s=ARM_LIMIT_M_S, max_rad_s=ARM_LIMIT_RAD_S):
+    """Refuse a planned path that would move a hand faster than the replay's cap, between arm commands."""
+    k = max(1, round(rate_hz / arm_hz))
+    dt = k / rate_hz
+    problems = []
+    for s, (p, q) in targets.items():
+        p, r = p[::k], Rotation.from_quat(q[::k])
+        if len(p) < 2:
+            continue
+        v = np.linalg.norm(np.diff(p, axis=0), axis=1).max() / dt
+        w = (r[1:] * r[:-1].inv()).magnitude().max() / dt
+        if v > max_m_s:
+            problems.append(f"{s} hand would move at {v:.3f} m/s (replay cap {max_m_s} m/s): use a larger slowdown "
+                            "or a smaller --scale")
+        if w > max_rad_s:
+            problems.append(f"{s} hand would turn at {math.degrees(w):.0f} deg/s (replay cap "
+                            f"{math.degrees(max_rad_s):.0f} deg/s): use a larger slowdown")
+    return problems
+
+
 # ======================================================================== the replay
+# deploy's control loop reports "waiting_for_acceptance" for a few ms on every step while the robot side
+# acknowledges the previous command: the session is running then too (panel.py accepts it the same way).
+RUNNING_PHASES = ("running", "waiting_for_acceptance")
+
+
 class ReplayStopped(RuntimeError):
     pass
 
@@ -402,8 +486,12 @@ class Replayer:
     already started (torque on), or {} (arms only)."""
 
     def __init__(self, traj, client=None, grippers=None, *, start_at=0., duration=None, scale=1.,
-                 log_dir=None, arm_hz=ARM_HZ, say=print):
+                 log_dir=None, arm_hz=ARM_HZ, say=print, anchor=None, table_z=None):
+        """anchor: (anchor.Placement, anchor.RobotMount) to place the hands on a real bottle (the arms first move
+        slowly to the first anchored pose); None: the hands move relative to wherever they start. table_z: with an
+        anchor, refuse any finger-pad centre lower than table_z + TABLE_MARGIN_M."""
         self.traj, self.client, self.grippers = traj, client, dict(grippers or {})
+        self.anchor, self.table_z, self.pads = anchor, table_z, None
         self.i0, self.i1 = traj.window(start_at, duration)
         self.scale, self.arm_hz, self.say = scale, arm_hz, say
         self.log_dir = Path(log_dir) if log_dir else None
@@ -443,14 +531,47 @@ class Replayer:
         state = self.client.state()
         if state.get("fault"):
             raise ReplayStopped(f"arm session fault: {state['fault']}")
-        if state.get("phase") != "running" or not state.get("tcp"):
+        if state.get("phase") not in RUNNING_PHASES or not state.get("tcp"):
             raise ReplayStopped(f"arm session not running (phase {state.get('phase')})")
         self.tcp0 = state["tcp"]
-        self.targets = arm_targets(self.traj, self.tcp0, self.i0, self.i1, self.scale)
-        problems = check_envelope(self.targets)
+        if self.anchor is None:
+            self.targets = arm_targets(self.traj, self.tcp0, self.i0, self.i1, self.scale)
+            problems = []
+        else:
+            from .anchor import anchored_targets
+            placement, mount = self.anchor
+            self.targets, self.pads = anchored_targets(self.traj, placement, mount, self.i0, self.i1)
+            problems = check_table(self.pads, self.table_z)
+        problems += check_envelope(self.targets) + check_speeds(self.targets, self.traj.rate_hz, self.arm_hz)
         if problems:
             raise ReplayStopped("; ".join(problems))
         return self.targets
+
+    def start_path(self, tcp_now=None):
+        """Anchored replays: the waypoints from where the arms are to the first target, as
+        [{side: (position, quaternion)}]: straight UP while turning to the first target's orientation, to a height clear of the
+        table, ACROSS to above the first target, then DOWN to it. At rest the hands hang below a
+        table top, so a single straight move could cut through the table's edge."""
+        tcp_now = tcp_now or self.tcp0
+        first = {s: (np.asarray(self.targets[s][0][0], float), np.asarray(self.targets[s][1][0], float)) for s in SIDES}
+        clear = max(max(p[2] for p, _ in first.values()),
+                    (self.table_z + START_CLEAR_M) if self.table_z is not None else -np.inf)
+        now = {s: (np.asarray(tcp_now[s]["position_m"], float), np.asarray(tcp_now[s]["quaternion_xyzw"], float))
+               for s in SIDES}
+        # rising, each gripper turns to its first orientation: lifting with the rest orientation (pointing down) runs
+        # into the joint limits (deploy's model, 2026-12-09)
+        up = {s: (np.array([p[0], p[1], max(p[2], clear)]), first[s][1]) for s, (p, _) in now.items()}
+        over = {s: (np.array([p[0], p[1], max(p[2], up[s][0][2])]), q) for s, (p, q) in first.items()}  # level
+        return [up, over, first]
+
+    def arms_to_start(self, timeout_s=60.):
+        """Anchored replays: up, across, down to the first target (MaverClient's default 0.1 m/s cap on each move), so
+        the stream then starts where the arms are."""
+        for name, wp in zip(("up", "across", "down to the first pose"), self.start_path()):
+            self.say(f"arms: moving slowly {name}")
+            body = {s: dict(position_m=p.tolist(), quaternion_xyzw=q.tolist()) for s, (p, q) in wp.items()}
+            self.client.move_to(left=body["left"], right=body["right"], wait=True, tolerance_m=.02,
+                                timeout_s=timeout_s)
 
     def grippers_to_start(self, timeout_s=60.):
         """Slow move (driver move_to, waits) to the first recorded opening/shear, before the clock starts."""
@@ -501,7 +622,8 @@ class Replayer:
                 row = dict(t=round(now - self.t0, 3), k=int(k), t_rec=round(float(self.traj.t_rec[k]), 3),
                            cmd={s: body[s]["position_m"] for s in SIDES})
                 try:
-                    measured = self.client.move_to(left=body["left"], right=body["right"], wait=False)
+                    measured = self.client.move_to(left=body["left"], right=body["right"], wait=False,
+                                                   speed_m_s=None)   # streamed: each step is already small
                     self.counts["arm_sent"] += 1
                     consecutive = 0
                     row["tcp"] = {s: measured[s]["position_m"] for s in SIDES}
@@ -515,12 +637,8 @@ class Replayer:
                     text = str(error).lower()
                     if "fault" in text or "not reachable" in text or consecutive >= 3:
                         self.stop(f"arm session: {error}")
-                for s, g in self.grippers.items():
-                    jaw = g.measured_jaw()
-                    if jaw is not None:
-                        row.setdefault("grip", {})[s] = dict(cmd=[round(float(self.traj.opening[s][k]), 2),
-                                                                  round(float(self.traj.shear[s][k]), 2)],
-                                                             measured=[round(float(jaw[0]), 2), round(float(jaw[1]), 2)])
+                if self.grippers:
+                    row["grip"] = self._grip_rows(k)
                 self._write(row)
                 if done:
                     return
@@ -528,18 +646,28 @@ class Replayer:
         except Exception as error:
             self.stop(f"arm stream: {type(error).__name__}: {error}")
 
+    def _grip_rows(self, k):
+        """Per gripper: commanded and measured (opening, shear); with grip mode on, also force, contact and squeeze."""
+        out = {}
+        for s, g in self.grippers.items():
+            jaw = g.measured_jaw()
+            if jaw is None:
+                continue
+            out[s] = dict(cmd=[round(float(self.traj.opening[s][k]), 2), round(float(self.traj.shear[s][k]), 2)],
+                          measured=[round(float(jaw[0]), 2), round(float(jaw[1]), 2)])
+            grip = getattr(g, "grip", None)
+            if grip is not None and grip.enabled:
+                st = grip.status()
+                out[s].update(force_n=st["force_n"], contact=st["contact"], squeeze_deg=st["squeeze_deg"])
+        return out
+
     def _grip_monitor_loop(self):
         """Grippers-only runs: the measured jaw at 10 Hz for the log (the arm loop does this otherwise)."""
         while not self.stop_event.is_set():
             now = time.monotonic()
             k, done = self.index(now)
-            row = dict(t=round(now - self.t0, 3), k=int(k), t_rec=round(float(self.traj.t_rec[k]), 3), grip={})
-            for s, g in self.grippers.items():
-                jaw = g.measured_jaw()
-                if jaw is not None:
-                    row["grip"][s] = dict(cmd=[round(float(self.traj.opening[s][k]), 2),
-                                               round(float(self.traj.shear[s][k]), 2)],
-                                          measured=[round(float(jaw[0]), 2), round(float(jaw[1]), 2)])
+            row = dict(t=round(now - self.t0, 3), k=int(k), t_rec=round(float(self.traj.t_rec[k]), 3),
+                       grip=self._grip_rows(k))
             self._write(row)
             if done:
                 return
@@ -558,6 +686,8 @@ class Replayer:
         try:
             if self.client is not None and self.targets is None:
                 self.plan_arms()
+            if self.client is not None and self.anchor is not None:
+                self.arms_to_start()
             if self.grippers:
                 self.grippers_to_start()
             self.t0 = time.monotonic() + .1
@@ -628,4 +758,7 @@ class Replayer:
                     arms=self.client is not None, grippers=sorted(self.grippers),
                     counts=dict(self.counts), max_gripper_gap_s=round(self.max_gripper_gap_s, 4),
                     arm_command_vs_measured_m=errs,
+                    grip_mode={g.name: {k: v for k, v in g.grip.status().items() if k in ("peak_n", "contacts")}
+                               for g in self.grippers.values()
+                               if getattr(g, "grip", None) is not None and g.grip.enabled},
                     note="arm error is target minus measured TCP while moving: the IK's speed limits make it lag")

@@ -1,6 +1,6 @@
 """Clear a *remotely clearable* parking/emergency stop on ONE X7 arm. Sends nothing else.
 
-    .venv/bin/python scripts/clear_arm_stop.py -i en13 --side left
+    .venv/bin/python scripts/clear_arm_stop.py -i YOUR_INTERFACE --side left
 
 What it does:
   1. Connects to the arm controller and reads the current stop state.

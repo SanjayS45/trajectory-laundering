@@ -17,7 +17,8 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]          # repository root
+PROJECT = Path(__file__).resolve().parents[1]
+ROOT = PROJECT.parent
 sys.path.insert(0, str(ROOT))
 
 from umi_gripper_driver import config, driver, facts, port, sim_board  # noqa: E402
@@ -62,7 +63,7 @@ def main():
     args = parser.parse_args()
     if args.stage in ("move", "contact") and not args.jaws_empty:
         raise SystemExit("move turns the motors on: confirm the jaws are empty with --jaws-empty")
-    run_dir = ROOT / "maver-mac" / "runs" / f"gripper_{args.stage}_{time.strftime('%Y%m%d_%H%M%S')}"
+    run_dir = PROJECT / "runs" / f"gripper_{args.stage}_{time.strftime('%Y%m%d_%H%M%S')}"
     state_dir = run_dir / "state"
     state_dir.mkdir(parents=True)
     print({"sim": "stage sim: software grippers", "check": "stage check: motors stay off"}.get(

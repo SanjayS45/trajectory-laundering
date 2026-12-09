@@ -210,3 +210,32 @@ def test_supervisor_detects_silent_faults(tmp_path, capsys):
     finally:
         for t in sup.topics.values():
             t.clean_up()
+
+
+def test_move_to_is_speed_limited():
+    # 2026-12-08: deploy's motion profile allows 2 m/s, so one far target was reached in ~0.5 s for 17 cm.
+    # move_to now sends targets along a straight line at <= 0.1 m/s by default.
+    import math
+    from maver_mac import api
+    sent = []
+    pose = lambda p, q=(0., 0., 0., 1.): dict(position_m=list(p), quaternion_xyzw=list(q))
+    now = {"left": pose([.2, .3, .6]), "right": pose([.2, -.3, .6])}
+    client = api.MaverClient(url="http://127.0.0.1:1", token="t")
+    client.tcp = lambda side=None: now if side is None else now[side]
+    client._call = lambda path, body=None, timeout=5.: sent.append(body)
+    client.state = lambda: dict(tcp={"left": now["left"], "right": pose([.2, -.3, .7])})
+    q90 = [0., 0., math.sin(math.pi / 4), math.cos(math.pi / 4)]          # 90 deg about z
+    t = time.monotonic()
+    client.move_to(right=pose([.2, -.3, .7], q90))                         # 10 cm and 90 deg
+    took = time.monotonic() - t
+    steps = [b["right"] for b in sent]
+    assert all(set(b) == {"right"} for b in sent)                          # the left hand is not commanded
+    assert steps[-1]["position_m"] == [.2, -.3, .7] and steps[-1]["quaternion_xyzw"] == q90
+    path = [now["right"]] + steps
+    for a, b in zip(path, path[1:]):
+        assert math.dist(a["position_m"], b["position_m"]) <= .1 * .1 + 1e-9                  # <= 0.1 m/s
+        assert api._quat_angle(a["quaternion_xyzw"], b["quaternion_xyzw"]) <= .4 * .1 + 1e-9  # <= 0.4 rad/s
+    assert len(steps) >= 40 and took >= 3.5                                # 90 deg at 0.4 rad/s ~ 3.9 s
+    sent.clear()
+    client.move_to(right=pose([.2, -.3, .7]), speed_m_s=None)              # explicit one-step target
+    assert len(sent) == 1
