@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>maver-mac control panel</title>
+<style>
+  body { font: 14px -apple-system, system-ui, sans-serif; margin: 20px; color: #1d1d1f; background: #f5f5f7; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .banner { padding: 10px 14px; border-radius: 8px; margin: 12px 0; font-weight: 600; }
+  .ok { background: #e3f5e1; } .warn { background: #fff4d6; } .bad { background: #ffe1df; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .card { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .card h2 { font-size: 15px; margin: 0 0 10px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  td { padding: 2px 6px; border-bottom: 1px solid #eee; } td:last-child { text-align: right; }
+  button { font: inherit; padding: 10px 14px; border-radius: 8px; border: 1px solid #bbb; background: #fff; cursor: pointer; touch-action: none; user-select: none; }
+  button:active, button.active { background: #0a84ff; color: #fff; border-color: #0a84ff; }
+  .hold { background: #ff9f0a; color: #000; border-color: #c77700; font-weight: 700; }
+  .stop { background: #ff3b30; color: #fff; border-color: #c4001b; font-weight: 700; }
+  .pad { display: grid; grid-template-columns: repeat(3, 72px); gap: 6px; margin: 8px 0; }
+  .muted { color: #6e6e73; font-size: 12px; }
+  pre { white-space: pre-wrap; margin: 0; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>maver-mac control panel</h1>
+<div class="muted" id="session">connecting…</div>
+<div id="banner" class="banner warn">Connecting to the session…</div>
+<p class="muted">Software stops are not an emergency stop. Keep a hand near the robot's <b>physical E-stop</b>.</p>
+
+<div class="grid">
+  <div class="card">
+    <h2>Status</h2>
+    <table id="status"></table>
+    <p style="margin-top:12px">
+      <button class="hold" id="hold">HOLD (stop moving)</button>
+      <button class="stop" id="end">End session</button>
+    </p>
+  </div>
+
+  <div class="card" id="drive-card">
+    <h2>Drive the base <span class="muted">(press and hold; release = stop)</span></h2>
+    <div class="pad">
+      <button data-v="1,0,1">↖ turn</button><button data-v="1,0,0">▲ fwd</button><button data-v="1,0,-1">turn ↗</button>
+      <button data-v="0,1,0">◀ left</button><button data-v="0,0,0" disabled>●</button><button data-v="0,-1,0">right ▶</button>
+      <button data-v="0,0,1">⟲ spin</button><button data-v="-1,0,0">▼ back</button><button data-v="0,0,-1">spin ⟳</button>
+    </div>
+    <label>Speed: <input type="range" id="speed" min="10" max="100" value="50"> <span id="speedlabel"></span></label>
+    <p class="muted">Keyboard (this page focused): W/S forward/back, A/D left/right, Q/E turn. Commands are leases of 0.2 s, renewed every 80 ms while held. Releasing, leaving the page or switching tabs stops the base.</p>
+  </div>
+
+  <div class="card">
+    <h2>Joints (measured)</h2>
+    <table id="joints"></table>
+  </div>
+
+  <div class="card">
+    <h2>Hands (TCP, robot base frame)</h2>
+    <pre id="tcp"></pre>
+  </div>
+</div>
+
+<script>
+const TOKEN = "__TOKEN__";
+let state = null, driveTimer = null, driveVec = null;
+
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json", "X-Maver-Token": TOKEN},
+                               body: JSON.stringify(body || {})});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function fmt(x, d = 3) { return x === null || x === undefined ? "–" : Number(x).toFixed(d); }
+function row(k, v) { return `<tr><td>${k}</td><td>${v}</td></tr>`; }
+
+async function refresh() {
+  try {
+    const r = await fetch("/api/state", {cache: "no-store"});
+    state = await r.json();
+  } catch (e) { setBanner("bad", "Session not reachable (ended?)"); return; }
+  const s = state;
+  document.getElementById("session").textContent =
+    `${s.backend === "hardware" ? "REAL ROBOT" : "SIMULATION"} · ${s.mode} mode`;
+  if (s.fault) setBanner("bad", "FAULT: " + s.fault + " — the robot was braked. End the session and check the logs.");
+  else if (s.stopping) setBanner("warn", "Session is stopping…");
+  else if (s.phase === "running") setBanner("ok", `Running · ${s.control_mode || "hold"}` + (s.request_error ? ` · last request rejected: ${s.request_error}` : ""));
+  else setBanner("warn", `Starting… (controller: ${s.phase || "?"}, backend: ${s.backend_phase || "?"})`);
+  document.getElementById("status").innerHTML =
+    row("controller phase", s.phase || "–") + row("backend phase", s.backend_phase || "–") +
+    row("control ticks", s.ticks ?? "–") +
+    row("control step time", s.timing ? fmt(s.timing.elapsed_ms, 2) + " ms" : "–") +
+    row("feedback age", s.age_s === null ? "–" : fmt(s.age_s * 1000, 1) + " ms") +
+    row("lift height", s.lift_m === null ? "–" : fmt(s.lift_m, 3) + " m") +
+    row("base command", s.base_command ? s.base_command.velocity_body.map(v => fmt(v, 2)).join(", ") : "none");
+  document.getElementById("joints").innerHTML = s.joints ?
+    Object.entries(s.joints).map(([k, v]) => row(k.replace("maver_x4_asm_", ""), fmt(v, 3))).join("") : "";
+  document.getElementById("tcp").textContent = s.tcp ? Object.entries(s.tcp).map(([side, p]) =>
+    `${side}: xyz = [${p.position_m.map(v => fmt(v, 3)).join(", ")}] m`).join("\n") : (s.tcp_error || "–");
+  document.getElementById("drive-card").style.opacity = s.mode === "api" ? 1 : .4;
+  document.getElementById("speedlabel").textContent =
+    `${fmt(speedFraction() * s.base_caps.speed_m_s, 2)} m/s, ${fmt(speedFraction() * s.base_caps.yaw_rate_rad_s, 2)} rad/s`;
+}
+function setBanner(kind, text) { const b = document.getElementById("banner"); b.className = "banner " + kind; b.textContent = text; }
+function speedFraction() { return document.getElementById("speed").value / 100; }
+
+function startDrive(vec) {
+  if (!state || state.mode !== "api") { setBanner("warn", "Base driving needs an api-mode session"); return; }
+  driveVec = vec;
+  const send = () => {
+    const f = speedFraction(), c = state.base_caps;
+    let vx = driveVec[0] * f * c.speed_m_s, vy = driveVec[1] * f * c.speed_m_s;
+    const n = Math.hypot(vx, vy), lim = f * c.speed_m_s;
+    if (n > lim) { vx *= lim / n; vy *= lim / n; }
+    post("/api/base", {vx, vy, wz: driveVec[2] * f * c.yaw_rate_rad_s}).catch(e => { stopDrive(); setBanner("bad", e.message); });
+  };
+  if (!driveTimer) { send(); driveTimer = setInterval(send, 80); }
+}
+function stopDrive() {
+  if (driveTimer) { clearInterval(driveTimer); driveTimer = null; driveVec = null; post("/api/hold").catch(() => {}); }
+  document.querySelectorAll(".pad button").forEach(b => b.classList.remove("active"));
+}
+document.querySelectorAll(".pad button[data-v]").forEach(b => {
+  const v = b.dataset.v.split(",").map(Number);
+  b.addEventListener("pointerdown", e => { b.setPointerCapture(e.pointerId); b.classList.add("active"); startDrive(v); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => b.addEventListener(ev, stopDrive));
+});
+const keys = {w: [1,0,0], s: [-1,0,0], a: [0,1,0], d: [0,-1,0], q: [0,0,1], e: [0,0,-1]};
+const pressed = new Set();
+function keyVec() { const v = [0,0,0]; pressed.forEach(k => keys[k].forEach((x, i) => v[i] += x)); return v; }
+document.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase(); if (!keys[k] || e.repeat) return;
+  pressed.add(k); const v = keyVec(); if (driveTimer) driveVec = v; else startDrive(v);
+});
+document.addEventListener("keyup", e => {
+  const k = e.key.toLowerCase(); if (!keys[k]) return;
+  pressed.delete(k); if (pressed.size === 0) stopDrive(); else driveVec = keyVec();
+});
+window.addEventListener("blur", () => { pressed.clear(); stopDrive(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { pressed.clear(); stopDrive(); } });
+document.getElementById("hold").onclick = () => { stopDrive(); post("/api/hold").catch(e => setBanner("warn", e.message)); };
+document.getElementById("end").onclick = () => { stopDrive(); if (confirm("End the robot session? The robot brakes and is released.")) post("/api/stop"); };
+setInterval(refresh, 250); refresh();
+</script>
+</body>
+</html>
