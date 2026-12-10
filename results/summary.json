@@ -1,0 +1,29 @@
+{
+  "recordings": 1051,
+  "filtered": 1049,
+  "input_errors": 2,
+  "hours_between_first_and_last_pose": 21.674876477677504,
+  "hand_samples": {
+    "kept": 13637985,
+    "interpolated": 32,
+    "withheld_for_review": 397193
+  },
+  "session_quality": {
+    "All positions kept": 424,
+    "Contains withheld positions": 618,
+    "Interpolation and withheld positions": 2,
+    "Input error": 2,
+    "All positions withheld": 5
+  },
+  "task_candidates": {
+    "unknown": 430,
+    "bottle_candidate": 615,
+    "other_task_candidate": 4
+  },
+  "evidence_source": {
+    "previous_full_audio": 3,
+    "extended_audio": 577,
+    "opening_audio": 469
+  },
+  "sessions_with_joined_sensor_timeline": 1036
+}

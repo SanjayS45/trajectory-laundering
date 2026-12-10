@@ -1,5 +1,23 @@
 # EECS/ME C106A — Final Project Plan
 
+> **Updated 2026-11-29 — current goal.** Simulate the real Hexfellow (not a UR5) through
+> its own deploy stack, drive the Jenga push from the **jenga-v2** demonstrations, and get
+> sim-to-real fidelity high enough that block extraction, and then stacking, works on
+> hardware nearly first try. Results and the hardware checklist are in `REPORT.md` Part A.
+> The plan below is the original 2026-11-23 version. Its UR5 data-cleaning pipeline is
+> built (`REPORT.md` Part B) and now serves as the data-quality study.
+>
+> **Remaining work, in order**
+>
+> | When | Work |
+> |---|---|
+> | Before Berkeley | Monte Carlo across randomized worlds (`run_hex_montecarlo.py`); record a `view_hex.py` video for the website |
+> | Hardware day 1 | Tooling (poker across the left jaws), layout per `WorldParams`, touch-calibrate the marker, carry pose away from the table |
+> | Hardware day 1 | Dry runs: no tower, then push-only; compare `max_push_lag` with sim (< 0.1 mm) |
+> | Hardware day 2 | Full extraction, then stacking. Log every run with its perception estimate |
+> | Showcase | Live run + the sim-vs-real comparison |
+
+
 ## Trajectory Laundering: Kinematic Filtering & Retargeting of UMI Demonstrations, Proven on Adaptive Robotic Jenga
 
 **Team:** Sanjay Sundaram, Maxwell Armstrong, Kenny Lineker

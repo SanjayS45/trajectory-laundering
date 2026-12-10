@@ -1,5 +1,5 @@
 Corpus: 240 episodes, 30.9 min of demonstration
-Wall time 118s on 7 workers  ->  7314 episodes/hour, 15.7 demo-hours per wall-hour
+Wall time 226s on 7 workers  ->  3830 episodes/hour, 8.2 demo-hours per wall-hour
 
 Buckets
   REPAIRED   130  (54.2%)
@@ -16,6 +16,7 @@ Rejection reasons (an episode can carry several)
 Repairs applied to kept episodes
   despike                        43
   retime                         30
+  resample_uniform_clock         22
   fill_gripper                   18
   anchor_to_task                 13
   split_on_gap                    7

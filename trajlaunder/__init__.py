@@ -12,4 +12,14 @@ Pipeline stages, in order:
     5. validate  -- MuJoCo replay, then hardware                  (simulate.py)
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
+
+import os as _os
+
+# One numerical-library thread per process. The pipeline parallelizes across
+# processes; letting every worker also spawn a BLAS/Accelerate thread pool put
+# hundreds of spinning threads on 8 cores (load average 354) and turned a
+# 10-minute search into 13+ hours. Must run before numpy is imported.
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+           "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    _os.environ.setdefault(_v, "1")

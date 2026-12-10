@@ -21,7 +21,7 @@ stage of the pipeline is worth, using a simulated Jenga tower as the acceptance 
 | 4 Emit | `pipeline.py` | ACCEPT / REPAIRED / REJECT with reason codes and a manifest row |
 | 5 Validate | `simulate.py` | MuJoCo replay against a free-body 36-block Jenga tower |
 
-About 4,500 lines of Python. **Test suite: 49 tests, all passing.**
+About 5,000 lines of Python. **Test suite: 56 tests, all passing.**
 
 ### Deliverables on disk
 
@@ -34,6 +34,8 @@ About 4,500 lines of Python. **Test suite: 49 tests, all passing.**
 | `run_pipeline.py` → `results/cleaned_dataset/`, `results/manifest.parquet` | **The cleaned dataset** with per-episode provenance |
 | `make_media.py` → `media/*.mp4`, `results/risk_ranking.txt` | Videos and the risk-ranking experiment |
 | `make_figures.py` → `media/*.png` | Charts of the benchmark |
+| `run_real.py` → `results/real_data_report.txt` | Real GenRobot recordings through the full pipeline |
+| `view_sim.py` | **Live 3D simulation** (`.venv/bin/mjpython view_sim.py`) |
 | `env.sh` | Environment setup (`source env.sh`) |
 | `results/run1_…` – `run4_…` | Superseded runs, kept for audit; each was re-run after a fix and is explained in §7 |
 
@@ -168,7 +170,7 @@ for every input episode).
 
 ```
 Corpus: 240 episodes, 30.9 min of demonstration
-Wall time 118s on 7 workers  ->  7314 episodes/hour, 15.7 demo-hours per wall-hour
+Wall time 226s on 7 workers  ->  3830 episodes/hour, 8.2 demo-hours per wall-hour
 
 Buckets
   REPAIRED   130  (54.2%)
@@ -185,6 +187,7 @@ Rejection reasons (an episode can carry several)
 Repairs applied to kept episodes
   despike                        43
   retime                         30
+  resample_uniform_clock         22
   fill_gripper                   18
   anchor_to_task                 13
   split_on_gap                    7
@@ -209,13 +212,16 @@ Cleaned episodes written: 210 -> results/cleaned_dataset/
 - **Long-gap episodes are salvaged** as two valid fragments each rather than thrown away
   whole (240 in, 203 kept, 210 files out).
 - **Precision 1.000, recall 1.000.** Every episode carrying an unrecoverable fault was
-  rejected, and nothing recoverable was. Earlier runs of this corpus reached 0.973 and then
+  rejected, and nothing recoverable was. (`resample_uniform_clock` counts episodes whose
+  input clock was irregular, mostly dropouts, now logged as a repair for provenance.) Earlier runs of this corpus reached 0.973 and then
   0.946 recall; both misses are explained in §7 (bugs 12 and 13). One was a real gate bug,
   the other a flaw in how the synthetic latency was modelled.
-- **Throughput:** 15.7 demonstration-hours per wall-hour on this laptop (7 cores). The
-  full 13,000-hour corpus would take roughly 828 laptop-hours, or about
-  4 days on a 64-core machine. That excludes download and video decode, which
-  will dominate. Pulling trajectories without video is the single biggest speed-up available.
+- **Throughput:** 15.7–22.6 demonstration-hours per wall-hour on this laptop (7 cores) in
+  uncontended runs. The 8.2 shown above is from the final run, which shared the CPU with the
+  live MuJoCo viewer, so it understates the pipeline's speed. At the conservative 15.7, the
+  full 13,000-hour corpus would take roughly 830 laptop-hours, or about 4 days on a 64-core
+  machine. That excludes download and video decode, which will dominate; the pose stream
+  is a small fraction of each MCAP file, so skipping the video is the biggest speed-up.
 
 ---
 
@@ -583,4 +589,6 @@ python -m pytest tests -q
 python run_ablation.py --k 6
 python run_pipeline.py --n 240
 python make_media.py
+python run_real.py --download 4
+mjpython view_sim.py        # watch it live
 ```

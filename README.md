@@ -1,75 +1,83 @@
-# Trajectory Laundering
+# Hexfellow Jenga: retargeted demonstrations, sim-to-real
 
-**Kinematic filtering and retargeting of UMI demonstrations, validated on robotic Jenga.**
+**A Hexfellow Maver X4 extracts a Jenga block and stacks it on top, driven by a retargeted
+demonstration, simulated through the robot's real control stack so it can run on hardware
+nearly first try.**
 EECS/ME C106A Final Project, Fall 2026: Sanjay Sundaram, Maxwell Armstrong, Kenny Lineker.
 Industry track: Gradient Robotics × Haoru (Sastry Group), Project 3.
 
-The pipeline takes noisy handheld UMI demonstrations and turns them into joint
-trajectories a real arm can execute safely. Then it proves what each stage is worth by
-replaying the demos against a physically simulated Jenga tower, where a bad trajectory
-doesn't just score poorly, it knocks the tower over.
+- `REPORT.md`: results, every assumption, and the hardware checklist.
+- `PLAN.md`: plan and schedule.
 
-See `PLAN.md` for the project plan and `REPORT.md` for results and the full assumption log.
-
-## Quick start
-
-```bash
-python3.13 -m venv .venv
-.venv/bin/pip install numpy scipy mujoco imageio imageio-ffmpeg pandas pyarrow pytest pillow matplotlib mcap mcap-protobuf-support
-
-.venv/bin/python -m pytest tests -q          # 56 tests, all should pass
-.venv/bin/python run_ablation.py --k 6       # the reported benchmark (~11 min on 8 cores)
-.venv/bin/python run_pipeline.py --n 240     # clean a corpus -> results/cleaned_dataset/
-.venv/bin/python make_media.py               # risk-ranking experiment + videos
-.venv/bin/python make_figures.py             # charts from the benchmark results
-```
-
-Results land in `results/`, videos in `media/`.
-
-## Pipeline
+## What runs
 
 ```
- UMI episode
-     │
- [0] INGEST     episode.py   normalize schema, resample, unify frames
- [1] GATE       gates.py     causality · continuity · smoothness · speed · gripper
- [2] REPAIR     repair.py    despike · SE(3) RTS smoothing · gap fill/split · TOPP retiming
- [3] RETARGET   retarget.py  task-frame anchoring · branch search · tool-roll relaxation
- [4] EMIT       pipeline.py  ACCEPT / REPAIRED / REJECT + manifest row with reason codes
- [5] VALIDATE   simulate.py  MuJoCo replay against a free-body Jenga tower
+ jenga-v2 demo (SO-100 teleop, 61 episodes)        head camera (ZED, rendered)
+         │  so100.py: FK, find the push, its knee          │  perception.py: ArUco -> tower pose,
+         ▼                                                 ▼                depth -> tower height
+ push_profile: segment, RTS-smooth, monotone,      T_tower (the controller never sees sim state)
+ scale to depth, clip lateral, retime                      │
+         └───────────────────────┬─────────────────────────┘
+                                 ▼
+ make_plan (jenga_task.py): poses in the tower frame; orientations chosen by the
+   Hexfellow's own IK model with joint-limit margin AND collision clearance (hexreach.py)
+                                 ▼
+ run_task: probe a slot (push 20 mm, watch the layers above in depth); if tight,
+   back out and try the next; else push, grasp, pull, lift, stack
+   free-space moves: joint-space routes, collision-checked on the scene's MuJoCo
+   geometry, then dry-run through the deploy IK before anything is sent
+                                 ▼
+ hexfellow-deploy-106 stack, unmodified: UMIPinkIK (Pink QP) -> MIT joint servo ->
+   MuJoCo plant, controller profile umi_pink_real (the hardware profile)
 ```
 
 | Module | Role |
 |---|---|
-| `se3.py` | SO(3)/SE(3) exp/log, SLERP, geodesic metrics. Rotations are never filtered componentwise. |
-| `robot.py` | UR5-class 6R arm: FK, geometric Jacobian, DLS IK, manipulability, floor/obstacle clearance. **Single source of truth** for kinematics. |
-| `tower.py` | Jenga geometry, grasp poses, risk ranking. **Single source of truth** for the tower. |
-| `scene.py` | Generates the MuJoCo XML from `robot.py` + `tower.py`. Nothing is hand-transcribed. |
-| `synth.py` | Synthetic UMI demos with **labelled** injected faults: the ground truth the gates are validated against. |
-| `ablation.py` | Four-condition benchmark: raw / filtered / full / full + online abort. |
+| `trajlaunder/hexsim.py` | Harness around the deploy repo's `SimulationPlant`: table, 12-layer free-body tower, ArUco marker, poker, domain randomization (`WorldParams`, `RobotParams`) |
+| `trajlaunder/hexreach.py` | Reachability on the deploy IK's own Pinocchio model; `KinematicSim` (fast rehearsal through the deploy IK); `CollisionChecker` |
+| `trajlaunder/jenga_task.py` | Task config, planner, executor, scoring |
+| `trajlaunder/so100.py` | jenga-v2 loader and push segmentation |
+| `trajlaunder/perception.py` | Marker detection, camera pose from joint state, tower pose |
+| `run_hex_montecarlo.py` | Randomized worlds through the full pipeline → `results/hexfellow_mc/` |
+| `view_hex.py` | Watch it live in 3D |
+| UR5 modules (`robot.py`, `gates.py`, `repair.py`, `retarget.py`, …) | The earlier data-cleaning study (REPORT part B) |
 
-## Swapping the robot
+## Setup
 
-The arm is defined by one tuple of links in `robot.py` (`UR5_LINKS`) plus the tool transform.
-To retarget to the Hexfellow, replace them with its URDF parameters: FK, Jacobian, IK, the
-collision model and the MuJoCo scene are all derived from that tuple. `tests/test_scene.py`
-then verifies the simulator agrees with the solver.
-
-## Using real GenRobot data
-
-The dataset in the project brief (`10Kh-RealOmin-OpenData`) is no longer public: it was
-removed from GenRobot's HuggingFace listing in late November 2026. Two of their datasets are
-public and **ungated**, needing no account:
+The Hexfellow work runs in the deploy repo's own environment (Python 3.10, Pinocchio, Pink,
+MuJoCo). The repo is cloned into `external/` and is git-ignored; we never modify it.
 
 ```bash
-.venv/bin/pip install mcap mcap-protobuf-support
-.venv/bin/python run_real.py --download 4    # fetch 4 Gen-EgoData recordings (~95 MB each)
-.venv/bin/python run_real.py                 # process everything in data/genrobot/
+git clone https://github.com/ZiWang1105/hexfellow-deploy-106 external/hexfellow-deploy-106
+cd external/hexfellow-deploy-106 && ./scripts/setup_sim.sh && cd -
+# macOS: if the native build can't find Eigen:
+#   external/hexfellow-deploy-106/.venv/bin/python -m pip install cmeel-eigen  && re-run setup_sim.sh
+external/hexfellow-deploy-106/.venv/bin/python -m pip install pandas pyarrow imageio mcap mcap-protobuf-support
+
+PY=external/hexfellow-deploy-106/.venv/bin/python
+$PY run_jenga_v2.py                     # fetches jenga-v2 (tabular only, no video) into data/jenga_v2 if missing
 ```
 
-`trajlaunder/genrobot.py` decodes the MCAP files (Foxglove protobuf; pose stream
-`/robot0/vio/eef_pose` at ~30 Hz). Those recordings have no gripper channel and no object
-frame; both are handled. The per-rig tool-frame correction in `RIG_TOOL_CORRECTION` is
-inferred from data, so confirm it against GenRobot's calibration. For larger scale,
-`Gen-HumanEgo` (1,800+ h) is gated: accept its terms, then `huggingface-cli login`.
-Stream it: fetch a shard, process, write the manifest row, delete the shard.
+## Run
+
+```bash
+PY=external/hexfellow-deploy-106/.venv/bin/python
+$PY -m pytest tests -q -p no:cacheprovider          # every suite, including test_hexfellow.py
+external/hexfellow-deploy-106/.venv/bin/mjpython view_hex.py   # live 3D (macOS needs mjpython)
+$PY run_hex_montecarlo.py --n 56 --workers 7        # robustness across randomized worlds
+$PY run_perception_eval.py                          # tower-localization accuracy study
+```
+
+One full episode (about 80 s of robot time) takes 3–6 minutes of wall time.
+
+## The physical setup this simulates
+
+| | |
+|---|---|
+| Robot | Hexfellow Maver X4, base parked, lift 0.30 m, both GP80 grippers |
+| Start | Deploy repo's carry posture (`configs/hardware/keyboard_carry_pose.yaml`), taken **before** driving up to the table |
+| Table | Top at 0.75 m, near edge 0.35 m in front of the base |
+| Tower | 12 layers, centre **0.40 m** straight ahead, layer 0 blocks along x; real blocks vary in thickness (modelled σ 0.15 mm) |
+| Marker | ArUco DICT_4X4_50 id 7, 60 mm, centre at (+0.05, +0.11) m in the tower frame |
+| Poker | ~8 mm square rod, 100 mm reach, held **across** the left jaws (along tool x) |
+| Target | Layer 8: centre slot, else slot 0. **Probed** 20 mm (head-camera depth: did the layers above move?), pushed 36 mm, gripped 26 mm beyond the face with level jaws, pulled 55 mm, placed on top |

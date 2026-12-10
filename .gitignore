@@ -17,3 +17,7 @@ data/
 .DS_Store
 .idea/
 .vscode/
+
+# Third-party Hexfellow deploy stack (cloned, not ours): https://github.com/ZiWang1105/hexfellow-deploy-106
+external/
+MUJOCO_LOG.TXT
