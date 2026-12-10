@@ -80,6 +80,7 @@ configs/umi_mount.json
 
 # External dependencies and local working notes
 /UMI005_data/
+/umi_data/
 
 # Superseded local ignore template
 /gitignore

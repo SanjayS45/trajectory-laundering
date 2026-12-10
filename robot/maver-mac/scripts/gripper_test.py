@@ -27,12 +27,14 @@ from umi_gripper_driver import config, driver, facts, port, sim_board  # noqa: E
 MOVES = [(10.0, 0.0), (20.0, 0.0), (10.0, 0.0), (15.0, 8.0), (15.0, -8.0), (15.0, 0.0)]
 
 
-def build(mode, run_dir, state_dir, speed_cap_pct=None):
+def build(mode, run_dir, state_dir, speed_cap_pct=None, only=None):
     extra = {} if speed_cap_pct is None else dict(speed_cap_pct=speed_cap_pct)
     cfg = config.DriverConfig.load(None, state_dir=str(state_dir), **extra,
                                    contact_check_at_startup=(mode == "move"))
     grips, world = [], sim_board.SimWorld() if mode == "sim" else None
     for f in facts.GRIPPERS.values():                  # 003L, then 003R
+        if only and f.name != only:
+            continue                                   # --only: don't look for (or open) the other board
         if mode == "sim":
             board = sim_board.SimBoard(world, f, start_opening=15.0)
             factory = (lambda b=board: sim_board.SimTransport(b))
@@ -68,9 +70,7 @@ def main():
     state_dir.mkdir(parents=True)
     print({"sim": "stage sim: software grippers", "check": "stage check: motors stay off"}.get(
         args.stage, f"stage {args.stage}: MOTORS ON"), flush=True)
-    grips = build(args.stage, run_dir, state_dir, args.speed_cap)
-    if args.only:
-        grips = [g for g in grips if g.name == args.only]
+    grips = build(args.stage, run_dir, state_dir, args.speed_cap, only=args.only)
     results, ok = {}, True
     try:
         for g in grips:

@@ -8,6 +8,8 @@ same checks apply as in deploy:
 * ``manual_base`` -> executor.manual_base(): a velocity *lease* that expires
                      after 0.2 s unless renewed (hold-to-drive / deadman);
 * ``hold``        -> constrained braking to a stop.
+* ``jog``         -> one hand, one step of at most 5 mm from the previous jog target (panel hold-to-move,
+                     at most 0.05 m/s), sent as a ``target``; release sends ``hold``.
 
 This server adds stricter base caps (default 0.2 m/s, 0.2 rad/s), binds to
 localhost only, and requires a per-session token for anything that moves.
@@ -26,6 +28,14 @@ import time
 from . import PACKAGE_ROOT, PROJECT_ROOT
 
 BASE_LEASE_S = 0.2
+# Arm jog (hold-to-move in the panel): each request moves one hand at most JOG_MAX_STEP_M from the previous jog
+# target. The page sends one step every 0.1 s and waits for each answer, so 5 mm/step caps the hand at 0.05 m/s.
+# A step continues from the previous jog target only if it came within JOG_CHAIN_S; otherwise (first press, after a
+# HOLD, or a pause) it starts from the measured pose. If the arm lags the jog target by more than JOG_MAX_LAG_M
+# (blocked, out of reach), the target stops advancing instead of running away from the arm.
+JOG_MAX_STEP_M = 0.005
+JOG_CHAIN_S = 0.5
+JOG_MAX_LAG_M = 0.02
 SESSION_FILE = PROJECT_ROOT / "runs" / "current_session.json"
 
 
@@ -43,6 +53,7 @@ class PanelServer:
         self._tracker = None
         self._tracker_failed = None
         self.last_base = None
+        self._jog_target = None   # dict(side, pose, t): the last jog target, for chaining steps
 
     # ---------------------------------------------------------------- server
     def start(self):
@@ -206,10 +217,14 @@ class PanelServer:
             if self.session.options.mode == "drag":
                 raise RequestError("in drag mode press Space or R in the 3D window to HOLD")
             self.last_base = None
+            self._jog_target = None
             return self.wait_result(self.send("hold"))
         self._require_api_mode()
         if path == "/api/target":
+            self._jog_target = None
             return self.wait_result(self.send("target", action=self._action(body), observed=self._observation()))
+        if path == "/api/jog":
+            return self._jog(body)
         if path == "/api/base":
             velocity = [float(body.get(k, 0.)) for k in ("vx", "vy", "wz")]
             o = self.session.options
@@ -223,6 +238,34 @@ class PanelServer:
             self.last_base = dict(velocity_body=velocity, expires_s=expires)
             return dict(id=request_id, lease_s=BASE_LEASE_S)
         raise KeyError(f"unknown endpoint {path}")
+
+    def _jog(self, body):
+        """One small step of one hand (panel hold-to-move). body: side, dx, dy, dz (metres, base frame)."""
+        side = body.get("side")
+        if side not in ("left", "right"):
+            raise ValueError("side must be 'left' or 'right'")
+        delta = [float(body.get(k, 0.)) for k in ("dx", "dy", "dz")]
+        if not all(math.isfinite(d) for d in delta):
+            raise ValueError("step must be finite")
+        if math.hypot(*delta) > JOG_MAX_STEP_M + 1e-9:
+            raise ValueError(f"jog step above {JOG_MAX_STEP_M * 1000:.0f} mm")
+        current = self._tcp(self._observation())
+        if current is None:
+            raise RequestError("current hand poses unavailable")
+        now, last = time.monotonic(), self._jog_target
+        if last and last["side"] == side and now - last["t"] <= JOG_CHAIN_S:
+            start = last["pose"]
+        else:
+            start = dict(position_m=list(current[side]["position_m"]),
+                         quaternion_xyzw=list(current[side]["quaternion_xyzw"]))
+        lag = math.dist(start["position_m"], current[side]["position_m"])
+        lagging = lag > JOG_MAX_LAG_M
+        target = start if lagging else dict(position_m=[p + d for p, d in zip(start["position_m"], delta)],
+                                            quaternion_xyzw=start["quaternion_xyzw"])
+        result = self.wait_result(self.send("target", action=self._action({side: target}),
+                                            observed=self._observation()))
+        self._jog_target = dict(side=side, pose=target, t=time.monotonic())
+        return dict(result, target=target["position_m"], lag_m=round(lag, 4), lagging=lagging)
 
     def _observation(self):
         measured = self._measured()

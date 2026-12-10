@@ -277,6 +277,12 @@ to type `ready`.
 * **Base caps.** `--base-speed` and `--base-yaw-rate` lower or raise the base caps,
   never above deploy's limits of 0.4 m/s and 0.25 rad/s.
 
+**Move a hand by hand (api mode).** The control panel (http://127.0.0.1:8770/) has a "Move a hand" card: pick
+left/right, then press and hold a direction button (or I/K forward/back, J/L left/right, U/O up/down). The hand moves
+in a straight line at 1–5 cm/s (the server refuses any step over 5 mm per 0.1 s) and HOLDs when you let go. If the
+arm stops following (blocked or out of reach) the target stops advancing. Orientation stays as it is; use `robot drag`
+to turn a hand. Don't move a hand while a replay is streaming: press HOLD or Ctrl-C the replay first.
+
 Python scripts work with any api session, simulated or real. See
 `examples/wave_and_drive.py`:
 
@@ -360,6 +366,31 @@ stop the same way. Each run writes `runs/replay_<time>/replay.jsonl` (commanded 
 Before anything moves, `run` checks the whole planned path: it refuses to start if a hand would have to move
 faster than **0.15 m/s or 26°/s** (the replay's own cap; deploy would allow far more).
 
+## 6. Find the bottle with the head camera (ArUco tag)
+
+`scripts/bottle_vision.py` locates the water bottle in the robot base frame from the head ZED 2i, then feeds it to the
+anchored replay (`--vision` instead of typing `--cap` / `--table-z`). It uses the camera only and never commands the
+robot. Like the replay, run it while **no** robot session is running.
+
+1. `.venv/bin/python scripts/bottle_vision.py sheet` writes `runs/bottle_sheet.pdf`. Print it at **100 %**
+   (Actual size). The tag (DICT_4X4_50 id 0) must measure 80 mm and the bar 50 mm.
+2. Lay the sheet flat on the table about 0.45 m in front of the robot. The edge marked ROBOT SIDE goes toward the
+   robot. Stand the bottle on the circle (it sits to the right of the tag, so the bottle can't hide the tag).
+3. `.venv/bin/python scripts/bottle_vision.py see` lists every tag in view with its base-frame position. Use it to
+   check the camera sees the sheet.
+4. `.venv/bin/python scripts/bottle_vision.py locate --cap-height H`, where H is measured once: table top to the
+   middle of the cap. It saves `runs/vision_<time>/bottle.json` and `overlay.jpg` (check that the red "cap" circle
+   sits on the cap) and prints the table and cap position.
+5. Replay with `--vision runs/vision_<time>/bottle.json --pad-z ...` (see section 5). The replay refuses if the
+   file lists problems, or if the live lift differs by more than 5 mm from the lift height the bottle was located at.
+
+How it works:
+- The raw stereo pair is rectified with the camera's factory calibration (`../configs/zed/SN32701991.conf`).
+- The tag's corners are triangulated in both eyes, so the result doesn't depend on the printed size. A single-camera
+  estimate is kept as a cross-check.
+- The camera-to-robot transform comes from deploy's head calibration (a provisional fit, about 1–2 cm) and the URDF at
+  the lift height.
+
 ## Where the logs go
 
 Each session writes `runs/<kind>_<time>/`. The important files:
@@ -380,6 +411,8 @@ qualification target was a fault-free 10-minute soak with a p99 step interval
 below 12 ms.
 
 ## Troubleshooting
+
+The real-robot night of 9–10 December 2026 (bottle replay: every fault seen and its fix, the one-command run `scripts/run_now.py`, the open 10 cm offset) is written up in [docs/2026-12-09_bottle_replay_night_log.md](docs/2026-12-09_bottle_replay_night_log.md).
 
 | Message | What it means / what to do |
 |---|---|

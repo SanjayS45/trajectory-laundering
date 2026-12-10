@@ -252,3 +252,96 @@ def test_move_to_is_speed_limited():
     sent.clear()
     client.move_to(right=pose([.2, -.3, .7]), speed_m_s=None)              # explicit one-step target
     assert len(sent) == 1
+
+
+# ------------------------------------------------------------------ arm jog (panel hold-to-move)
+def _jog_panel(panel_factory, monkeypatch, tcp_box):
+    """Panel whose measured hand poses come from tcp_box[0], with a controller that accepts every request."""
+    session, panel = panel_factory()
+    monkeypatch.setattr(panel, "_tcp", lambda measured: tcp_box[0])
+    sent, stop = [], threading.Event()
+
+    def controller():
+        while not stop.is_set():
+            request = session.topics["request"].get()
+            if request and (not sent or sent[-1]["id"] != request["id"]):
+                sent.append(request)
+            if request:        # re-assert every tick: other writers of the status topic must not hide the answer
+                session.topics["status"].put(dict(phase="running", request_id=request["id"], request_error=None))
+            time.sleep(.002)
+    threading.Thread(target=controller, daemon=True).start()
+    return session, panel, sent, stop
+
+
+def _pose(x, y, z):
+    return dict(position_m=[x, y, z], quaternion_xyzw=[0., 0., 0., 1.])
+
+
+def test_jog_steps_chain_from_the_previous_target(panel_factory, monkeypatch):
+    tcp = [dict(left=_pose(.3, .2, .8), right=_pose(.3, -.2, .8))]
+    session, panel, sent, stop = _jog_panel(panel_factory, monkeypatch, tcp)
+    try:
+        for _ in range(3):
+            code, body = post(panel, "/api/jog", {"side": "left", "dz": 0.004})
+            assert code == 200 and not body["lagging"]
+        assert body["target"] == pytest.approx([.3, .2, .812])
+        action = sent[-1]["action"]
+        assert action["left"]["position_m"] == pytest.approx([.3, .2, .812])
+        assert action["right"]["position_m"] == pytest.approx([.3, -.2, .8])   # the other hand stays
+    finally:
+        stop.set()
+
+
+def test_jog_step_size_is_capped(panel_factory, monkeypatch):
+    tcp = [dict(left=_pose(.3, .2, .8), right=_pose(.3, -.2, .8))]
+    session, panel, sent, stop = _jog_panel(panel_factory, monkeypatch, tcp)
+    try:
+        for body in ({"side": "left", "dx": 0.01}, {"side": "left", "dx": 0.004, "dy": 0.004},
+                     {"side": "left", "dz": float("nan")}, {"side": "middle", "dz": 0.001}):
+            code, _ = post(panel, "/api/jog", body)
+            assert code == 400, body
+        assert not sent
+    finally:
+        stop.set()
+
+
+def test_jog_stops_advancing_when_the_arm_does_not_follow(panel_factory, monkeypatch):
+    tcp = [dict(left=_pose(.3, .2, .8), right=_pose(.3, -.2, .8))]   # measured pose never changes: arm blocked
+    session, panel, sent, stop = _jog_panel(panel_factory, monkeypatch, tcp)
+    import maver_mac.panel as panel_module
+    monkeypatch.setattr(panel_module, "JOG_CHAIN_S", 30.)    # a slow (loaded) test machine must not break the chain
+    try:
+        targets = []
+        for _ in range(10):
+            code, body = post(panel, "/api/jog", {"side": "left", "dx": 0.005})
+            assert code == 200, body
+            targets.append(body["target"][0])
+        assert body["lagging"]
+        assert max(targets) - .3 <= panel_module_lag() + 0.005 + 1e-9
+    finally:
+        stop.set()
+
+
+def panel_module_lag():
+    from maver_mac.panel import JOG_MAX_LAG_M
+    return JOG_MAX_LAG_M
+
+
+def test_jog_restarts_from_the_measured_pose_after_hold(panel_factory, monkeypatch):
+    tcp = [dict(left=_pose(.3, .2, .8), right=_pose(.3, -.2, .8))]
+    session, panel, sent, stop = _jog_panel(panel_factory, monkeypatch, tcp)
+    try:
+        post(panel, "/api/jog", {"side": "left", "dz": 0.005})
+        post(panel, "/api/hold")
+        tcp[0] = dict(left=_pose(.31, .2, .8), right=_pose(.3, -.2, .8))
+        code, body = post(panel, "/api/jog", {"side": "left", "dz": 0.005})
+        assert code == 200 and body["target"] == pytest.approx([.31, .2, .805])
+    finally:
+        stop.set()
+
+
+def test_jog_refused_in_drag_mode(panel_factory):
+    session, panel = panel_factory(mode="drag")
+    code, _ = post(panel, "/api/jog", {"side": "left", "dz": 0.001})
+    assert code == 409
+    assert session.topics["request"].get() is None

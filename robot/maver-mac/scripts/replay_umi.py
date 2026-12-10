@@ -212,6 +212,26 @@ def check_anchor(args, traj):
     return placement, mount, reacher
 
 
+VISION_LIFT_TOL_M = 0.005
+
+
+def apply_vision(args):
+    """--vision bottle.json (scripts/bottle_vision.py locate): use its cap centre and table height. Returns the lift
+    height it was measured at (checked against the live session), or None."""
+    if not getattr(args, "vision", None):
+        return None
+    if args.cap is not None or args.table_z is not None:
+        sys.exit("--vision gives the cap and the table height: drop --cap / --table-z")
+    v = json.loads(Path(args.vision).read_text())
+    if v.get("problems"):
+        sys.exit(f"refused, nothing moved: {args.vision} has problems: {'; '.join(v['problems'])}")
+    args.cap, args.table_z = [float(x) for x in v["cap_m"]], float(v["table_z_m"])
+    print(f"Bottle from vision ({v.get('created', '?')}): cap centre {args.cap} m, table top {args.table_z:.3f} m, "
+          f"tag seen {v['tag']['frames']}/{v['tag']['of']} frames (jitter {v['tag']['jitter_mm']} mm); "
+          f"head calibration: {v['camera']['head_calibration_status']}")
+    return float(v["lift_m"])
+
+
 def check_start_path(player, reacher):
     """Once the session runs: deploy's arm model must reach the whole up-across-down start path (10 points a leg)."""
     joints = player.client.state().get("joints")
@@ -280,10 +300,17 @@ def cmd_run(args):
               f"grippers and DROPS what they hold.")
         check_holds(traj, args.start_at, args.duration, traj.meta.get("slowdown", 1.))
     anchor_spec, reacher = None, None
+    vision_lift = apply_vision(args)
     if args.cap is not None:
         placement, mount, reacher = check_anchor(args, traj)
         anchor_spec = (placement, mount)
     client = wait_for_session() if arms else None
+    if vision_lift is not None and client is not None:
+        live = client.state().get("lift_m")
+        if live is None or abs(live - vision_lift) > VISION_LIFT_TOL_M:
+            sys.exit(f"refused, nothing moved: the bottle was located with the lift at {vision_lift:.3f} m but the "
+                     f"session's lift is {live} m (the head camera moves with the lift): locate it again")
+        print(f"  lift {live:.3f} m matches the bottle location's {vision_lift:.3f} m")
     log = Path(args.log_dir) if args.log_dir else run_dir("replay")
     what = " + ".join(x for x, on in (("arms", arms), ("grippers 003L/003R", grips)) if on)
     player = replay.Replayer(traj, client, {}, start_at=args.start_at, duration=args.duration, scale=args.scale,
@@ -348,6 +375,168 @@ def cmd_run(args):
     sys.exit(0 if summary["status"] == "ok" else 1)
 
 
+
+# ------------------------------------------------------------------ serve: load once, iterate in seconds
+JOB_DEFAULTS = dict(start_at=0., duration=16., cap_height=0.175, hold_below=.10, yaw=0., pad_z=0.005,
+                    pad_shift=[0., 0., 0.], mono_side_mm=None, countdown=5, reset=True, grippers=True)
+
+
+def locate_bottle(stereo, lift, job, out):
+    """Head camera -> tag -> bottle, in this (already loaded) process. Returns (cap, table_z, info) or raises."""
+    from maver_mac import vision
+    T = vision.T_base_from_camera(lift)
+    mono = job["mono_side_mm"] / 1000 if job.get("mono_side_mm") else None
+    for look in range(3):                            # the tag detection flickers: look up to 3 times
+        frames = vision.capture(n=8)
+        try:
+            obs = vision.observe_tag(frames, stereo, T, mono_side_m=mono)
+            break
+        except RuntimeError:
+            import cv2
+            out.mkdir(parents=True, exist_ok=True)
+            cv2.imwrite(str(out / f"no_tag_{look}.jpg"), frames[-1])
+            if look == 2:
+                raise
+    scale = obs.side_stereo_m / vision.SHEET_TAG_M
+    cap, table_z, tilt = vision.bottle_from_sheet(obs, job["cap_height"], vision.SHEET_BOTTLE_OFFSET_M * scale)
+    problems = []
+    if obs.frames < 4:
+        problems.append(f"tag seen in only {obs.frames}/8 frames")
+    if obs.spread_m > .005:
+        problems.append(f"tag jitters {obs.spread_m * 1000:.1f} mm")
+    if tilt > 12:
+        problems.append(f"tag tilted {tilt:.0f} deg from flat")
+    info = dict(cap_m=np.round(cap, 4).tolist(), table_z_m=round(float(table_z), 4), lift_m=round(lift, 4),
+                tag_frames=obs.frames, mono_frames=getattr(obs, "mono_frames", 0),
+                tag_side_mm=round(obs.side_stereo_m * 1000, 1), tilt_deg=round(tilt, 1), problems=problems)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "bottle.json").write_text(json.dumps(info, indent=2) + "\n")
+    if problems:
+        raise RuntimeError("vision: " + "; ".join(problems))
+    return cap, float(table_z), info
+
+
+def reset_arms(client, player):
+    """Back the way the replay came in: up (keeping the wrists), across to above the rest pose (in the start path's
+    orientation), down to the rest pose the replay started from."""
+    up, over, _first = player.start_path(tcp_now=player.tcp0)
+    now = client.tcp()
+    clear = max(up[s][0][2] for s in replay.SIDES)
+    legs = [("up", {s: dict(position_m=[now[s]["position_m"][0], now[s]["position_m"][1],
+                                         max(now[s]["position_m"][2], clear)],
+                             quaternion_xyzw=now[s]["quaternion_xyzw"]) for s in replay.SIDES}),
+            ("back across", {s: dict(position_m=up[s][0].tolist(), quaternion_xyzw=up[s][1].tolist())
+                             for s in replay.SIDES}),
+            ("down to rest", {s: dict(position_m=list(player.tcp0[s]["position_m"]),
+                                      quaternion_xyzw=list(player.tcp0[s]["quaternion_xyzw"])) for s in replay.SIDES})]
+    for name, body in legs:
+        print(f"  reset: {name}", flush=True)
+        client.move_to(left=body["left"], right=body["right"], tolerance_m=.02, timeout_s=60)
+    client.hold()
+
+
+def cmd_serve(args):
+    """Load everything once, then run one bottle-anchored replay per job file dropped in --jobs."""
+    from maver_mac import anchor, vision
+    import cv2  # noqa: F401  (load now, not during the session)
+    if not args.jaws_empty or not args.confirm_onsite_ready:
+        sys.exit("serve moves the arms and the grippers: give --confirm-onsite-ready and --jaws-empty")
+    traj = replay.Trajectory.load(args.trajectory)
+    stereo = vision.Stereo()
+    vision.T_base_from_camera(0.4)                   # loads the robot model
+    reacher = anchor.Reach()
+    q0_rest = reacher.q0.copy()
+
+    def fresh_reacher(*a, **k):                      # check_anchor reuses the loaded arm model, from its rest seed
+        reacher.q0 = q0_rest.copy()
+        return reacher
+    anchor.Reach = fresh_reacher
+    jobs = Path(args.jobs)
+    jobs.mkdir(parents=True, exist_ok=True)
+    for old in jobs.glob("*.json"):
+        old.unlink()                                 # never run a job left from before
+    print(f"\nSERVER READY: everything loaded. Start the robot session now (port as usual).\n"
+          f"Each run: write a job JSON into {jobs} (an empty {{}} uses the defaults {JOB_DEFAULTS}).\n"
+          f"Writing the job IS the go-ahead: it locates the bottle, checks reach, counts down "
+          f"{JOB_DEFAULTS['countdown']} s, runs, resets the arms. Ctrl-C quits (grippers park and go limp).\n",
+          flush=True)
+    macos.set_thread_qos(macos.QOS_CLASS_USER_INITIATED)
+    macos.qos_for_new_threads(macos.QOS_CLASS_USER_INITIATED)
+    grippers, client = {}, None
+    try:
+        while True:
+            pending = sorted(jobs.glob("*.json"), key=lambda f: f.stat().st_mtime)
+            if not pending:
+                time.sleep(.2)
+                continue
+            f = pending[0]
+            try:
+                job = dict(JOB_DEFAULTS, **json.loads(f.read_text() or "{}"))
+            except ValueError as error:
+                print(f"bad job {f.name}: {error}", flush=True)
+                f.unlink()
+                continue
+            f.unlink()
+            log = run_dir("replay")
+            print(f"\n=== job {f.name} -> {log}: {job}", flush=True)
+            try:
+                if client is None or not session_running():
+                    client = wait_for_session()
+                state = client.state()
+                if state.get("fault"):
+                    raise RuntimeError(f"session fault: {state['fault']}")
+                cap, table_z, info = locate_bottle(stereo, float(state["lift_m"]), job, log)
+                print(f"  vision: cap {info['cap_m']} m, table {table_z:.3f} m (tag {info['tag_frames']}/8 frames"
+                      f"{', one eye' if info['mono_frames'] else ''})", flush=True)
+                a = argparse.Namespace(cap=cap.tolist(), table_z=table_z, pad_z=job["pad_z"], scale=1.,
+                                       hold_below=job["hold_below"], yaw=job["yaw"], start_at=job["start_at"],
+                                       duration=job["duration"])
+                placement, mount, _ = check_anchor(a, traj)
+                mount.pad_shift_g_m = tuple(job["pad_shift"])
+                player = replay.Replayer(traj, client, {}, start_at=job["start_at"], duration=job["duration"],
+                                         log_dir=log, anchor=(placement, mount), table_z=table_z)
+                player.plan_arms()
+                check_start_path(player, reacher)
+                if job["grippers"] and not grippers:
+                    grippers = build_grippers(GRIPPER_BY_SIDE, log)
+                    for side, g in grippers.items():
+                        print(f"  {g.name} ({side}): startup (once per server)", flush=True)
+                        rep_g = g.startup(jaws_empty=True)
+                        if rep_g.get("problems"):
+                            raise RuntimeError(f"{g.name} startup problems: {rep_g['problems']}")
+                for k in range(int(job["countdown"]), 0, -1):
+                    print(f"  moving in {k} …", flush=True)
+                    time.sleep(1.)
+                if client.state().get("fault"):
+                    raise RuntimeError("session fault before start")
+                player.grippers = grippers if job["grippers"] else {}
+                summary = player.run()
+                print(json.dumps({k: summary[k] for k in ("status", "reason", "wall_s")}), flush=True)
+                for g in player.grippers.values():
+                    g.move_to(umi_gripper_driver.driver.PARK_DEG, 0., timeout_s=30.)   # open, let go
+                if job["reset"] and not client.state().get("fault"):
+                    reset_arms(client, player)
+                if summary["status"] != "ok":
+                    raise RuntimeError(f"run stopped: {summary.get('reason')}")
+                print("=== job done: arms reset, waiting for the next job", flush=True)
+            except (Exception, SystemExit) as error:      # check_anchor refuses with sys.exit: keep serving
+                print(f"=== job FAILED: {type(error).__name__}: {error}", flush=True)
+                try:
+                    client and client.hold()
+                except Exception:
+                    pass
+    except KeyboardInterrupt:
+        print("quitting", flush=True)
+    finally:
+        for g in grippers.values():
+            try:
+                g.shutdown()
+            except Exception as error:
+                print(f"{g.name} shutdown: {error}", flush=True)
+            finally:
+                g.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -380,10 +569,17 @@ def main():
     r.add_argument("--yaw", type=float, default=0., help="turn the recorded scene about the vertical (deg)")
     r.add_argument("--pad-z", type=float, help="finger-pad centre along deploy's TCP z (m): flange-to-pad - 0.130")
     r.add_argument("--table-z", type=float, help="table top height in the robot base frame (m)")
+    r.add_argument("--vision", metavar="BOTTLE_JSON",
+                   help="cap centre and table height from scripts/bottle_vision.py locate (instead of --cap/--table-z)")
+    sv = sub.add_parser("serve", help="load once, then one anchored replay per job file (iterate in seconds)")
+    sv.add_argument("trajectory")
+    sv.add_argument("--jaws-empty", action="store_true")
+    sv.add_argument("--confirm-onsite-ready", action="store_true")
+    sv.add_argument("--jobs", default=str(PROJECT / "runs" / "replay_jobs"), help="folder watched for job .json files")
     args = parser.parse_args()
     if not 0 < getattr(args, "scale", 1.) <= 1:
         parser.error("--scale must be in (0, 1]")
-    {"prepare": cmd_prepare, "report": cmd_report, "run": cmd_run}[args.command](args)
+    {"prepare": cmd_prepare, "report": cmd_report, "run": cmd_run, "serve": cmd_serve}[args.command](args)
 
 
 if __name__ == "__main__":

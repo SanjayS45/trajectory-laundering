@@ -63,11 +63,15 @@ class RobotMount:
     (deploy's TCP is 0.130 m out from the flange, for the old GP80): measured flange-to-pad distance minus 0.130."""
     R_tcp_G: np.ndarray = field(default_factory=lambda: np.array([[0., 0., 1.], [0., -1., 0.], [1., 0., 0.]]))
     pad_z_m: float = 0.0
+    # Extra pad-centre offset from deploy's TCP, in the gripper's own axes G (pointing, closing, top), metres: the
+    # UMI gripper's pads need not sit on the TCP z axis. Measured on the robot (hand-eye check), not per bottle.
+    pad_shift_g_m: tuple = (0., 0., 0.)
 
     def tcp_from_pad(self, R_pad, p_pad):
         """Pad pose(s) (R (..,3,3) G in base, p (..,3)) -> TCP pose(s) (R, p) in the robot base frame."""
         R_tcp = R_pad @ self.R_tcp_G.T
-        return R_tcp, p_pad - R_tcp @ np.array([0., 0., self.pad_z_m])
+        pad_in_tcp = np.array([0., 0., self.pad_z_m]) + self.R_tcp_G @ np.asarray(self.pad_shift_g_m, float)
+        return R_tcp, p_pad - R_tcp @ pad_in_tcp
 
 
 # ------------------------------------------------------------------ recorded pads, the cap, the placement

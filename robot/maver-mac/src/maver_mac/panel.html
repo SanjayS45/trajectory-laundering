@@ -49,6 +49,24 @@
     <p class="muted">Keyboard (this page focused): W/S forward/back, A/D left/right, Q/E turn. Commands are leases of 0.2 s, renewed every 80 ms while held. Releasing, leaving the page or switching tabs stops the base.</p>
   </div>
 
+  <div class="card" id="arm-card">
+    <h2>Move a hand <span class="muted">(press and hold; release = HOLD)</span></h2>
+    <p>Hand:
+      <label><input type="radio" name="side" value="left" checked> left</label>
+      <label><input type="radio" name="side" value="right"> right</label>
+    </p>
+    <div class="pad jog">
+      <button data-j="0,0,1">▲ up</button><button data-j="1,0,0">fwd (+x)</button><button data-j="0,0,-1">▼ down</button>
+      <button data-j="0,1,0">◀ left (+y)</button><button disabled>●</button><button data-j="0,-1,0">right (−y) ▶</button>
+      <button disabled></button><button data-j="-1,0,0">back (−x)</button><button disabled></button>
+    </div>
+    <label>Hand speed: <input type="range" id="jogspeed" min="1" max="5" value="2"> <span id="joglabel"></span></label>
+    <p class="muted">Keyboard: I/K forward/back, J/L left/right, U/O up/down (directions in the robot base frame).
+      Orientation stays as it is; to turn a hand use <code>maver-mac robot drag</code>. Moving a hand during a replay
+      fights the replay: press HOLD or Ctrl-C the replay first.</p>
+    <p class="muted" id="jogstatus"></p>
+  </div>
+
   <div class="card">
     <h2>Joints (measured)</h2>
     <table id="joints"></table>
@@ -98,6 +116,7 @@ async function refresh() {
   document.getElementById("tcp").textContent = s.tcp ? Object.entries(s.tcp).map(([side, p]) =>
     `${side}: xyz = [${p.position_m.map(v => fmt(v, 3)).join(", ")}] m`).join("\n") : (s.tcp_error || "–");
   document.getElementById("drive-card").style.opacity = s.mode === "api" ? 1 : .4;
+  document.getElementById("arm-card").style.opacity = s.mode === "api" ? 1 : .4;
   document.getElementById("speedlabel").textContent =
     `${fmt(speedFraction() * s.base_caps.speed_m_s, 2)} m/s, ${fmt(speedFraction() * s.base_caps.yaw_rate_rad_s, 2)} rad/s`;
 }
@@ -106,6 +125,7 @@ function speedFraction() { return document.getElementById("speed").value / 100; 
 
 function startDrive(vec) {
   if (!state || state.mode !== "api") { setBanner("warn", "Base driving needs an api-mode session"); return; }
+  if (jogVec) stopJog();
   driveVec = vec;
   const send = () => {
     const f = speedFraction(), c = state.base_caps;
@@ -120,6 +140,59 @@ function stopDrive() {
   if (driveTimer) { clearInterval(driveTimer); driveTimer = null; driveVec = null; post("/api/hold").catch(() => {}); }
   document.querySelectorAll(".pad button").forEach(b => b.classList.remove("active"));
 }
+// ---- hand jog: one ≤5 mm step every 100 ms, each sent only after the previous one is answered
+const JOG_STEP_S = 0.1;
+let jogVec = null, jogRunning = false;
+function jogSide() { return document.querySelector("input[name=side]:checked").value; }
+function jogSpeed() { return document.getElementById("jogspeed").value / 100; }   // m/s
+async function jogLoop() {
+  if (jogRunning) return;
+  jogRunning = true;
+  try {
+    while (jogVec) {
+      const t0 = performance.now(), n = Math.hypot(...jogVec) || 1, step = jogSpeed() * JOG_STEP_S;
+      const [dx, dy, dz] = jogVec.map(v => v / n * step);
+      try {
+        const r = await post("/api/jog", {side: jogSide(), dx, dy, dz});
+        document.getElementById("jogstatus").textContent = r.lagging
+          ? `${jogSide()} hand is not following (${fmt(r.lag_m * 100, 1)} cm behind): blocked or out of reach`
+          : `${jogSide()} target [${r.target.map(v => fmt(v, 3)).join(", ")}] m`;
+      } catch (e) { jogVec = null; setBanner("bad", "Hand move refused: " + e.message); break; }
+      await new Promise(res => setTimeout(res, Math.max(0, JOG_STEP_S * 1000 - (performance.now() - t0))));
+    }
+  } finally { jogRunning = false; }
+}
+function startJog(vec) {
+  if (!state || state.mode !== "api") { setBanner("warn", "Moving a hand from here needs an api-mode session"); return; }
+  if (driveTimer) stopDrive();
+  jogVec = vec; jogLoop();
+}
+function stopJog() {
+  if (jogVec) { jogVec = null; post("/api/hold").catch(() => {}); }
+  document.querySelectorAll(".jog button").forEach(b => b.classList.remove("active"));
+}
+document.querySelectorAll(".jog button[data-j]").forEach(b => {
+  const v = b.dataset.j.split(",").map(Number);
+  b.addEventListener("pointerdown", e => { b.setPointerCapture(e.pointerId); b.classList.add("active"); startJog(v); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => b.addEventListener(ev, stopJog));
+});
+const jogKeys = {i: [1,0,0], k: [-1,0,0], j: [0,1,0], l: [0,-1,0], u: [0,0,1], o: [0,0,-1]};
+const jogPressed = new Set();
+function jogKeyVec() { const v = [0,0,0]; jogPressed.forEach(k => jogKeys[k].forEach((x, i) => v[i] += x)); return v; }
+document.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase(); if (!jogKeys[k] || e.repeat) return;
+  jogPressed.add(k); startJog(jogKeyVec());
+});
+document.addEventListener("keyup", e => {
+  const k = e.key.toLowerCase(); if (!jogKeys[k]) return;
+  jogPressed.delete(k); if (jogPressed.size === 0) stopJog(); else jogVec = jogKeyVec();
+});
+window.addEventListener("blur", () => { jogPressed.clear(); stopJog(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { jogPressed.clear(); stopJog(); } });
+document.getElementById("jogspeed").oninput = () =>
+  document.getElementById("joglabel").textContent = `${fmt(jogSpeed() * 100, 0)} cm/s`;
+document.getElementById("jogspeed").oninput();
+
 document.querySelectorAll(".pad button[data-v]").forEach(b => {
   const v = b.dataset.v.split(",").map(Number);
   b.addEventListener("pointerdown", e => { b.setPointerCapture(e.pointerId); b.classList.add("active"); startDrive(v); });
@@ -138,8 +211,8 @@ document.addEventListener("keyup", e => {
 });
 window.addEventListener("blur", () => { pressed.clear(); stopDrive(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) { pressed.clear(); stopDrive(); } });
-document.getElementById("hold").onclick = () => { stopDrive(); post("/api/hold").catch(e => setBanner("warn", e.message)); };
-document.getElementById("end").onclick = () => { stopDrive(); if (confirm("End the robot session? The robot brakes and is released.")) post("/api/stop"); };
+document.getElementById("hold").onclick = () => { stopDrive(); stopJog(); post("/api/hold").catch(e => setBanner("warn", e.message)); };
+document.getElementById("end").onclick = () => { stopDrive(); stopJog(); if (confirm("End the robot session? The robot brakes and is released.")) post("/api/stop"); };
 setInterval(refresh, 250); refresh();
 </script>
 </body>
