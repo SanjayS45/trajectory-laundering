@@ -1,42 +1,9 @@
-  20/240 episodes  (37s)
-  40/240 episodes  (55s)
-  60/240 episodes  (68s)
-  80/240 episodes  (81s)
-  100/240 episodes  (99s)
-  120/240 episodes  (134s)
-  140/240 episodes  (150s)
-  160/240 episodes  (163s)
-  180/240 episodes  (181s)
-  200/240 episodes  (197s)
-  220/240 episodes  (213s)
-  240/240 episodes  (225s)
-
-Corpus: 240 episodes, 30.9 min of demonstration
-Wall time 226s on 7 workers  ->  3830 episodes/hour, 8.2 demo-hours per wall-hour
-
-Buckets
-  REPAIRED   130  (54.2%)
-  ACCEPT      73  (30.4%)
-  REJECT      37  (15.4%)
-
-Rejection reasons (an episode can carry several)
-  continuity_trans               13
-  grip_range                      9
-  timestamp_monotonic             9
-  causal_lag                      8
-  timestamp_gap                   1
-
-Repairs applied to kept episodes
-  despike                        43
-  retime                         30
-  resample_uniform_clock         22
-  fill_gripper                   18
-  anchor_to_task                 13
-  split_on_gap                    7
-
-Reject decision vs ground truth (unrecoverable fault present?)
-  correctly rejected     37     wrongly kept        0
-  wrongly rejected        0     correctly kept    203
-  precision 1.000   recall 1.000
-
-Cleaned episodes written: 210 -> results/cleaned_dataset/
+  20/240 episodes  (115s)
+  40/240 episodes  (213s)
+  60/240 episodes  (299s)
+  80/240 episodes  (427s)
+  100/240 episodes  (549s)
+  120/240 episodes  (694s)
+  140/240 episodes  (829s)
+/opt/miniconda3/lib/python3.13/multiprocessing/resource_tracker.py:324: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-vl8ct15l', '/mp-4f1owjpg', '/mp-y_2e4t55', '/mp-wk_tox2z', '/mp-s6hpsj22'}
+  warnings.warn(
