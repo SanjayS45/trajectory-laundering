@@ -3,7 +3,7 @@
 Running the full simulator to find out whether a pose is reachable costs
 10-30 s per pose. This answers the same question in milliseconds using the
 exact model the deploy IK uses (``UMIPinkIK(...).core.model``), so the
-physical layout -- table height, tower position, lift height -- can be chosen
+physical layout -- table height, bottle position, lift height -- can be chosen
 by search rather than by guessing. The layout is something the team will
 reproduce in the lab, so it is worth optimizing.
 
@@ -58,8 +58,8 @@ def solve(T_pad: np.ndarray, side: str, q_seed: np.ndarray, lift: float,
     """Damped least squares to a pad-centre pose with one arm.
 
     ``free_roll`` ignores rotation about one tool axis (``free_axis``: 0 = x,
-    2 = z): true for a square-section poker about its own axis, where the
-    roll is task-irrelevant.
+    2 = z): e.g. the jaw angle of a top-down grasp on a round cap, where the
+    roll about the approach axis is task-irrelevant.
     Returns (q, ok, pos_err_m, rot_err_rad, min_limit_margin_rad).
     """
     import pinocchio as pin
@@ -122,7 +122,7 @@ def best_solution(T_pad, side, seeds, lift, accept=None, **kw):
 
     ``accept(q) -> bool`` (e.g. a collision check) must also hold for a
     solution to count as ok; different seeds land on different IK branches,
-    and often only some of them clear the tower.
+    and often only some of them clear the bottle and table.
     """
     best = None
     for qs in seeds:
@@ -227,12 +227,12 @@ def goal_candidates(T_pad, side, q_start, lift, free_roll=False, n_seeds=16,
 class KinematicSim:
     """The HexSim interface with physics replaced by the deploy IK alone.
 
-    ``jenga_task.execute`` runs on this unchanged, so a full task can be
+    The bottle task's executor runs on this unchanged, so a full task can be
     rehearsed -- every transit, Cartesian move and arrival check, through the
     real deploy IK -- in seconds instead of minutes. It answers "will the
     controller carry out this plan?" and nothing about contact: the plant is
     kinematic (measured = reference), so there is no tracking lag and no
-    tower. Use it to choose layouts and reject plans; use HexSim to test them.
+    bottle. Use it to choose layouts and reject plans; use HexSim to test them.
     """
 
     class _Clock:
@@ -276,10 +276,6 @@ class KinematicSim:
 
     _pad_pose_world = tcp
 
-    def poker_tip(self):
-        T = self.tcp("left")
-        return T[:3, 3] + T[:3, 0] * self.world.poker_reach      # poker along tool x
-
     def tick(self, targets=None, grip=None, twists=None):
         if targets:
             self.hold.update({s: np.asarray(T, float) for s, T in targets.items()})
@@ -306,7 +302,7 @@ class CollisionChecker:
 
     The deploy IK has no environment collision avoidance, so on hardware a
     path must be collision-free *before* it is sent. Planned joint paths are
-    checked here against the table, the tower and the robot's own body, using
+    checked here against the table, the bottle and the robot's own body, using
     the scene's own MuJoCo geometry with a clearance margin. This exists
     because physics found what the IK-only rehearsal could not: a transit that
     swung the left gripper into the robot's base and the right forearm into
@@ -323,7 +319,7 @@ class CollisionChecker:
         self._margin = margin
         self.default_margin = margin
         self.d = mujoco.MjData(self.m)
-        self.d.qpos[:] = data_ref.qpos           # blocks where they actually are
+        self.d.qpos[:] = data_ref.qpos           # objects where they actually are
         self.d.mocap_pos[:] = data_ref.mocap_pos
         self.d.mocap_quat[:] = data_ref.mocap_quat
         self.qadr = [int(self.m.joint(n).qposadr[0]) for n in JOINTS]
@@ -342,7 +338,6 @@ class CollisionChecker:
                 return "env"
             return "body"                       # base, wheels, torso, lift, head
         self.group = np.array([group(n) for n in names])
-        self.is_poker = np.array(["poker" in n for n in names])
         self.names = names
         # Pairs already within margin at the start pose are benign by
         # definition (the robot starts there): e.g. a shoulder mount sitting
@@ -360,10 +355,10 @@ class CollisionChecker:
         """Pairs (body_a, body_b) in contact or within margin at config q.
 
         ``margin`` overrides the clearance for this call (transits use 1 cm;
-        working next to the tower needs a few mm). Bodies whose name contains
-        any string in ``ignore`` (e.g. the block being grasped) are skipped.
+        working next to the bottle needs a few mm). Bodies whose name contains
+        any string in ``ignore`` (e.g. ``"cap"`` while grasping it) are skipped.
         Only contacts of the arms in ``arms`` count: an arm parked next to
-        the tower must not veto the other arm's route.
+        the bottle must not veto the other arm's route.
         """
         want = {a + "_arm" for a in arms}
         if margin is None:
@@ -379,8 +374,6 @@ class CollisionChecker:
         for i in range(self.d.ncon):
             c = self.d.contact[i]
             g1, g2 = c.geom1, c.geom2
-            if self.is_poker[g1] or self.is_poker[g2]:
-                continue
             a, b = self.group[g1], self.group[g2]
             # Only an ARM touching something outside that same arm counts.
             if not (a in want or b in want) or a == b:

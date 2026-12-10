@@ -19,7 +19,7 @@ import numpy as np
 
 from . import se3
 from .episode import Episode
-from .tower import Block, Tower, grasp_pose
+from .bottle import Bottle, cap_grasp_pose, THREAD_LEAD
 
 # Faults the pipeline is expected to be able to fix in place.
 #
@@ -48,45 +48,45 @@ def _waypoint_times(segments):
     return np.array(t)
 
 
-def make_clean_demo(block: Block, tower: Tower, rate: float = 60.0,
+def make_clean_demo(bottle: Bottle, rate: float = 60.0,
                     episode_id: str = "demo",
-                    rng: np.random.Generator | None = None) -> Episode:
-    """A clean human-style block-extraction demonstration.
+                    rng: np.random.Generator | None = None,
+                    stroke_deg: float = 80.0) -> Episode:
+    """A clean human-style cap-unscrew demonstration (the right hand).
 
-    Phases: standoff -> approach -> contact -> slow push -> dwell -> withdraw
-    -> standoff. Interpolated with quintic min-jerk easing between waypoints,
-    which is a decent model of how a human actually moves and gives the
-    smoothness gates something realistic to score.
+    Phases: hover -> descend -> close on the cap -> twist (stroke 1) ->
+    release -> rise -> turn back -> descend -> close -> twist (stroke 2) ->
+    lift the cap off. Two grip/release cycles, the way a wrist with limited
+    roll has to ratchet a cap, and the way UMI005's right hand modulated its
+    grip. Interpolated with min-jerk easing between waypoints; each twist
+    also climbs the thread lead, so the path is a short helix, not a pure
+    rotation.
     """
     rng = rng or np.random.default_rng(0)
+    yaw0 = float(rng.uniform(-0.3, 0.3))
+    stroke = np.radians(stroke_deg)
+    rise1 = THREAD_LEAD * stroke / (2 * np.pi)
 
-    T_standoff = grasp_pose(block, approach_offset=0.18)
-    T_pre = grasp_pose(block, approach_offset=0.055)
-    T_contact = grasp_pose(block, approach_offset=0.004)
-    T_probe1 = grasp_pose(block, approach_offset=-0.012)   # 12 mm tentative
-    T_pushed = grasp_pose(block, approach_offset=-0.042)   # 42 mm committed
+    def P(standoff=0.0, twist=0.0, rise=0.0):
+        return cap_grasp_pose(bottle, standoff=standoff, twist=yaw0 + twist, rise=rise)
 
-    # Two probe cycles, which is what the risk-aware strategy in our original
-    # proposal actually does: nudge the block, back off to see whether the
-    # tower reacted, then commit. It also makes the gripper channel realistic.
-    # A single open/close pair gives a cross-correlation nothing to lock onto,
-    # so the causality gate cannot localize a lag; real UMI traces modulate the
-    # gripper repeatedly through a manipulation and are far more informative.
+    # A single open/close pair gives the causality gate's cross-correlation
+    # nothing to lock onto; two cycles let it localize a lag.
     #
     # (duration to reach this waypoint, pose, gripper width)
     segments = [
-        (0.0, T_standoff, GRIP_OPEN),
-        (1.1, T_pre, GRIP_OPEN),
-        (0.7, T_contact, GRIP_CLOSED),     # close onto the block face
-        (0.8, T_probe1, GRIP_CLOSED),      # tentative nudge
-        (0.3, T_probe1, GRIP_CLOSED),
-        (0.6, T_pre, GRIP_OPEN),           # back off, release, observe
-        (0.4, T_pre, GRIP_OPEN),
-        (0.7, T_contact, GRIP_CLOSED),     # re-approach, close again
-        (1.5, T_pushed, GRIP_CLOSED),      # commit to the full push
-        (0.4, T_pushed, GRIP_CLOSED),
-        (1.0, T_pre, GRIP_OPEN),
-        (1.1, T_standoff, GRIP_OPEN),
+        (0.0, P(0.15), GRIP_OPEN),
+        (1.1, P(0.03), GRIP_OPEN),                       # hover over the cap
+        (0.7, P(0.0), GRIP_CLOSED),                      # descend, close
+        (1.4, P(0.0, stroke, rise1), GRIP_CLOSED),       # stroke 1
+        (0.3, P(0.0, stroke, rise1), GRIP_CLOSED),
+        (0.5, P(0.02, stroke, rise1), GRIP_OPEN),        # release, rise
+        (1.3, P(0.02, 0.0, rise1), GRIP_OPEN),           # turn the wrist back
+        (0.6, P(0.0, 0.0, rise1), GRIP_CLOSED),          # re-grip
+        (1.4, P(0.0, stroke, 2 * rise1), GRIP_CLOSED),   # stroke 2
+        (0.4, P(0.0, stroke, 2 * rise1), GRIP_CLOSED),
+        (1.0, P(0.06, stroke, 2 * rise1), GRIP_CLOSED),  # lift the cap off
+        (1.1, P(0.15, stroke, 2 * rise1), GRIP_OPEN),
     ]
 
     key_t = _waypoint_times(segments)
@@ -112,18 +112,17 @@ def make_clean_demo(block: Block, tower: Tower, rate: float = 60.0,
     for i in range(n):
         poses[i][:3, 3] += tremor[i]
 
-    # The task frame this demonstration was recorded against: the tower base.
-    # A real UMI rig records it too (AR tag or object tracker on the tower),
-    # and it is what lets the retargeter re-anchor a demo onto wherever the
-    # tower actually is at execution time.
-    T_task = se3.make_T(np.eye(3), np.array([tower.base_xy[0],
-                                             tower.base_xy[1], tower.base_z]))
+    # The task frame this demonstration was recorded against: the bottle
+    # base. It is what lets the retargeter re-anchor a demo onto wherever the
+    # bottle actually stands at execution time (anchor.py does the same for
+    # the real UMI005 recording).
     meta = {
         "faults": [],
         "source": "synthetic",
-        "block": (block.layer, block.slot),
+        "task": "unscrew_cap",
+        "stroke_deg": stroke_deg,
         "rate": rate,
-        "T_task": T_task,
+        "T_task": bottle.frame(),
     }
     return Episode(episode_id, times, poses, grip, meta)
 
@@ -292,10 +291,10 @@ def inject_out_of_reach(ep: Episode, rng, offset=(0.9, 0.5, 0.1)) -> Episode:
     off = np.asarray(offset, dtype=float)
     for i in range(len(ep)):
         ep.poses[i][:3, 3] += off
-    # The demonstration genuinely happened elsewhere -- hand *and* tower -- so
-    # the recorded task frame moves with it. That is what makes this fault
+    # The demonstration genuinely happened elsewhere -- hand *and* bottle --
+    # so the recorded task frame moves with it. That is what makes this fault
     # repairable: the demo is internally consistent, just registered to a
-    # different place than the robot's tower.
+    # different place than the robot's bottle.
     if "T_task" in ep.meta:
         T = np.array(ep.meta["T_task"], dtype=float).copy()
         T[:3, 3] += off
@@ -332,19 +331,18 @@ def _fault_stage(kind: str) -> int:
     return 0 if kind in MOTION_FAULTS else 1
 
 
-def make_corpus(n_episodes: int = 60, tower: Tower | None = None,
+def make_corpus(n_episodes: int = 60, bottle: Bottle | None = None,
                 seed: int = 0, clean_fraction: float = 0.35):
-    """A mixed corpus standing in for a GenRobot shard.
+    """A mixed corpus standing in for a shard of UMI bottle recordings.
 
     Roughly a third clean, the rest carrying one or two faults drawn from the
     catalogue above. The fault mix is deliberately weighted toward the failures
     that actually dominate real UMI data -- tracking jumps and over-speed --
-    rather than being uniform.
+    rather than being uniform. Each demo uses a different bottle position and
+    stroke size, the way the class recordings vary.
     """
-    tower = tower or Tower()
+    bottle = bottle or Bottle()
     rng = np.random.default_rng(seed)
-    candidates = [b for b in tower.blocks()
-                  if b.layer < tower.n_layers - 3 and b.layer >= 2]
 
     weights = {
         "slam_jump": 3.0, "overspeed": 3.0, "tremor": 2.5, "spike": 2.0,
@@ -358,8 +356,11 @@ def make_corpus(n_episodes: int = 60, tower: Tower | None = None,
 
     episodes = []
     for i in range(n_episodes):
-        block = candidates[int(rng.integers(len(candidates)))]
-        ep = make_clean_demo(block, tower, episode_id=f"ep{i:04d}", rng=rng)
+        b = Bottle(base_xy=(bottle.base_xy[0] + rng.uniform(-0.04, 0.04),
+                            bottle.base_xy[1] + rng.uniform(-0.06, 0.06)),
+                   base_z=bottle.base_z)
+        ep = make_clean_demo(b, episode_id=f"ep{i:04d}", rng=rng,
+                             stroke_deg=float(rng.uniform(60, 85)))
         if rng.random() > clean_fraction:
             n_faults = 1 if rng.random() < 0.75 else 2
             chosen = rng.choice(kinds, size=n_faults, replace=False, p=probs)

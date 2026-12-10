@@ -21,3 +21,14 @@ data/
 # Third-party Hexfellow deploy stack (cloned, not ours): https://github.com/ZiWang1105/hexfellow-deploy-106
 external/
 MUJOCO_LOG.TXT
+
+# Real-robot session logs and prepared trajectories (local, machine-specific)
+robot/**/runs/
+robot/**/.venv/
+
+# bottle-replay local environments and viewer
+bottle-replay/.venv*/
+bottle-replay/.viewer/
+
+# Compiled MuJoCo models written by the sim cap task (regenerated on every run)
+results/bottle_task/*.mjb

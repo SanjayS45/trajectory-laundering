@@ -1,4 +1,4 @@
-"""Head-camera perception: locate the Jenga tower from an ArUco marker on the table.
+"""Head-camera perception: locate the water bottle from an ArUco marker on the table.
 
 The same code runs on simulated and real images. Nothing here reads simulator
 state: the inputs are an RGB image, the camera intrinsics K, and the encoder
@@ -16,13 +16,19 @@ Frames
   MuJoCo cameras look along -z with y up; ``mujoco_cam_to_optical`` converts.
 * marker: OpenCV ArUco convention, origin at the marker centre, x towards the
   marker image's right edge, y towards its top edge, z out of the printed face.
-* tower: origin at the tower's footprint centre ON the table top (z = table
-  top), z up, x/y the tower's own axes (yaw about z).
+* bottle: origin at the bottle's footprint centre ON the table top (z = table
+  top), z up along the bottle axis, x/y the bottle's own axes (yaw about z;
+  the bottle is round, so yaw only says where the marker is). Same frame as
+  ``trajlaunder.bottle.Bottle.frame``.
 
 Physical marker placement (sim and hardware): the plate lies flat on the
-table at ``marker_offset`` (x, y) in the tower frame, with the marker image's
-top edge pointing along tower +y (i.e. marker x = tower x, marker y = tower y,
-the way MuJoCo maps the texture onto the plate). See ``R_TOWER_MARKER``.
+table at ``marker_offset`` (x, y) in the bottle frame, with the marker image's
+top edge pointing along bottle +y (i.e. marker x = bottle x, marker y = bottle
+y, the way MuJoCo maps the texture onto the plate). See ``R_BOTTLE_MARKER``.
+
+What the camera adds beyond the marker: the bottle's height (cap top) from
+depth, because real bottles differ (``estimate_cap_height``), and a depth-
+difference check that the bottle has not moved or tipped (``bottle_moved``).
 """
 
 from __future__ import annotations
@@ -33,17 +39,30 @@ from pathlib import Path
 
 import numpy as np
 
+from .bottle import BODY_D, CAP_D, HEIGHT
+
 PROJECT = Path(__file__).resolve().parents[1]
-HEX = PROJECT / "external" / "hexfellow-deploy-106"
+
+
+def _find_deploy() -> Path:
+    """First populated deploy checkout: robot/ (team copy) then external/."""
+    for cand in (PROJECT / "robot" / "hexfellow-deploy-106",
+                 PROJECT / "external" / "hexfellow-deploy-106"):
+        if (cand / "configs/controller/umi_pink_real.yaml").exists():
+            return cand
+    return PROJECT / "external" / "hexfellow-deploy-106"
+
+
+HEX = _find_deploy()
 URDF = HEX / "robot_resources/urdf/maver_x4_gp80_zed_40deg.urdf"
 ASSEMBLY = HEX / "configs/robot/maver_gp80.yaml"
 CALIBRATION = HEX / "robot_resources/config/camera/zed_landmark_candidate_20260930.json"
 LIFT_JOINT = "maver_x4_asm_URDF_joint_1"
 
 ARUCO_DICT = "DICT_4X4_50"
-# Marker axes in the tower frame, verified against the MuJoCo texture mapping
-# (tests/test_perception.py::test_marker_axes_convention).
-R_TOWER_MARKER = np.eye(3)
+# Marker axes in the bottle frame, verified against the MuJoCo texture mapping
+# (tests/test_perception.py::test_marker_corners_and_axes).
+R_BOTTLE_MARKER = np.eye(3)
 # Printed face height above the table top: MuJoCo plate centre is 0.5 mm up
 # with a 0.5 mm half-thickness. A paper marker on hardware is ~0.1 mm: the
 # 0.9 mm difference is far below the estimator's noise.
@@ -193,7 +212,7 @@ def _detector(dict_name: str = ARUCO_DICT):
     aruco = cv2.aruco
     params = aruco.DetectorParameters()
     params.cornerRefinementMethod = aruco.CORNER_REFINE_SUBPIX
-    params.cornerRefinementWinSize = 3          # marker is ~25-35 px at 0.8 m
+    params.cornerRefinementWinSize = 3          # marker is ~25-35 px at ~1 m
     params.cornerRefinementMaxIterations = 50
     params.cornerRefinementMinAccuracy = 0.01
     params.minMarkerPerimeterRate = 0.02        # allow small markers at 640x360
@@ -246,8 +265,9 @@ def detect_marker(rgb, K, dist=None, marker_size: float = 0.06, marker_id: int =
     return min(sols, key=lambda s: s[1])[0]
 
 
+
 # ----------------------------------------------------------------------
-# Tower pose
+# Bottle pose
 # ----------------------------------------------------------------------
 
 def _ray_plane(uv, K, T_base_cam, z_plane):
@@ -270,15 +290,17 @@ def _fit_planar_rigid(src_xy, dst_xy):
     return yaw, mb - R @ ma
 
 
-def estimate_tower_pose(rgb, K, T_base_cam, *, marker_offset=(0.0, 0.11),
-                        marker_size: float = 0.06, marker_id: int = 7,
-                        table_z: float | None = None, dist=None,
-                        method: str = "plane"):
-    """Tower pose in the base frame from one head-camera image.
+def estimate_bottle_pose(rgb, K, T_base_cam, *, marker_offset=(0.06, 0.09),
+                         marker_size: float = 0.06, marker_id: int = 7,
+                         table_z: float | None = None, dist=None,
+                         method: str = "plane"):
+    """Bottle pose in the base frame from one head-camera image.
 
-    Returns ``(T_base_tower, info)`` or ``(None, info)`` when the marker is not
-    detected. ``T_base_tower`` is 4x4 with origin at the tower footprint centre
-    on the table top (z = table top) and rotation a pure yaw about base z.
+    Returns ``(T_base_bottle, info)`` or ``(None, info)`` when the marker is
+    not detected. ``T_base_bottle`` is 4x4 with origin at the bottle footprint
+    centre on the table top (z = table top) and rotation a pure yaw about base
+    z. ``marker_offset`` is where the marker centre sits in the bottle frame
+    (``WorldParams.marker_offset`` in sim; measured with a ruler on hardware).
 
     method:
       * "plane" (default): the four refined corner rays are intersected with
@@ -286,7 +308,7 @@ def estimate_tower_pose(rgb, K, T_base_cam, *, marker_offset=(0.0, 0.11),
         None, the plane height comes from the PnP estimate), then a planar
         rigid fit of the known marker square gives x, y, yaw. Uses the
         physical prior that the marker lies flat on the table, which removes
-        the IPPE tilt ambiguity and most of the depth error of a ~25 px marker.
+        the IPPE tilt ambiguity and most of the depth error of a ~30 px marker.
       * "pnp": full 6-DoF IPPE pose; of the two IPPE solutions the one whose
         normal is closest to base +z is used; yaw and xy are then read off.
 
@@ -341,10 +363,10 @@ def estimate_tower_pose(rgb, K, T_base_cam, *, marker_offset=(0.0, 0.11),
         raise ValueError(method)
 
     T_base_marker = make_T(rot_z(yaw_m), [t_m[0], t_m[1], z_face])
-    T_tower_marker = make_T(R_TOWER_MARKER, [marker_offset[0], marker_offset[1], MARKER_FACE_Z])
-    T = T_base_marker @ np.linalg.inv(T_tower_marker)
+    T_bottle_marker = make_T(R_BOTTLE_MARKER, [marker_offset[0], marker_offset[1], MARKER_FACE_Z])
+    T = T_base_marker @ np.linalg.inv(T_bottle_marker)
     yaw = yaw_of(T[:3, :3])
-    T_base_tower = make_T(rot_z(yaw), [T[0, 3], T[1, 3], table_z_used])
+    T_base_bottle = make_T(rot_z(yaw), [T[0, 3], T[1, 3], table_z_used])
 
     # Quality.
     corners_hat = project((T_base_marker[:3, :3] @ obj.T).T + T_base_marker[:3, 3], T_base_cam, K)
@@ -362,44 +384,49 @@ def estimate_tower_pose(rgb, K, T_base_cam, *, marker_offset=(0.0, 0.11),
                 tilt_deg=tilt, ippe_ambiguity=ambiguity, plane_vs_pnp_mm=plane_vs_pnp,
                 table_z_used=table_z_used, T_base_marker=T_base_marker.tolist(),
                 confidence=float(conf))
-    return T_base_tower, info
+    return T_base_bottle, info
 
 
 # ----------------------------------------------------------------------
-# Tower geometry in the image, and disturbance from depth
+# Bottle geometry in the image, height and motion from depth
 # ----------------------------------------------------------------------
 
-def tower_box_corners(T_base_tower, n_layers: int = 12, footprint: float = 0.075,
-                      layer_h: float = 0.015, margin: float = 0.0) -> np.ndarray:
-    h = footprint / 2 + margin
-    H = n_layers * layer_h + margin
-    pts = np.array([[sx * h, sy * h, z] for z in (0.0, H) for sx in (-1, 1) for sy in (-1, 1)])
-    T = np.asarray(T_base_tower)
+def bottle_outline_points(T_base_bottle, diameter: float = BODY_D, height: float = HEIGHT,
+                          margin: float = 0.0, n: int = 24) -> np.ndarray:
+    """Points on the bottom and top rims of the bottle's bounding cylinder."""
+    r = diameter / 2 + margin
+    H = height + margin
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    ring = np.column_stack([r * np.cos(a), r * np.sin(a)])
+    pts = np.vstack([np.column_stack([ring, np.full(n, z)]) for z in (0.0, H)])
+    T = np.asarray(T_base_bottle)
     return pts @ T[:3, :3].T + T[:3, 3]
 
 
-def tower_roi_mask(T_base_tower, T_base_cam, K, size_wh, n_layers: int = 12,
-                   margin: float = 0.01) -> np.ndarray:
-    """Boolean image mask of the tower's (inflated) bounding box silhouette."""
+def bottle_roi_mask(T_base_bottle, T_base_cam, K, size_wh, *, diameter: float = BODY_D,
+                    height: float = HEIGHT, margin: float = 0.01) -> np.ndarray:
+    """Boolean image mask of the bottle's (inflated) cylinder silhouette."""
     import cv2
-    uv = project(tower_box_corners(T_base_tower, n_layers, margin=margin), T_base_cam, K)
+    uv = project(bottle_outline_points(T_base_bottle, diameter, height, margin), T_base_cam, K)
     hull = cv2.convexHull(uv.astype(np.float32)).astype(np.int32)
     mask = np.zeros((size_wh[1], size_wh[0]), np.uint8)
     cv2.fillConvexPoly(mask, hull, 1)
     return mask.astype(bool)
 
 
-def tower_disturbance(depth_before, depth_after, roi=None, *, change_m: float = 0.004,
-                      frac_threshold: float = 0.01, ignore=None):
-    """Flag tower motion by differencing two registered depth images.
+def bottle_moved(depth_before, depth_after, roi=None, *, change_m: float = 0.004,
+                 frac_threshold: float = 0.05, ignore=None):
+    """Flag bottle motion (slid, tipped, knocked over) by differencing depth.
 
-    A camera-based stand-in for watching the neighbour blocks: pixels in the
-    tower ROI whose depth changed by more than ``change_m`` (both readings
-    valid) are counted; the tower is flagged as disturbed when their fraction
-    of valid ROI pixels exceeds ``frac_threshold``. ``ignore`` is an optional
-    mask (e.g. the arm/poker silhouette) excluded from the comparison.
+    Pixels in the bottle ROI whose depth changed by more than ``change_m``
+    (both readings valid) are counted; the bottle is flagged as moved when
+    their fraction of valid ROI pixels exceeds ``frac_threshold``. ``ignore``
+    is an optional mask (e.g. the arm silhouette from
+    ``HexSim.render_head_depth_masked``) excluded from the comparison: a hand
+    on the cap must not count as the bottle moving. The cap turning does not
+    trip it either: its 3 mm/turn rise is under ``change_m``.
 
-    Returns dict(disturbed, changed_frac, changed_px, valid_px, max_change_m,
+    Returns dict(moved, changed_frac, changed_px, valid_px, max_change_m,
     median_change_m, changed_mask).
     """
     a = np.asarray(depth_before, np.float32)
@@ -413,56 +440,15 @@ def tower_disturbance(depth_before, depth_after, roi=None, *, change_m: float = 
     changed = valid & (diff > change_m)
     nv = int(valid.sum())
     frac = float(changed.sum() / nv) if nv else 0.0
-    return dict(disturbed=bool(frac > frac_threshold), changed_frac=frac,
+    return dict(moved=bool(frac > frac_threshold), changed_frac=frac,
                 changed_px=int(changed.sum()), valid_px=nv,
                 max_change_m=float(diff[valid].max()) if nv else 0.0,
                 median_change_m=float(np.median(diff[changed])) if changed.any() else 0.0,
                 changed_mask=changed)
 
 
-def draw_detection(rgb, info, T_base_tower, T_base_cam, K, n_layers: int = 12):
-    """RGB overlay: refined marker corners, marker axes, estimated tower box."""
-    import cv2
-    img = np.ascontiguousarray(np.asarray(rgb).copy())
-    if info.get("corners_px") is not None:
-        c = np.asarray(info["corners_px"])
-        cv2.polylines(img, [c.astype(np.int32).reshape(-1, 1, 2)], True, (0, 255, 0), 1, cv2.LINE_AA)
-        for k, p in enumerate(c):
-            cv2.circle(img, tuple(int(round(v)) for v in p), 2, [(255, 0, 0), (0, 255, 0),
-                       (0, 0, 255), (255, 255, 0)][k], -1, cv2.LINE_AA)
-    if T_base_tower is not None:
-        Tm = np.asarray(info["T_base_marker"])
-        ax = np.array([[0, 0, 0], [0.04, 0, 0], [0, 0.04, 0], [0, 0, 0.04]])
-        uv = project(ax @ Tm[:3, :3].T + Tm[:3, 3], T_base_cam, K)
-        for k, col in zip(range(1, 4), [(255, 0, 0), (0, 255, 0), (0, 0, 255)]):
-            cv2.line(img, tuple(np.int32(uv[0])), tuple(np.int32(uv[k])), col, 1, cv2.LINE_AA)
-        box = project(tower_box_corners(T_base_tower, n_layers), T_base_cam, K)
-        for i, j in [(0, 1), (1, 3), (3, 2), (2, 0), (4, 5), (5, 7), (7, 6), (6, 4),
-                     (0, 4), (1, 5), (2, 6), (3, 7)]:
-            cv2.line(img, tuple(np.int32(box[i])), tuple(np.int32(box[j])), (0, 255, 255), 1,
-                     cv2.LINE_AA)
-    return img
-
-
-def load_intrinsics_from_calibration(path=CALIBRATION, calib_wh=(1920, 1080),
-                                     image_wh=(640, 360)) -> np.ndarray:
-    """K for the policy image, from the calibration json (hardware path)."""
-    K = np.asarray(json.loads(Path(path).read_text())["K"], float)
-    return scale_intrinsics(K, calib_wh, image_wh)
-
-
-def estimate_tower_height(depth, K, T_base_cam, T_base_tower, *, robot_mask=None,
-                          footprint: float = 0.075, nominal: float = 0.18):
-    """Height of the tower's top surface above the table, from a depth image.
-
-    Back-projects depth pixels, keeps points over the tower footprint (from
-    the marker-based tower pose) that lie in the top 25% of the nominal
-    height, and returns the median height of the uppermost cluster, with the
-    number of supporting pixels. Real Jenga towers are not 15.000 mm per
-    layer: the sim tower settles ~4 mm below nominal, and a real set varies
-    by tenths of a mm per block. Planning a 2.5 mm-wrong layer height pulled
-    the block up into the layer above and dragged it 13 mm.
-    """
+def _depth_points_in_frame(depth, K, T_base_cam, T_base_frame, robot_mask=None):
+    """Back-project valid depth pixels into an object frame (Nx3)."""
     d = np.asarray(depth, np.float64)
     h, w = d.shape
     u, v = np.meshgrid(np.arange(w), np.arange(h))
@@ -473,12 +459,66 @@ def estimate_tower_height(depth, K, T_base_cam, T_base_tower, *, robot_mask=None
     pix = np.stack([u[ok], v[ok], np.ones(ok.sum())], 0)
     Pc = (Kinv @ pix) * d[ok]
     Pb = (T_base_cam[:3, :3] @ Pc).T + T_base_cam[:3, 3]
-    Tt = np.linalg.inv(T_base_tower)
-    Pt = Pb @ Tt[:3, :3].T + Tt[:3, 3]
-    half = footprint / 2 - 0.004                      # stay off the edges
-    sel = (np.abs(Pt[:, 0]) < half) & (np.abs(Pt[:, 1]) < half) & (Pt[:, 2] > 0.75 * nominal)
+    Ti = np.linalg.inv(T_base_frame)
+    return Pb @ Ti[:3, :3].T + Ti[:3, 3]
+
+
+def estimate_cap_height(depth, K, T_base_cam, T_base_bottle, *, robot_mask=None,
+                        radius: float = CAP_D / 2 - 0.006, nominal: float = HEIGHT,
+                        min_px: int = 10):
+    """Height of the cap's top face above the table, from a depth image.
+
+    Back-projects depth pixels into the (marker-based) bottle frame, keeps
+    points within ``radius`` of the bottle axis and above 70% of the nominal
+    height (that excludes the table and the bottle's shoulder, and the 6 mm
+    inset from the cap edge tolerates a few mm of marker xy error), and
+    returns the median height of the uppermost cluster with the number of
+    supporting pixels, or ``(None, n)`` with fewer than ``min_px``.
+
+    Why: real bottles of "the same" size differ by several mm in height, and
+    a top-down cap grasp planned at the nominal height would close the pads
+    on air or press the gripper into the cap. The nominal is
+    ``bottle.HEIGHT``; in sim the cap top sits at CAP_CENTRE_Z + CAP_H/2.
+    """
+    Pt = _depth_points_in_frame(depth, K, T_base_cam, T_base_bottle, robot_mask)
+    r = np.hypot(Pt[:, 0], Pt[:, 1])
+    sel = (r < radius) & (Pt[:, 2] > 0.7 * nominal) & (Pt[:, 2] < 1.5 * nominal)
     z = Pt[sel, 2]
-    if z.size < 20:
+    if z.size < min_px:
         return None, int(z.size)
-    top = z[z > np.percentile(z, 60) - 0.003]         # the top face, not the faces below it
+    top = z[z > np.percentile(z, 75) - 0.003]          # the top face, not the cap's side
     return float(np.median(top)), int(top.size)
+
+
+def draw_detection(rgb, info, T_base_bottle, T_base_cam, K, height: float = HEIGHT):
+    """RGB overlay: refined marker corners, marker axes, estimated bottle cylinder."""
+    import cv2
+    img = np.ascontiguousarray(np.asarray(rgb).copy())
+    if info.get("corners_px") is not None:
+        c = np.asarray(info["corners_px"])
+        cv2.polylines(img, [c.astype(np.int32).reshape(-1, 1, 2)], True, (0, 255, 0), 1, cv2.LINE_AA)
+        for k, p in enumerate(c):
+            cv2.circle(img, tuple(int(round(v)) for v in p), 2, [(255, 0, 0), (0, 255, 0),
+                       (0, 0, 255), (255, 255, 0)][k], -1, cv2.LINE_AA)
+    if T_base_bottle is not None:
+        Tm = np.asarray(info["T_base_marker"])
+        ax = np.array([[0, 0, 0], [0.04, 0, 0], [0, 0.04, 0], [0, 0, 0.04]])
+        uv = project(ax @ Tm[:3, :3].T + Tm[:3, 3], T_base_cam, K)
+        for k, col in zip(range(1, 4), [(255, 0, 0), (0, 255, 0), (0, 0, 255)]):
+            cv2.line(img, tuple(np.int32(uv[0])), tuple(np.int32(uv[k])), col, 1, cv2.LINE_AA)
+        n = 24
+        pts = project(bottle_outline_points(T_base_bottle, height=height, n=n), T_base_cam, K)
+        for ring in (pts[:n], pts[n:]):
+            cv2.polylines(img, [ring.astype(np.int32).reshape(-1, 1, 2)], True, (0, 255, 255), 1,
+                          cv2.LINE_AA)
+        for k in (0, n // 4, n // 2, 3 * n // 4):
+            cv2.line(img, tuple(np.int32(pts[k])), tuple(np.int32(pts[n + k])), (0, 255, 255), 1,
+                     cv2.LINE_AA)
+    return img
+
+
+def load_intrinsics_from_calibration(path=CALIBRATION, calib_wh=(1920, 1080),
+                                     image_wh=(640, 360)) -> np.ndarray:
+    """K for the policy image, from the calibration json (hardware path)."""
+    K = np.asarray(json.loads(Path(path).read_text())["K"], float)
+    return scale_intrinsics(K, calib_wh, image_wh)

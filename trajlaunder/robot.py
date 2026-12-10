@@ -66,7 +66,7 @@ UR5_LINKS = (
 # gripper's own frame) uses *z* as the approach direction. We therefore use a
 # ``tool0``-style frame -- z out of the flange, obtained by rolling -90 deg
 # about x -- and extend it by a 12 cm pusher finger. The length is deliberate:
-# it keeps the wrist housing clear of the tower while the tip works a block.
+# it keeps the wrist housing clear of the bottle while the fingers work the cap.
 PUSHER_LEN = 0.12
 # 4.5 mm radius leaves 3 mm of clearance to the layers above and below a
 # 15 mm block. At 6 mm the margin was 1.5 mm, less than the servo's tracking
@@ -100,7 +100,7 @@ class Robot:
     # The environment the arm must keep clear of: a floor plane and a list of
     # axis-aligned boxes ``(lo, hi)``. Without these the solver will happily
     # return branches that fold the forearm through the floor or swing the
-    # elbow through the tower -- which it did, until this was added.
+    # elbow through the bottle -- which it did, until this was added.
     floor_z: float = 0.0
     obstacles: list = field(default_factory=list)
 
@@ -293,7 +293,7 @@ class Robot:
 
         Endpoints and midpoint of every joint-to-joint segment, plus the wrist
         segment out to the flange. The pusher finger is deliberately excluded:
-        its tip is *supposed* to enter the tower.
+        its tip is *supposed* to touch the object.
         """
         frames, _ = self.fk_all(q)
         origins = [f[:3, 3] for f in frames]

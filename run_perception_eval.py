@@ -1,16 +1,18 @@
-"""Monte Carlo evaluation of head-camera tower localisation (trajlaunder.perception).
+"""Monte Carlo evaluation of head-camera bottle localisation (trajlaunder.perception).
 
-One HexSim build; each sample re-poses the tower blocks, the marker plate and
-the table (exactly as HexSim would have built them for that WorldParams) and
-renders the head camera through the deploy repo's own renderer. Images are
-corrupted like a ZED frame (sensor noise, slight blur, brightness/contrast).
+One HexSim build (bottle welded to the table); each sample re-poses the bottle
+(with its cap), the marker plate and the table exactly as HexSim would have
+built them for that WorldParams, and renders the head camera through the
+deploy repo's own renderer. Images are corrupted like a ZED frame (sensor
+noise, slight blur, brightness/contrast).
 
-Reports, per marker placement candidate, position error (mm) and yaw error
-(deg): mean / p95 / max, and detection failure rate; then the sensitivity to
+Reports, per marker placement candidate, bottle position error (mm) and yaw
+error (deg): mean / p95 / max, and detection failure rate; the sensitivity to
 camera-extrinsic errors (synthetic +/-1 deg, +/-5 mm, and the real
-CAD-vs-calibration-json discrepancy).
+CAD-vs-calibration-json discrepancy); and the cap-height-from-depth error at
+the marker-estimated pose.
 
-    OMP_NUM_THREADS=1 external/hexfellow-deploy-106/.venv/bin/python run_perception_eval.py [N]
+    OMP_NUM_THREADS=1 PYTHONPATH=. external/hexfellow-deploy-106/.venv/bin/python run_perception_eval.py [N]
 """
 
 from __future__ import annotations
@@ -25,17 +27,19 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 
+from trajlaunder import bottle as bt  # noqa: E402
 from trajlaunder import perception as P  # noqa: E402
-from trajlaunder.hexsim import HexSim, WorldParams  # noqa: E402
+from trajlaunder.hexsim import PREFIX, HexSim, WorldParams  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "results" / "perception"
 CANDIDATES = {
-    "left_side (0.00,+0.11)": (0.0, 0.11),
-    "right_side (0.00,-0.11)": (0.0, -0.11),
-    "left_back (+0.03,+0.11)": (0.03, 0.11),
-    "old_default (-0.11,+0.13)": (-0.11, 0.13),
+    "back_left (+0.06,+0.09)": (0.06, 0.09),
+    "back_left_far (+0.10,+0.08)": (0.10, 0.08),
+    "left (0.00,+0.11)": (0.0, 0.11),
+    "back (+0.11,0.00)": (0.11, 0.0),
 }
-RECOMMENDED = "left_side (0.00,+0.11)"
+RECOMMENDED = "back_left (+0.06,+0.09)"
+X_RANGE, Y_RANGE, YAW_DEG = (0.36, 0.46), (-0.12, -0.02), (-10, 10)
 
 
 # ----------------------------------------------------------------------
@@ -44,40 +48,31 @@ RECOMMENDED = "left_side (0.00,+0.11)"
 
 class Reposer:
     def __init__(self, sim: HexSim):
+        assert sim.world.bottle_fixed, "re-posing moves the bottle body; use a fixed bottle"
         self.sim = sim
-        m, d = sim.model, sim.data
+        m = sim.model
         w = sim.world
-        self.T0 = P.make_T(P.rot_z(w.tower_yaw), [*w.tower_xy, w.table_top_z])
-        self.blocks = {}
-        for n in sim.block_names:
-            T = sim.block_pose(n)
-            j = m.joint("entity_tower_" + n + "_free")
-            self.blocks[n] = (int(j.qposadr[0]), int(j.dofadr[0]),
-                              np.linalg.inv(self.T0) @ T)
-        self.marker_bid = m.body("entity_tower_marker").id
+        self.bottle_bid = m.body(PREFIX + "body").id
+        self.marker_bid = m.body(PREFIX + "marker").id
         self.table_bid = m.body("entity_table_body").id
-        self.table_dx = float(m.body_pos[self.table_bid][0] - w.tower_xy[0])
+        self.table_dx = float(m.body_pos[self.table_bid][0] - w.bottle_xy[0])
 
     def place(self, x, y, yaw, offset):
         sim = self.sim
         m, d, mj = sim.model, sim.data, sim.plant.mj
         z = sim.world.table_top_z
         T1 = P.make_T(P.rot_z(yaw), [x, y, z])
-        q = np.empty(4)
-        for qa, da, Trel in self.blocks.values():
-            T = T1 @ Trel
-            mj.mju_mat2Quat(q, T[:3, :3].flatten())
-            d.qpos[qa:qa + 3] = T[:3, 3]
-            d.qpos[qa + 3:qa + 7] = q
-            d.qvel[da:da + 6] = 0
+        quat = [np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)]
+        m.body_pos[self.bottle_bid] = [x, y, z]
+        m.body_quat[self.bottle_bid] = quat
         mp = T1 @ np.array([offset[0], offset[1], 0.0, 1.0])
         m.body_pos[self.marker_bid] = [mp[0], mp[1], z + 0.0005]
-        m.body_quat[self.marker_bid] = [np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)]
+        m.body_quat[self.marker_bid] = quat
         m.body_pos[self.table_bid][0] = x + self.table_dx
         mj.mj_forward(m, d)
         # Ground truth in the robot base frame (the base creeps slightly on
         # its planar joints in sim; arms are controlled in the base frame).
-        return np.linalg.inv(P.body_pose(m, d, "mobile_base")) @ T1
+        return sim.bottle_pose()
 
 
 # ----------------------------------------------------------------------
@@ -159,15 +154,16 @@ def main(n=60, seed=0):
         res_noz = dict(pos=[], yaw=[])
         cal = {k: dict(pos=[], yaw=[], dx=[], dy=[]) for k in cal_cases}
         conf, failures, reproj, side = [], [], [], []
+        cap_err, cap_miss = [], 0
         fig_done = False
         t1 = time.time()
         for i in range(n):
-            x, y = rng.uniform(0.40, 0.55), rng.uniform(-0.05, 0.05)
-            yaw = np.radians(rng.uniform(-10, 10))
+            x, y = rng.uniform(*X_RANGE), rng.uniform(*Y_RANGE)
+            yaw = np.radians(rng.uniform(*YAW_DEG))
             for name, off in CANDIDATES.items():
                 T_gt = rep.place(x, y, yaw, off)
                 img, cor = corrupt(sim.render_head(), rng)
-                T, info = P.estimate_tower_pose(img, K, T_cad, marker_offset=off,
+                T, info = P.estimate_bottle_pose(img, K, T_cad, marker_offset=off,
                                                 marker_size=world.marker_size,
                                                 marker_id=world.marker_id,
                                                 table_z=world.table_top_z)
@@ -183,17 +179,25 @@ def main(n=60, seed=0):
                 conf.append(info["confidence"])
                 reproj.append(info["reproj_err_px"])
                 side.append(info["marker_side_px"])
-                Tp, _ = P.estimate_tower_pose(img, K, T_cad, marker_offset=off,
+                Tp, _ = P.estimate_bottle_pose(img, K, T_cad, marker_offset=off,
                                               marker_size=world.marker_size, table_z=world.table_top_z,
                                               method="pnp")
                 ep = errors(Tp, T_gt)
                 res_pnp["pos"].append(ep[0]); res_pnp["yaw"].append(ep[1])
-                Tz, _ = P.estimate_tower_pose(img, K, T_cad, marker_offset=off,
+                Tz, _ = P.estimate_bottle_pose(img, K, T_cad, marker_offset=off,
                                               marker_size=world.marker_size, table_z=None)
                 ez = errors(Tz, T_gt)
                 res_noz["pos"].append(ez[0]); res_noz["yaw"].append(ez[1])
+                # Cap height from (noise-free) depth at the ESTIMATED pose.
+                depth, robot = sim.render_head_depth_masked()
+                h, _ = P.estimate_cap_height(depth, K, T_cad, T, robot_mask=robot)
+                h_gt = sim.cap_pose()[2, 3] + bt.CAP_H / 2 - world.table_top_z
+                if h is None:
+                    cap_miss += 1
+                else:
+                    cap_err.append((h - h_gt) * 1000)
                 for k, Tc in cal_cases.items():
-                    Tk, _ = P.estimate_tower_pose(img, K, Tc, marker_offset=off,
+                    Tk, _ = P.estimate_bottle_pose(img, K, Tc, marker_offset=off,
                                                   marker_size=world.marker_size,
                                                   table_z=world.table_top_z)
                     ek = errors(Tk, T_gt)
@@ -201,7 +205,7 @@ def main(n=60, seed=0):
                     cal[k]["dx"].append(float(Tk[0, 3] - T_gt[0, 3]) * 1000)
                     cal[k]["dy"].append(float(Tk[1, 3] - T_gt[1, 3]) * 1000)
                 if not fig_done:
-                    over = P.draw_detection(img, info, T, T_cad, K, world.n_layers)
+                    over = P.draw_detection(img, info, T, T_cad, K)
                     big = cv2.resize(over, (wh[0] * 2, wh[1] * 2), interpolation=cv2.INTER_NEAREST)
                     c = np.asarray(info["corners_px"]).mean(0)
                     x0 = int(np.clip(c[0] - 30, 0, wh[0] - 60)); y0 = int(np.clip(c[1] - 30, 0, wh[1] - 60))
@@ -220,7 +224,9 @@ def main(n=60, seed=0):
 
     out = dict(
         n_samples=n, seed=seed,
-        sampling=dict(x=[0.40, 0.55], y=[-0.05, 0.05], yaw_deg=[-10, 10],
+        world=dict(table_top_z=world.table_top_z, lift_m=world.lift_m,
+                   nominal_bottle_xy=list(world.bottle_xy), marker_size=world.marker_size),
+        sampling=dict(x=list(X_RANGE), y=list(Y_RANGE), yaw_deg=list(YAW_DEG),
                       noise_sigma=[3, 6], blur_sigma_px=[0.3, 0.8], contrast=[0.85, 1.15],
                       brightness=[-20, 20]),
         camera_pose_check=cam_check,
@@ -238,11 +244,16 @@ def main(n=60, seed=0):
         recommended_quality=dict(confidence_mean=float(np.mean(conf)) if conf else None,
                                  reproj_px_mean=float(np.mean(reproj)) if reproj else None,
                                  marker_side_px_mean=float(np.mean(side)) if side else None),
+        cap_height_from_depth=dict(
+            n=len(cap_err) + cap_miss, misses=cap_miss,
+            err_mm=dict(mean=float(np.mean(cap_err)), abs_p95=float(np.percentile(np.abs(cap_err), 95)),
+                        abs_max=float(np.max(np.abs(cap_err)))) if cap_err else None),
         failures=failures,
     )
     (OUT / "eval.json").write_text(json.dumps(out, indent=2))
     print(json.dumps({k: out[k] for k in ("placements", "recommended_method_comparison",
-                                          "calibration_sensitivity", "recommended_quality")},
+                                          "calibration_sensitivity", "recommended_quality",
+                                          "cap_height_from_depth")},
                      indent=1))
     return out
 

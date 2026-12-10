@@ -9,7 +9,9 @@ Pipeline stages, in order:
     2. repair    -- despike, SE(3) smooth, gap-fill, retime       (repair.py)
     3. retarget  -- workspace fit, IK feasibility, relaxation     (retarget.py)
     4. emit      -- ACCEPT / REPAIRED / REJECT + manifest         (pipeline.py)
-    5. validate  -- MuJoCo replay, then hardware                  (simulate.py)
+    5. validate  -- Hexfellow sim through the deploy stack      (hexsim.py, bottle_task.py)
+
+The task is unscrewing a water-bottle cap on the Hexfellow Maver X4.
 """
 
 __version__ = "0.2.0"

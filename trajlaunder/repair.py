@@ -335,8 +335,12 @@ def retime_path(points: np.ndarray, v_max, a_max) -> np.ndarray:
 
 
 def retime_episode(ep: Episode, v_max: float, a_max: float,
-                   rate: float = 60.0, only_if_faster: bool = True) -> Episode:
+                   rate: float = 60.0, only_if_faster: bool = True,
+                   w_max: float = 1.5) -> Episode:
     """Retime a Cartesian episode against TCP speed/accel limits.
+
+    ``w_max`` bounds the angular speed (rad/s); 1.5 stays under the 3 rad/s
+    gate with margin.
 
     Takes the slower of the demonstrator's own schedule and the time-optimal
     one at each point -- so a demo that was already within limits keeps its
@@ -353,7 +357,15 @@ def retime_episode(ep: Episode, v_max: float, a_max: float,
     # Segment-wise: keep whichever schedule is slower on each step.
     d_orig = np.diff(t_orig)
     d_opt = np.diff(t_opt)
-    d_new = np.maximum(d_orig, d_opt) if only_if_faster else d_opt
+    # Rotation is limited separately, as a per-step floor on duration. A cap
+    # twist is almost all wrist rotation and barely any translation, so a
+    # position-only retime let 4.5x-compressed twists through at 5.7 rad/s.
+    # (Folding rotation into the position path's arc length mixed metres and
+    # radians and shifted the resampled path of real recordings.)
+    dtheta = np.array([se3.geodesic_angle(ep.poses[i][:3, :3], ep.poses[i + 1][:3, :3])
+                       for i in range(n - 1)])
+    d_new = np.maximum(np.maximum(d_orig, d_opt) if only_if_faster else d_opt,
+                       dtheta / max(w_max, 1e-9))
     d_new = np.maximum(d_new, 1e-4)
     t_new = np.concatenate([[0.0], np.cumsum(d_new)])
 
@@ -376,7 +388,7 @@ def repair(ep: Episode, th: Thresholds | None = None,
     """Apply the full repair sequence; may return several sub-episodes.
 
     ``v_max``/``a_max`` default to conservative TCP limits for contact-rich
-    work near a tower -- deliberately well under the arm's capability, the same
+    work near a bottle -- deliberately well under the arm's capability, the same
     0.5x derating the plan prescribes for first hardware runs.
     """
     th = th or Thresholds()

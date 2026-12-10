@@ -14,11 +14,11 @@ import pytest
 
 from trajlaunder import gates, pipeline, repair, retarget, synth
 from trajlaunder.robot import Robot
-from trajlaunder.tower import Tower
+from trajlaunder.bottle import Bottle
 
 N_SEEDS = 8
-TOWER = Tower()
-TARGETS = [b for b in TOWER.blocks() if 2 <= b.layer < 9]
+BOTTLE = Bottle(base_xy=(0.55, 0.0), base_z=0.10)
+OFFSETS = [(0.0, 0.0), (0.03, 0.05), (-0.03, -0.05), (0.02, -0.04), (-0.02, 0.04)]
 
 EXPECTED = {**{k: gates.REPAIR for k in synth.REPAIRABLE},
             **{k: gates.FATAL for k in synth.FATAL}}
@@ -27,8 +27,9 @@ EXPECTED["out_of_reach"] = gates.PASS
 
 
 def _demo(s):
-    b = TARGETS[s % len(TARGETS)]
-    return synth.make_clean_demo(b, TOWER, rng=np.random.default_rng(1000 + s))
+    dx, dy = OFFSETS[s % len(OFFSETS)]
+    b = Bottle(base_xy=(BOTTLE.base_xy[0] + dx, BOTTLE.base_xy[1] + dy), base_z=BOTTLE.base_z)
+    return synth.make_clean_demo(b, rng=np.random.default_rng(1000 + s))
 
 
 def test_clean_demos_pass_every_gate():
@@ -82,18 +83,18 @@ def test_rts_smoother_is_zero_lag():
 
 
 def test_out_of_reach_is_recovered_by_task_anchoring():
-    robot = Robot(obstacles=TOWER.obstacles())
+    robot = Robot(obstacles=BOTTLE.obstacles())
     ep = synth.inject_out_of_reach(_demo(3), np.random.default_rng(0))
-    out = pipeline.process(ep, robot, T_task_now=TOWER.frame())
+    out = pipeline.process(ep, robot, T_task_now=BOTTLE.frame())
     assert out.bucket == pipeline.REPAIRED
     assert any(r["action"] == "anchor_to_task" for r in out.repairs)
 
 
 def test_fatal_faults_are_rejected_with_reason_codes():
-    robot = Robot(obstacles=TOWER.obstacles())
+    robot = Robot(obstacles=BOTTLE.obstacles())
     for kind in sorted(synth.FATAL - {"long_dropout"}):
         ep = synth.INJECTORS[kind](_demo(2), np.random.default_rng(5))
-        out = pipeline.process(ep, robot, T_task_now=TOWER.frame(),
+        out = pipeline.process(ep, robot, T_task_now=BOTTLE.frame(),
                                do_retarget=False)
         assert out.bucket == pipeline.REJECT, kind
         assert out.reasons, kind
@@ -101,10 +102,10 @@ def test_fatal_faults_are_rejected_with_reason_codes():
 
 def test_long_gap_is_salvaged_by_splitting():
     """Fatal to the episode as one piece, not to its contents."""
-    robot = Robot(obstacles=TOWER.obstacles())
+    robot = Robot(obstacles=BOTTLE.obstacles())
     ep = synth.INJECTORS["long_dropout"](_demo(2), np.random.default_rng(5))
     assert gates.evaluate(ep).verdict == gates.FATAL
-    out = pipeline.process(ep, robot, T_task_now=TOWER.frame())
+    out = pipeline.process(ep, robot, T_task_now=BOTTLE.frame())
     assert out.bucket == pipeline.REPAIRED
     assert len(out.cleaned) >= 2
     assert all(gates.evaluate(p).verdict == gates.PASS for p in out.cleaned)
@@ -112,9 +113,9 @@ def test_long_gap_is_salvaged_by_splitting():
 
 
 def test_retargeted_trajectory_is_feasible_and_continuous():
-    robot = Robot(obstacles=TOWER.obstacles())
+    robot = Robot(obstacles=BOTTLE.obstacles())
     ep = repair.repair(_demo(4))[0]
-    rt = retarget.retarget(ep, robot, T_task_now=TOWER.frame())
+    rt = retarget.retarget(ep, robot, T_task_now=BOTTLE.frame())
     assert rt.ok
     assert rt.metrics["feasible_frac"] == 1.0
     assert rt.metrics["max_dq_step"] < retarget.RetargetConfig().max_dq_step

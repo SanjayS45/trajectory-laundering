@@ -5,7 +5,7 @@ Two ways to place a demonstration in the robot's workspace:
 * **Task-frame re-anchoring** (preferred). A UMI demo records the pose of the
   object it was performed against. We re-express the hand trajectory relative
   to that object, then map it onto wherever the object is *now*. This is the
-  right answer for Jenga: the trajectory must hit the real tower, not whatever
+  right answer for a cap: the trajectory must hit the real bottle, not whatever
   spot happens to be most reachable.
 
 * **Reachability search** (fallback). For corpus data with no object pose,

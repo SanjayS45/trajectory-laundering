@@ -32,29 +32,30 @@ import pandas as pd
 
 from trajlaunder import pipeline, synth
 from trajlaunder.robot import Robot
-from trajlaunder.tower import Tower
+from trajlaunder.bottle import Bottle
 
 OUT = "results"
 
 
 def episode_source(n, seed):
-    """Stand-in for a GenRobot shard: realistic fault mix, ~35% clean."""
-    yield from synth.make_corpus(n_episodes=n, seed=seed, clean_fraction=0.35)
+    """Synthetic cap-unscrew demos: realistic fault mix, ~35% clean."""
+    yield from synth.make_corpus(n_episodes=n, bottle=Bottle(base_xy=(0.55, 0.0), base_z=0.10),
+                                 seed=seed, clean_fraction=0.35)
 
 
 _ROBOT = None
-_TOWER = None
+_BOTTLE = None
 
 
 def _init():
-    global _ROBOT, _TOWER
-    _TOWER = Tower()
-    _ROBOT = Robot(obstacles=_TOWER.obstacles())
+    global _ROBOT, _BOTTLE
+    _BOTTLE = Bottle(base_xy=(0.55, 0.0), base_z=0.10)
+    _ROBOT = Robot(obstacles=_BOTTLE.obstacles())
 
 
 def _process(ep):
     t0 = time.time()
-    out = pipeline.process(ep, _ROBOT, T_task_now=_TOWER.frame())
+    out = pipeline.process(ep, _ROBOT, T_task_now=_BOTTLE.frame())
     row = out.manifest_row()
     row["true_faults"] = ";".join(f["kind"] for f in ep.meta.get("faults", []))
     row["seconds"] = time.time() - t0

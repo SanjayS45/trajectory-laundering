@@ -1,0 +1,77 @@
+{
+ "mode": "kinematic",
+ "has_bottle_scene": false,
+ "n_runs": 4,
+ "n_success": 0,
+ "n_released": 0,
+ "n_completed": 4,
+ "bottle_pose_sources": [
+  "ground_truth (kinematic rehearsal: no camera)"
+ ],
+ "runs": [
+  {
+   "name": "nominal",
+   "error": null,
+   "success": false,
+   "cap_released": null,
+   "cap_turn_deg": null,
+   "cap_above_seat_mm": null,
+   "strokes": 6,
+   "released_after_stroke": null,
+   "stage": "done",
+   "abort_reason": "",
+   "max_tilt_deg": 0.0,
+   "bottle_tilt_deg": null,
+   "bottle_pose_source": "ground_truth (kinematic rehearsal: no camera)",
+   "wall_s": 12.1
+  },
+  {
+   "name": "rand_00",
+   "error": null,
+   "success": false,
+   "cap_released": null,
+   "cap_turn_deg": null,
+   "cap_above_seat_mm": null,
+   "strokes": 6,
+   "released_after_stroke": null,
+   "stage": "done",
+   "abort_reason": "",
+   "max_tilt_deg": 0.0,
+   "bottle_tilt_deg": null,
+   "bottle_pose_source": "ground_truth (kinematic rehearsal: no camera)",
+   "wall_s": 11.5
+  },
+  {
+   "name": "rand_01",
+   "error": null,
+   "success": false,
+   "cap_released": null,
+   "cap_turn_deg": null,
+   "cap_above_seat_mm": null,
+   "strokes": 6,
+   "released_after_stroke": null,
+   "stage": "done",
+   "abort_reason": "",
+   "max_tilt_deg": 0.0,
+   "bottle_tilt_deg": null,
+   "bottle_pose_source": "ground_truth (kinematic rehearsal: no camera)",
+   "wall_s": 11.9
+  },
+  {
+   "name": "rand_02",
+   "error": null,
+   "success": false,
+   "cap_released": null,
+   "cap_turn_deg": null,
+   "cap_above_seat_mm": null,
+   "strokes": 6,
+   "released_after_stroke": null,
+   "stage": "done",
+   "abort_reason": "",
+   "max_tilt_deg": 0.0,
+   "bottle_tilt_deg": null,
+   "bottle_pose_source": "ground_truth (kinematic rehearsal: no camera)",
+   "wall_s": 11.8
+  }
+ ]
+}
