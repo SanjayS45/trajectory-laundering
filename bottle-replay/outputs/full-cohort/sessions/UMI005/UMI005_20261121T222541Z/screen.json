@@ -1,0 +1,24 @@
+{
+  "session": "UMI005_20261121T222541Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T222541Z/20261121T222541Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T222541Z/20261121T222611Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T222541Z/20261121T222641Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992950585629",
+    "1795992950622233",
+    "1795992950660888"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 75.327155577,
+  "kept": 13058,
+  "interpolated": 0,
+  "withheld_for_review": 502,
+  "review_events": 3,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up both of them. Twist cap open. Check the cap down.",
+  "task_evidence": "extended_audio"
+}

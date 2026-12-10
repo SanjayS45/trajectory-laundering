@@ -1,0 +1,37 @@
+{
+  "source_objects": 3139,
+  "recordings": 1051,
+  "source_samples": {
+    "kept": 13637985,
+    "withheld_for_review": 397193,
+    "interpolated": 32
+  },
+  "source_decisions": {
+    "full_position_candidate": 424,
+    "partial_position_candidate": 604,
+    "missing_sensor_join": 13,
+    "source_error": 2,
+    "no_paired_motion": 8
+  },
+  "clip_decisions": {
+    "has_kinematic_clip": 998,
+    "exclude_no_paired_motion": 9,
+    "review": 44
+  },
+  "recovered_windows": {
+    "joined_window": 14,
+    "no_paired_source": 1
+  },
+  "recordings_with_verified_span_at_least_half_second": 937,
+  "recordings_with_verified_span_at_least_one_second": 318,
+  "full_path_checks": {
+    "passed": 417,
+    "blocked": 634
+  },
+  "reference_ik": {
+    "needs_revision": 414,
+    "untested": 634,
+    "passed": 3
+  },
+  "candidate_intervals": 8512
+}

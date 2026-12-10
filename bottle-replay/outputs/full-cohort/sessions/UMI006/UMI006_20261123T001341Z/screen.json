@@ -1,0 +1,42 @@
+{
+  "session": "UMI006_20261123T001341Z",
+  "chunks": 12,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T001341Z/20261123T001341Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T001341Z/20261123T001411Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T001341Z/20261123T001441Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T001341Z/20261123T001511Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T001341Z/20261123T001541Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T001341Z/20261123T001611Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T001341Z/20261123T001641Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T001341Z/20261123T001711Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T001341Z/20261123T001741Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T001341Z/20261123T001811Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T001341Z/20261123T001841Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T001341Z/20261123T001911Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992991121766",
+    "1795992991159743",
+    "1795992991176180",
+    "1795992991205734",
+    "1795992991237849",
+    "1795992991255453",
+    "1795992991283633",
+    "1795992991326931",
+    "1795992991337133",
+    "1795992991369045",
+    "1795992991408870",
+    "1795992991415400"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 345.289227574,
+  "kept": 61710,
+  "interpolated": 0,
+  "withheld_for_review": 416,
+  "review_events": 7,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "You know, I just got this stuff. Yeah, yeah, yeah. Yeah, yeah. You get this stuff? What's that? That's great. Very good. I'm not sure. I'm not sure. I'm not sure. I'm not sure. I'm not sure. I'm not sure. I'm not sure. I'm trying to have like my foot on the floor, or something. I'm just figuring out that that's what I just like, the swing is disabled all over the plane. Okay. One of those like this. I just get a friend here, you know, here's what I do. It's all the money you're starting to make. Well, it's all the money that I'm going to make. This is what I do. Oh, I do. Yeah, it really feels like concept. Pretty good that. Thank you for watching. We'll go get some coffee, and we'll go... I, I, I'm worried about... I don't know how to make some shit. I... I'm... or... I'm a Big Soul. I'm a Big Soul. I guess... you know? I'm like, I'm a big star. I'm a Big Soul. Okay. So those guys just chill on your... You know? You know? I don't like... You know? I... You know? I just... I don't like... I don't... I'm not a bloke. I'm a bloke. So, this is what I'm doing. I'm not talking about you. I'm not talking about you. Is this whole? Yeah. It's kind of weird. It's beautiful. Yeah. Yeah. It's a secret. But basically, this is so common. It's like what you're talking about. It's like what you're talking about. I have to take a hold of that. I don't know if it's nice. So I don't think it's nice. Just a light. This is getting really hard to handle. Yeah, it's just this. It's like this. But the music is really good, you know. Yeah, yeah.   Done.",
+  "task_evidence": "extended_audio"
+}

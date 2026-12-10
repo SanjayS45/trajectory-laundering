@@ -1,0 +1,26 @@
+{
+  "peak_degrees_before_carry": 250.4856888752933,
+  "peak_degrees_during_task": 250.4856888752933,
+  "release_s": null,
+  "held_clear_samples": 0,
+  "carry_samples": 30,
+  "held_clear_s": [],
+  "both_pad_samples_before_carry": 0,
+  "pre_carry_samples": 84,
+  "at_24_66": {
+    "source_time_s": 24.67383,
+    "row": [
+      24.67383,
+      -10.813634073359037,
+      0.0013996440213279507,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      213.9424407018494,
+      1.777
+    ]
+  },
+  "max_axial_while_held_clear_mm": null,
+  "max_lateral_while_held_clear_mm": null
+}

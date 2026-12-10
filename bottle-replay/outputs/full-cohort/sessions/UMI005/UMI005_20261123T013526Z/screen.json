@@ -1,0 +1,40 @@
+{
+  "session": "UMI005_20261123T013526Z",
+  "chunks": 11,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T013526Z/20261123T013526Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T013526Z/20261123T013556Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T013526Z/20261123T013626Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T013526Z/20261123T013656Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T013526Z/20261123T013726Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T013526Z/20261123T013756Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T013526Z/20261123T013826Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T013526Z/20261123T013856Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T013526Z/20261123T013926Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T013526Z/20261123T013956Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261123T013526Z/20261123T014026Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992975161451",
+    "1795992975243607",
+    "1795992975333409",
+    "1795992975416564",
+    "1795992975503238",
+    "1795992975520013",
+    "1795992975547937",
+    "1795992975558033",
+    "1795992975595541",
+    "1795992975622935",
+    "1795992975649111"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 304.9983983,
+  "kept": 54846,
+  "interpolated": 0,
+  "withheld_for_review": 2,
+  "review_events": 2,
+  "timeline_exported": true,
+  "task_hint": "other_task_candidate",
+  "narration": "Do we get money for the computer for Isaacson? Does that cost money?  Is that okay? I think that's okay. Okay. All right. What? What are you doing? Why? What are you doing? Why? What? What? Why? Why? Why? Why? Why? Why? Why? Why? Why? Why? Why? I'm really good at the paper. I could trust her. I could do this. You have to really level up. Yeah, I got it. I can't distinguish who's the robot and who's the human informer. I think we are one now.",
+  "task_evidence": "extended_audio"
+}

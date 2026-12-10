@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261122T024521Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T024521Z/20261122T024521Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T024521Z/20261122T024551Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992963967203",
+    "1795992968991602"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 45.088309596,
+  "kept": 8097,
+  "interpolated": 0,
+  "withheld_for_review": 21,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up bottle",
+  "task_evidence": "opening_audio"
+}

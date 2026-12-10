@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261121T210702Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T210702Z/20261121T210702Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T210702Z/20261121T210732Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992953686343",
+    "1795992948702468"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 57.222048096,
+  "kept": 8882,
+  "interpolated": 0,
+  "withheld_for_review": 1420,
+  "review_events": 8,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up the button. Twist cap off.",
+  "task_evidence": "opening_audio"
+}

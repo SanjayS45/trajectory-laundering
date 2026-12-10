@@ -1,0 +1,9 @@
+hand,first_sample_s,last_sample_s,samples,filter_action
+left,0.000000000,9.876092182,889,kept
+right,0.000000000,3.454109615,312,kept
+right,3.465129460,3.465129460,1,withheld_for_review
+right,3.476308419,3.476308419,1,kept
+right,3.487468993,3.487468993,1,withheld_for_review
+right,3.498271859,3.498271859,1,kept
+right,3.509200766,3.509200766,1,withheld_for_review
+right,3.520195090,9.876092182,572,kept

@@ -1,0 +1,138 @@
+{
+  "source_recording": "UMI006_20261121T191133Z",
+  "source_duration_s": 71.02224796,
+  "replay_duration_s": 71.39242099161768,
+  "original_speed_exceeded_intervals": 0,
+  "original_acceleration_exceeded_frames": 8,
+  "frames": 1777,
+  "tag_source": "simulated_head_camera",
+  "purpose": "bottle_contact",
+  "physics_step_s": 0.0005,
+  "encoder_missing_rows": {
+    "left": 1,
+    "right": 1
+  },
+  "ik_p95_mm": [
+    0.707334439234252,
+    0.6625182008443259
+  ],
+  "ik_max_mm": [
+    0.7986927885416095,
+    0.7990277865975525
+  ],
+  "ik_max_angle_deg": [
+    0.34306519155929155,
+    0.3428766392857355
+  ],
+  "ik_outside_tolerance_frames": 0,
+  "out_of_range_control_frames": 0,
+  "speed_limit_exceeded_frames": 0,
+  "arm_acceleration_exceeded_frames": 0,
+  "max_required_arm_rad_s": [
+    0.9515410447363025,
+    0.4758497513377709,
+    0.5815431778602056,
+    0.9118480752804894,
+    1.4132221170708956,
+    1.8133678742275632,
+    1.088595534437258,
+    0.8916870037055907,
+    0.8360055779180166,
+    0.49882783757370885,
+    1.6769595175260348,
+    1.7026706427577092,
+    1.9498053514732385,
+    2.5182607660631118
+  ],
+  "max_required_gripper_rad_s": [
+    5.3085026638143145,
+    2.3044301697120506,
+    5.822000306212876,
+    4.586850763821167
+  ],
+  "physical_run": "pending lab calibration and driver",
+  "thresholds": {
+    "position_mm": 10,
+    "angle_deg": 8,
+    "sim_speed_rad_s": [
+      2.286727218795019,
+      2.286727218795019,
+      2.32667009174036,
+      2.32667009174036,
+      7.732889869381436,
+      7.732889869381436,
+      7.732889869381436,
+      2.286727218795019,
+      2.286727218795019,
+      2.32667009174036,
+      2.32667009174036,
+      7.732889869381436,
+      7.732889869381436,
+      7.732889869381436,
+      7.9,
+      7.9,
+      7.9,
+      7.9
+    ]
+  },
+  "dynamic_p95_mm": [
+    12.169669777155153,
+    6.930408456870354
+  ],
+  "dynamic_max_mm": [
+    46.45603702216586,
+    15.798633865557107
+  ],
+  "dynamic_outside_tolerance_frames": 328,
+  "contact_sample_counts": {
+    "bottle / left tool": 1013,
+    "bottle / right tool": 5,
+    "bottle / table": 846,
+    "cap / right tool": 380,
+    "cap / table": 1,
+    "left tool / left tool": 2,
+    "left_umi_l_pad on bottle": 937,
+    "left_umi_r_pad on bottle": 946,
+    "right tool / table": 28,
+    "right_umi_l_pad on bottle": 3,
+    "right_umi_l_pad on cap": 94,
+    "right_umi_r_pad on bottle": 3,
+    "right_umi_r_pad on cap": 333
+  },
+  "collision_review_frames": 28,
+  "frames_passing_motion_screen": 1443,
+  "actual_joint_range_exceeded_frames": 0,
+  "actual_joint_speed_exceeded_frames": 0,
+  "max_jaw_following_error_deg": [
+    4.939519497968701,
+    3.199946753462343,
+    2.202158752489244,
+    2.058603100220722
+  ],
+  "actual_joint_state_sample_note": "At replay waypoints; contact pairs checked every physics step.",
+  "gripper_jaw_force_commanded": false,
+  "max_bottle_tilt_deg": 94.93261890475958,
+  "final_bottle_displacement_m": [
+    -0.022252128988373476,
+    -0.035182462989442824,
+    0.032736059042428156
+  ],
+  "cap_yaw_change_deg": 0.3966815327613172,
+  "first_tip_over_45_recording_s": 65.0237472877027,
+  "final_bottle_tilt_deg": 90.08163282432427,
+  "peak_bottle_lift_mm": 76.98816526356755,
+  "contact_check_interval_s": 0.0005,
+  "numeric_warnings": 0,
+  "entire_path_passes_sim_screen": false,
+  "fixture_height_offset_mm": -5.0,
+  "cap_model": "detachable",
+  "cap_thread": {
+    "bottle_geometry": "separate_neck",
+    "turns_to_release": 1.0,
+    "lead_m_per_turn": 0.003
+  },
+  "cap_release_recording_s": null,
+  "cap_max_loosening_turns": 0.6150565626545271,
+  "cap_max_distance_from_seat_mm": 1.6546792545644617,
+  "cad_grasp_success": "unverified; contact and cap release alone do not establish a successful task"
+}

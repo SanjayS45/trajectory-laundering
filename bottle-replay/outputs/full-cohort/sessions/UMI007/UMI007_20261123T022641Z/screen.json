@@ -1,0 +1,28 @@
+{
+  "session": "UMI007_20261123T022641Z",
+  "chunks": 5,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261123T022641Z/20261123T022641Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261123T022641Z/20261123T022711Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261123T022641Z/20261123T022741Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261123T022641Z/20261123T022811Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261123T022641Z/20261123T022841Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795993011145621",
+    "1795993011150813",
+    "1795993011189175",
+    "1795993011191848",
+    "1795993011196031"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 128.581295361,
+  "kept": 22505,
+  "interpolated": 0,
+  "withheld_for_review": 621,
+  "review_events": 434,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "So let's give like, is the game on right now?",
+  "task_evidence": "extended_audio"
+}

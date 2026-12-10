@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261122T004509Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T004509Z/20261122T004509Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T004509Z/20261122T004539Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992961766634",
+    "1795992961809003"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 42.122958571000005,
+  "kept": 7552,
+  "interpolated": 0,
+  "withheld_for_review": 30,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up auto, two scaffolding, set cap down, put both of them down, pick up auto, two scaffolding close.",
+  "task_evidence": "extended_audio"
+}

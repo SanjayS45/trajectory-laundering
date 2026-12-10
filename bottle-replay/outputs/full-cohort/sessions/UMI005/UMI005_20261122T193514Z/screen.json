@@ -1,0 +1,24 @@
+{
+  "session": "UMI005_20261122T193514Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T193514Z/20261122T193514Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T193514Z/20261122T193544Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261122T193514Z/20261122T193614Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992965726372",
+    "1795992965761583",
+    "1795992965794527"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 61.36735517500001,
+  "kept": 11038,
+  "interpolated": 0,
+  "withheld_for_review": 0,
+  "review_events": 0,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Take a bottle, just careful then, just kept out the bottle down. Pick up auto Twist cap closed step bottle down",
+  "task_evidence": "extended_audio"
+}

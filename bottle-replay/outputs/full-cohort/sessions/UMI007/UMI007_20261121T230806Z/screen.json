@@ -1,0 +1,24 @@
+{
+  "session": "UMI007_20261121T230806Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261121T230806Z/20261121T230806Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261121T230806Z/20261121T230836Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI007/20261121T230806Z/20261121T230906Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992996204917",
+    "1795992996210746",
+    "1795992996238670"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 68.123329547,
+  "kept": 12141,
+  "interpolated": 0,
+  "withheld_for_review": 121,
+  "review_events": 11,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "Peca polo to scout class.",
+  "task_evidence": "extended_audio"
+}

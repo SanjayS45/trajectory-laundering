@@ -1,0 +1,38 @@
+{
+  "session": "UMI006_20261123T002229Z",
+  "chunks": 10,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T002229Z/20261123T002229Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T002229Z/20261123T002259Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T002229Z/20261123T002329Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T002229Z/20261123T002359Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T002229Z/20261123T002429Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T002229Z/20261123T002459Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T002229Z/20261123T002529Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T002229Z/20261123T002559Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T002229Z/20261123T002629Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261123T002229Z/20261123T002659Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992991452772",
+    "1795992991488831",
+    "1795992991530122",
+    "1795992991577200",
+    "1795992991621767",
+    "1795992991661116",
+    "1795992991697585",
+    "1795992991738206",
+    "1795992991780481",
+    "1795992991821027"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 297.200974971,
+  "kept": 52595,
+  "interpolated": 0,
+  "withheld_for_review": 851,
+  "review_events": 36,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "Okay, this is ready. Okay. And that goes wrong. Okay. Okay.   So, we're going to be doing this. Do you want him to put it in? No. I have to just make sure you hold it in. All right. So, thank you. So, luck is going very well. So, since we're doing many, yes, we're ready to do it. We'll see you later. Good luck. Good luck. Good luck.    So, this one you have to go. You can go. And everything is done. One thing is that you have to go. And I'll go to the key screen. So, you know, 20 seconds. Go on.",
+  "task_evidence": "extended_audio"
+}

@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261121T223109Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T223109Z/20261121T223109Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T223109Z/20261121T223139Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992951075967",
+    "1795992951159659"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 50.322678034000006,
+  "kept": 8290,
+  "interpolated": 0,
+  "withheld_for_review": 770,
+  "review_events": 11,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up both of them. Twist cap open. Check cap down. Put both of them down. Pick up both of them. Twist cap close.",
+  "task_evidence": "extended_audio"
+}

@@ -1,0 +1,68 @@
+{
+  "session": "UMI005_20261121T212237Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T212237Z/20261121T212237Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T212237Z/20261121T212307Z/data.mcap"
+  ],
+  "time_origin_ns": 1795296157193567865,
+  "duration_s": 58.521485414000004,
+  "paired_timestamps": 5268,
+  "hand_samples": {
+    "observed": 10076,
+    "estimated": 0,
+    "review": 460
+  },
+  "repaired_intervals": 0,
+  "review_events": 4,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI005_20261121T212237Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 37.599607861,
+      "end_s": 38.299573503000005,
+      "start_ns": 1795296194793175726,
+      "end_ns": 1795296195493141368
+    },
+    {
+      "session": "UMI005_20261121T212237Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "insufficient_motion_or_camera_evidence",
+      "estimated_samples": 0,
+      "start_s": 38.955018464000005,
+      "end_s": 39.032910712,
+      "start_ns": 1795296196148586329,
+      "end_ns": 1795296196226478577
+    },
+    {
+      "session": "UMI005_20261121T212237Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 39.910167414,
+      "end_s": 41.299567708000005,
+      "start_ns": 1795296197103735279,
+      "end_ns": 1795296198493135573
+    },
+    {
+      "session": "UMI005_20261121T212237Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 42.110206279,
+      "end_s": 45.099754545,
+      "start_ns": 1795296199303774144,
+      "end_ns": 1795296202293322410
+    }
+  ]
+}

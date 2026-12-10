@@ -1,0 +1,69 @@
+{
+  "session": "UMI005_20261121T212738Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T212738Z/20261121T212738Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T212738Z/20261121T212808Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T212738Z/20261121T212838Z/data.mcap"
+  ],
+  "time_origin_ns": 1795296458671881928,
+  "duration_s": 66.022797202,
+  "paired_timestamps": 5942,
+  "hand_samples": {
+    "observed": 10530,
+    "estimated": 0,
+    "review": 1354
+  },
+  "repaired_intervals": 0,
+  "review_events": 4,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI005_20261121T212738Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 8.466552145,
+      "end_s": 21.011531781000002,
+      "start_ns": 1795296467138434073,
+      "end_ns": 1795296479683413709
+    },
+    {
+      "session": "UMI005_20261121T212738Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 36.455903684,
+      "end_s": 37.032460356,
+      "start_ns": 1795296495127785612,
+      "end_ns": 1795296495704342284
+    },
+    {
+      "session": "UMI005_20261121T212738Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 37.067161036,
+      "end_s": 38.889335072,
+      "start_ns": 1795296495739042964,
+      "end_ns": 1795296497561217000
+    },
+    {
+      "session": "UMI005_20261121T212738Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "insufficient_motion_or_camera_evidence",
+      "estimated_samples": 0,
+      "start_s": 39.04440941,
+      "end_s": 39.189532706,
+      "start_ns": 1795296497716291338,
+      "end_ns": 1795296497861414634
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "session": "UMI006_20261121T224635Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T224635Z/20261121T224635Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T224635Z/20261121T224705Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992979001342",
+    "1795992979043332"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 38.622619577,
+  "kept": 6671,
+  "interpolated": 0,
+  "withheld_for_review": 275,
+  "review_events": 10,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Take out bottle. Tissue cap open.",
+  "task_evidence": "opening_audio"
+}

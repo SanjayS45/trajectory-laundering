@@ -1,0 +1,6 @@
+{
+  "session": "UMI005_20261121T224635Z",
+  "chunks": 8,
+  "filter_status": "error",
+  "error": "ValueError: No tracking poses in /Volumes/Lexar/umi-c106a/umi-all-sessions/tmp0qcj6x7o/UMI005_20261121T224635Z/2.mcap"
+}

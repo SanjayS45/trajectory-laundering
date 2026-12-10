@@ -1,0 +1,214 @@
+{
+  "session": "20261121T224016Z",
+  "time_origin_ns": 1795300816556550469,
+  "paired_samples": 3900,
+  "source_files": [
+    "C106a_UMI005_20261121T224016Z_20261121T224016Z_data.mcap",
+    "C106a_UMI005_20261121T224016Z_20261121T224046Z_data.mcap"
+  ],
+  "duration_s": 43.32257416,
+  "max_sample_interval_ms": 16.333908000000008,
+  "sides": {
+    "left": {
+      "events": [
+        {
+          "side": "left",
+          "kind": "frozen_position_then_jump",
+          "step_cm": 13.002423638441197,
+          "speed": 12.903561710043407,
+          "start_s": 0.0,
+          "end_s": 2.910563884
+        },
+        {
+          "side": "left",
+          "kind": "constant_position_review",
+          "start_s": 17.390291993,
+          "end_s": 17.610774671
+        },
+        {
+          "side": "left",
+          "kind": "constant_position_review",
+          "start_s": 18.78979708,
+          "end_s": 19.067369452
+        },
+        {
+          "side": "left",
+          "kind": "constant_position_review",
+          "start_s": 19.122021801000002,
+          "end_s": 19.676925867
+        },
+        {
+          "side": "left",
+          "kind": "unexplained_position_step",
+          "step_cm": 1.4680768681133787,
+          "speed": 1.3058699321253429,
+          "start_s": 21.877037596,
+          "end_s": 21.888279733
+        },
+        {
+          "side": "left",
+          "kind": "frozen_position_then_jump",
+          "step_cm": 9.450021481888673,
+          "speed": 8.536162155539968,
+          "start_s": 23.854308106,
+          "end_s": 24.155339802
+        }
+      ],
+      "invalid_poses": 0,
+      "max_orientation_step_deg": 2.645321774659429
+    },
+    "right": {
+      "events": [],
+      "invalid_poses": 0,
+      "max_orientation_step_deg": 2.690859183200033
+    }
+  },
+  "bounded_repair": {
+    "start_s": 23.854308106,
+    "end_s": 24.155339802,
+    "interior_estimated_samples": 26,
+    "opposing_camera_interior_samples": 4,
+    "max_progress_discrepancy": 0.05572087227228728,
+    "camera_check": [
+      {
+        "seconds_from_first_pose": 23.906538798000003,
+        "image_plane_progress": 0.06663121045164451,
+        "estimated_pose_progress": 0.07470596779164093
+      },
+      {
+        "seconds_from_first_pose": 23.973205465000003,
+        "image_plane_progress": 0.2903204423436324,
+        "estimated_pose_progress": 0.2842394902310183
+      },
+      {
+        "seconds_from_first_pose": 24.039872132000003,
+        "image_plane_progress": 0.5047526025935152,
+        "estimated_pose_progress": 0.5604734748658025
+      },
+      {
+        "seconds_from_first_pose": 24.106538798000003,
+        "image_plane_progress": 0.8078866996841287,
+        "estimated_pose_progress": 0.8364623681230442
+      }
+    ]
+  },
+  "heldout_position_windows": {
+    "left": [
+      {
+        "start": 3.4339119570000003,
+        "end": 3.7340422990000004,
+        "endpoint_separation_cm": 6.887435385167741,
+        "mean_error_mm": 4.877736391539188,
+        "max_error_mm": 8.086306160649649
+      },
+      {
+        "start": 20.087986585000003,
+        "end": 20.388894844000003,
+        "endpoint_separation_cm": 9.911906096260132,
+        "mean_error_mm": 4.163699498376824,
+        "max_error_mm": 6.267900248594879
+      },
+      {
+        "start": 20.822530147000002,
+        "end": 21.121709813000002,
+        "endpoint_separation_cm": 10.169160940131425,
+        "mean_error_mm": 13.51616415747823,
+        "max_error_mm": 22.325697164387936
+      },
+      {
+        "start": 21.200003414,
+        "end": 21.500087194000002,
+        "endpoint_separation_cm": 4.602003651331932,
+        "mean_error_mm": 6.390817645752538,
+        "max_error_mm": 14.915450788761767
+      },
+      {
+        "start": 24.900167116000002,
+        "end": 25.199659594,
+        "endpoint_separation_cm": 6.601556392647931,
+        "mean_error_mm": 0.8062328161121372,
+        "max_error_mm": 1.250587152757018
+      },
+      {
+        "start": 39.699963486,
+        "end": 40.000376172,
+        "endpoint_separation_cm": 8.619322797538409,
+        "mean_error_mm": 4.396279268130029,
+        "max_error_mm": 7.6746580741161186
+      },
+      {
+        "start": 41.177749571,
+        "end": 41.477611267,
+        "endpoint_separation_cm": 10.392256244024315,
+        "mean_error_mm": 3.5870554087558033,
+        "max_error_mm": 4.8912473732747825
+      }
+    ],
+    "right": [
+      {
+        "start": 5.288479381,
+        "end": 5.588094098,
+        "endpoint_separation_cm": 6.986810023885886,
+        "mean_error_mm": 4.20478814259812,
+        "max_error_mm": 6.083109245882897
+      },
+      {
+        "start": 5.655868949,
+        "end": 5.955802468000001,
+        "endpoint_separation_cm": 8.362987877110113,
+        "mean_error_mm": 3.9868266661363774,
+        "max_error_mm": 6.012256742469103
+      },
+      {
+        "start": 16.010308783,
+        "end": 16.310875792,
+        "endpoint_separation_cm": 4.96956972967317,
+        "mean_error_mm": 3.1717444696168053,
+        "max_error_mm": 6.066767501587171
+      },
+      {
+        "start": 16.387328299,
+        "end": 16.688100829,
+        "endpoint_separation_cm": 11.60718042148037,
+        "mean_error_mm": 5.9652887811524336,
+        "max_error_mm": 9.803474127850832
+      },
+      {
+        "start": 27.855322723,
+        "end": 28.155279628000002,
+        "endpoint_separation_cm": 15.43300096033792,
+        "mean_error_mm": 6.957404769214757,
+        "max_error_mm": 10.526363676065914
+      },
+      {
+        "start": 28.221236614000002,
+        "end": 28.522850706000003,
+        "endpoint_separation_cm": 6.219665600574261,
+        "mean_error_mm": 3.6350375884513695,
+        "max_error_mm": 6.019504034635185
+      },
+      {
+        "start": 38.589235094,
+        "end": 38.889464239000006,
+        "endpoint_separation_cm": 12.334579425590297,
+        "mean_error_mm": 10.080167879344595,
+        "max_error_mm": 16.626059262546097
+      },
+      {
+        "start": 38.955327318,
+        "end": 39.255767348,
+        "endpoint_separation_cm": 5.5470737872682845,
+        "mean_error_mm": 2.54578299752754,
+        "max_error_mm": 3.8627576722864836
+      }
+    ]
+  },
+  "scope": "Pilot on one UMI005 session. A repair candidate is an estimate of position only.",
+  "screening_rules": {
+    "position_step": "at least 1 cm in one sample and an implied speed of at least 1 m/s",
+    "constant_position": "successive steps smaller than 1e-9 m for at least 0.20 s",
+    "rotation_step": "at least 8 degrees in one sample and at least 600 degrees/s",
+    "time_gap": "more than 0.030 s between successive poses",
+    "pose_validity": "locked tracking, finite position and quaternion, quaternion norm within 0.01 of one"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "session": "UMI008_20261122T020359Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T020359Z/20261122T020359Z/data.mcap"
+  ],
+  "time_origin_ns": 1795313039304063959,
+  "duration_s": 8.077582940000001,
+  "paired_timestamps": 727,
+  "hand_samples": {
+    "observed": 1454,
+    "estimated": 0,
+    "review": 0
+  },
+  "repaired_intervals": 0,
+  "review_events": 0,
+  "timeline_exported": true,
+  "events": []
+}

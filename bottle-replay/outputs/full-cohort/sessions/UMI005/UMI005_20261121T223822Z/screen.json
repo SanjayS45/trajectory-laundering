@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261121T223822Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T223822Z/20261121T223822Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T223822Z/20261121T223852Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992952714476",
+    "1795992952806175"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 50.424047731,
+  "kept": 8690,
+  "interpolated": 0,
+  "withheld_for_review": 388,
+  "review_events": 2,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "Pica Bottle, Cusca Bottle, Chica Down, Pus Bottle Down, Pica Bottle, Cusca Bottle. Set both of them.",
+  "task_evidence": "extended_audio"
+}

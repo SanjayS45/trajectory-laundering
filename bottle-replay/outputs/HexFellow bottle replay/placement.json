@@ -1,0 +1,10 @@
+{
+  "counter_height_m": 0.66,
+  "counter_near_edge_x_m": 0.26,
+  "source_anchor_floor_m": [0.64, -0.58, 1.205],
+  "target_anchor_xy_m": [0.37, 0.00],
+  "anchor_height_above_counter_m": 0.11,
+  "yaw_deg": 0.0,
+  "tracker_to_grasp_local_m": {"left": [0, 0, 0], "right": [0, 0, 0]},
+  "jaw_thresholds_deg": {"left": {"close": 27, "open": 34}, "right": {"close": 17, "open": 22}}
+}

@@ -1,0 +1,24 @@
+{
+  "session": "UMI006_20261121T202030Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T202030Z/20261121T202030Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T202030Z/20261121T202100Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T202030Z/20261121T202130Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992978199270",
+    "1795992978227858",
+    "1795992978246431"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 71.42149122900001,
+  "kept": 12721,
+  "interpolated": 0,
+  "withheld_for_review": 135,
+  "review_events": 3,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Take a bottle to stop open. Set cap down. Put bottle down.",
+  "task_evidence": "extended_audio"
+}

@@ -1,0 +1,15 @@
+{
+  "input": "scripted arm and jaw targets",
+  "bottle": "free body; held by left tool",
+  "thread": {
+    "bottle_geometry": "separate_neck",
+    "turns_to_release": 1.0,
+    "lead_m_per_turn": 0.003
+  },
+  "fixture_height_offset_mm": -5,
+  "release_s": 15.284000000007676,
+  "final_clearance_above_mouth_mm": 41.337066338294385,
+  "final_both_right_pads_touch_cap": true,
+  "maximum_bottle_tilt_deg": 1.690579342131701,
+  "final_bottle_tilt_deg": 0.09196528695487345
+}

@@ -1,0 +1,68 @@
+{
+  "session": "UMI006_20261121T231655Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T231655Z/20261121T231655Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T231655Z/20261121T231725Z/data.mcap"
+  ],
+  "time_origin_ns": 1795303015821595834,
+  "duration_s": 49.021854258000005,
+  "paired_timestamps": 4413,
+  "hand_samples": {
+    "observed": 8822,
+    "estimated": 0,
+    "review": 4
+  },
+  "repaired_intervals": 0,
+  "review_events": 4,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI006_20261121T231655Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 32.834154365,
+      "end_s": 32.844328897000004,
+      "start_ns": 1795303048655750199,
+      "end_ns": 1795303048665924731
+    },
+    {
+      "session": "UMI006_20261121T231655Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 34.299992792000005,
+      "end_s": 34.310940449,
+      "start_ns": 1795303050121588626,
+      "end_ns": 1795303050132536283
+    },
+    {
+      "session": "UMI006_20261121T231655Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 34.899069414,
+      "end_s": 34.910918009,
+      "start_ns": 1795303050720665248,
+      "end_ns": 1795303050732513843
+    },
+    {
+      "session": "UMI006_20261121T231655Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 35.578298388,
+      "end_s": 35.59031516,
+      "start_ns": 1795303051399894222,
+      "end_ns": 1795303051411910994
+    }
+  ]
+}

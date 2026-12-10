@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261121T230521Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T230521Z/20261121T230521Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T230521Z/20261121T230551Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992953976531",
+    "1795992954024804"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 47.724794806000006,
+  "kept": 8589,
+  "interpolated": 0,
+  "withheld_for_review": 1,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up bottle Twist cap open, shell cap down, good bottle down Pick up bottle, twist cap closed",
+  "task_evidence": "extended_audio"
+}

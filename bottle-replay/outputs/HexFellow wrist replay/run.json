@@ -1,0 +1,57 @@
+{
+  "duration_s": 43.32257416,
+  "control_period_s": 0.01,
+  "source_pose_count": 3900,
+  "recorded_control_samples": 6067,
+  "setup_s": 23.0,
+  "simulation_seconds_per_source_second": 1.4,
+  "acknowledged_ticks_including_setup": 8367,
+  "ik_status_counts": {
+    "TRACKING": 6067
+  },
+  "position_error_mm": {
+    "left": {
+      "median": 19.916260298749027,
+      "p95": 52.626434153374255,
+      "max": 82.22537409454586,
+      "max_at_s": 43.292857142857144
+    },
+    "right": {
+      "median": 20.551675681610078,
+      "p95": 28.225485168305184,
+      "max": 45.02553284615808,
+      "max_at_s": 31.000000000000007
+    }
+  },
+  "jaw_transitions": {
+    "left": 9,
+    "right": 70
+  },
+  "tracker_to_tcp_xyzw": {
+    "left": [
+      0.7146655290074276,
+      -0.3827937806681719,
+      -0.13660737013643168,
+      -0.569263146141316
+    ],
+    "right": [
+      -0.4579390802617576,
+      0.7628247305898581,
+      -0.4547447124742334,
+      -0.03996843312231524
+    ]
+  },
+  "angular_error_deg": {
+    "left": {
+      "median": 2.151252728478123,
+      "p95": 19.64830731558552,
+      "max": 24.619224918632924
+    },
+    "right": {
+      "median": 1.75133416326652,
+      "p95": 7.266279771397131,
+      "max": 26.79096207774273
+    }
+  },
+  "source": "bottle-full-timeline.csv"
+}

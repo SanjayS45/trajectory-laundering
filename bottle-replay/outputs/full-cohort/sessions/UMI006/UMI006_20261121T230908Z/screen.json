@@ -1,0 +1,24 @@
+{
+  "session": "UMI006_20261121T230908Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T230908Z/20261121T230908Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T230908Z/20261121T230938Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T230908Z/20261121T231008Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992979689510",
+    "1795992979720382",
+    "1795992979733271"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 71.523638323,
+  "kept": 12848,
+  "interpolated": 0,
+  "withheld_for_review": 26,
+  "review_events": 9,
+  "timeline_exported": false,
+  "task_hint": "bottle_candidate",
+  "narration": "Take a bottle Chris kept hoping Seth kept down his bottle down Pick up bottle",
+  "task_evidence": "extended_audio"
+}

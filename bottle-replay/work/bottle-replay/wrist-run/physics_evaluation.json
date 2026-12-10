@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "sampling": "every_physics_step",
+  "timestep_s": 0.002,
+  "samples": 41835,
+  "initial_time_s": 0.0,
+  "first_time_s": 0.002,
+  "time_s": 83.6699999999864,
+  "max_sample_interval_s": 0.0020000000000024443,
+  "complete": true,
+  "robot_static_contact_steps": 0,
+  "first_robot_static_contact": null,
+  "contact_groups": [],
+  "objects": [
+    {
+      "name": "entity_aquafina_bottle",
+      "com_m": [
+        0.4575159563201378,
+        -0.02103407245941516,
+        0.032812270616295235
+      ],
+      "height_gain_m": -0.7070205905735065,
+      "grasping_arms": [],
+      "opposing_jaw_contacts": false,
+      "support_contact": true,
+      "retained_s": 0.0
+    },
+    {
+      "name": "entity_aquafina_cap",
+      "com_m": [
+        0.360886615246875,
+        -0.031242725681580583,
+        0.03273037008535721
+      ],
+      "height_gain_m": -0.8042696299146427,
+      "grasping_arms": [],
+      "opposing_jaw_contacts": false,
+      "support_contact": false,
+      "retained_s": 0.0
+    }
+  ],
+  "criterion": "10 cm COM rise, opposing jaws of one hand, no support, uninterrupted sampled retention",
+  "limitation": "Discrete physics-step evidence; no assertion about contacts between integration steps"
+}

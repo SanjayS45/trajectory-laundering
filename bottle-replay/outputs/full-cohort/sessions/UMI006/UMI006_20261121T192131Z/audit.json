@@ -1,0 +1,81 @@
+{
+  "session": "UMI006_20261121T192131Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T192131Z/20261121T192131Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T192131Z/20261121T192201Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T192131Z/20261121T192231Z/data.mcap"
+  ],
+  "time_origin_ns": 1795288891074779585,
+  "duration_s": 63.922648763000005,
+  "paired_timestamps": 5745,
+  "hand_samples": {
+    "observed": 11408,
+    "estimated": 0,
+    "review": 82
+  },
+  "repaired_intervals": 0,
+  "review_events": 5,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI006_20261121T192131Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 38.45482357,
+      "end_s": 39.433016532,
+      "start_ns": 1795288929529603155,
+      "end_ns": 1795288930507796117
+    },
+    {
+      "session": "UMI006_20261121T192131Z",
+      "hand": "left",
+      "kind": "timestamp_gap",
+      "decision": "review",
+      "reason": "timestamp_gap",
+      "estimated_samples": 0,
+      "start_s": 38.965980913,
+      "end_s": 39.017203001000006,
+      "start_ns": 1795288930040760498,
+      "end_ns": 1795288930091982586
+    },
+    {
+      "session": "UMI006_20261121T192131Z",
+      "hand": "right",
+      "kind": "timestamp_gap",
+      "decision": "review",
+      "reason": "timestamp_gap",
+      "estimated_samples": 0,
+      "start_s": 38.965980913,
+      "end_s": 39.017203001000006,
+      "start_ns": 1795288930040760498,
+      "end_ns": 1795288930091982586
+    },
+    {
+      "session": "UMI006_20261121T192131Z",
+      "hand": "left",
+      "kind": "timestamp_gap",
+      "decision": "review",
+      "reason": "timestamp_gap",
+      "estimated_samples": 0,
+      "start_s": 39.244658701000006,
+      "end_s": 39.292094487,
+      "start_ns": 1795288930319438286,
+      "end_ns": 1795288930366874072
+    },
+    {
+      "session": "UMI006_20261121T192131Z",
+      "hand": "right",
+      "kind": "timestamp_gap",
+      "decision": "review",
+      "reason": "timestamp_gap",
+      "estimated_samples": 0,
+      "start_s": 39.244658701000006,
+      "end_s": 39.292094487,
+      "start_ns": 1795288930319438286,
+      "end_ns": 1795288930366874072
+    }
+  ]
+}

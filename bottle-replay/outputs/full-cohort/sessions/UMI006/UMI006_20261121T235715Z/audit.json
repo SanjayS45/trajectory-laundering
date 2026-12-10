@@ -1,0 +1,68 @@
+{
+  "session": "UMI006_20261121T235715Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T235715Z/20261121T235715Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T235715Z/20261121T235745Z/data.mcap"
+  ],
+  "time_origin_ns": 1795305435677056823,
+  "duration_s": 49.923281640000006,
+  "paired_timestamps": 4492,
+  "hand_samples": {
+    "observed": 8888,
+    "estimated": 0,
+    "review": 96
+  },
+  "repaired_intervals": 0,
+  "review_events": 4,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI006_20261121T235715Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 25.210959543,
+      "end_s": 25.222366003,
+      "start_ns": 1795305460888016366,
+      "end_ns": 1795305460899422826
+    },
+    {
+      "session": "UMI006_20261121T235715Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 25.367783413,
+      "end_s": 25.377554612,
+      "start_ns": 1795305461044840236,
+      "end_ns": 1795305461054611435
+    },
+    {
+      "session": "UMI006_20261121T235715Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 26.233819176,
+      "end_s": 26.244769073,
+      "start_ns": 1795305461910875999,
+      "end_ns": 1795305461921825896
+    },
+    {
+      "session": "UMI006_20261121T235715Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 26.633685258000003,
+      "end_s": 27.678526976,
+      "start_ns": 1795305462310742081,
+      "end_ns": 1795305463355583799
+    }
+  ]
+}

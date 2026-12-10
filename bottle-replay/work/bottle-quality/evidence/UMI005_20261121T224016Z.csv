@@ -1,0 +1,7 @@
+hand,track,log_time_ns,relative_x_px,relative_y_px,match_score
+left,right_camera_gripper_relative_to_bottle,1795300840396427876,-112,37,1.0
+left,right_camera_gripper_relative_to_bottle,1795300840463089267,-109,35,0.91368708
+left,right_camera_gripper_relative_to_bottle,1795300840529755934,-101,30,0.8695726
+left,right_camera_gripper_relative_to_bottle,1795300840596422601,-93,26,0.88822018
+left,right_camera_gripper_relative_to_bottle,1795300840663089267,-81,22,0.92899677
+left,right_camera_gripper_relative_to_bottle,1795300840729755935,-70,20,0.91599441

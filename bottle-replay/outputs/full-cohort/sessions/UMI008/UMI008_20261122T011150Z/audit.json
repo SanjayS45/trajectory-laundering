@@ -1,0 +1,80 @@
+{
+  "session": "UMI008_20261122T011150Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T011150Z/20261122T011150Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T011150Z/20261122T011220Z/data.mcap"
+  ],
+  "time_origin_ns": 1795309910680774740,
+  "duration_s": 53.876805367,
+  "paired_timestamps": 4839,
+  "hand_samples": {
+    "observed": 9673,
+    "estimated": 0,
+    "review": 5
+  },
+  "repaired_intervals": 0,
+  "review_events": 5,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI008_20261122T011150Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 32.353605307,
+      "end_s": 32.364506818,
+      "start_ns": 1795309943034380047,
+      "end_ns": 1795309943045281558
+    },
+    {
+      "session": "UMI008_20261122T011150Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 32.554418608,
+      "end_s": 32.565460224,
+      "start_ns": 1795309943235193348,
+      "end_ns": 1795309943246234964
+    },
+    {
+      "session": "UMI008_20261122T011150Z",
+      "hand": "left",
+      "kind": "timestamp_gap",
+      "decision": "review",
+      "reason": "timestamp_gap",
+      "estimated_samples": 0,
+      "start_s": 37.021576397000004,
+      "end_s": 37.069574006,
+      "start_ns": 1795309947702351137,
+      "end_ns": 1795309947750348746
+    },
+    {
+      "session": "UMI008_20261122T011150Z",
+      "hand": "right",
+      "kind": "timestamp_gap",
+      "decision": "review",
+      "reason": "timestamp_gap",
+      "estimated_samples": 0,
+      "start_s": 37.021576397000004,
+      "end_s": 37.069574006,
+      "start_ns": 1795309947702351137,
+      "end_ns": 1795309947750348746
+    },
+    {
+      "session": "UMI008_20261122T011150Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 38.553948997,
+      "end_s": 38.565157332000005,
+      "start_ns": 1795309949234723737,
+      "end_ns": 1795309949245932072
+    }
+  ]
+}

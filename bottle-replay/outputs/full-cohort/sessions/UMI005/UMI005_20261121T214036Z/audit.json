@@ -1,0 +1,68 @@
+{
+  "session": "UMI005_20261121T214036Z",
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T214036Z/20261121T214036Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T214036Z/20261121T214106Z/data.mcap"
+  ],
+  "time_origin_ns": 1795297236221382554,
+  "duration_s": 58.624480215000006,
+  "paired_timestamps": 5277,
+  "hand_samples": {
+    "observed": 10522,
+    "estimated": 0,
+    "review": 32
+  },
+  "repaired_intervals": 0,
+  "review_events": 4,
+  "timeline_exported": true,
+  "events": [
+    {
+      "session": "UMI005_20261121T214036Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "nearby_tracking_event",
+      "estimated_samples": 0,
+      "start_s": 31.878503019000004,
+      "end_s": 32.068721319000005,
+      "start_ns": 1795297268099885573,
+      "end_ns": 1795297268290103873
+    },
+    {
+      "session": "UMI005_20261121T214036Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 32.109994865000004,
+      "end_s": 32.121926637,
+      "start_ns": 1795297268331377419,
+      "end_ns": 1795297268343309191
+    },
+    {
+      "session": "UMI005_20261121T214036Z",
+      "hand": "right",
+      "kind": "unexplained_position_step",
+      "decision": "review",
+      "reason": "unexplained_position_step",
+      "estimated_samples": 0,
+      "start_s": 32.844786657,
+      "end_s": 32.855788846,
+      "start_ns": 1795297269066169211,
+      "end_ns": 1795297269077171400
+    },
+    {
+      "session": "UMI005_20261121T214036Z",
+      "hand": "right",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "insufficient_motion_or_camera_evidence",
+      "estimated_samples": 0,
+      "start_s": 33.110671058,
+      "end_s": 33.278602117000005,
+      "start_ns": 1795297269332053612,
+      "end_ns": 1795297269499984671
+    }
+  ]
+}

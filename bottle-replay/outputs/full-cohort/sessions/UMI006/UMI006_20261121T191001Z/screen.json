@@ -1,0 +1,24 @@
+{
+  "session": "UMI006_20261121T191001Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T191001Z/20261121T191001Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T191001Z/20261121T191031Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T191001Z/20261121T191101Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992975731602",
+    "1795992975776371",
+    "1795992975806423"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 64.31486609400001,
+  "kept": 11564,
+  "interpolated": 0,
+  "withheld_for_review": 2,
+  "review_events": 2,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "pick up bottle Just pass open",
+  "task_evidence": "opening_audio"
+}

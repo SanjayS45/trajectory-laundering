@@ -1,0 +1,107 @@
+{
+  "selection": "One full-position candidate with <=70 MB of raw data per device from the 421 pending at 67d5f92. Lowest SHA-256 of session ID within each device; recordings chosen before running fault injection.",
+  "scope": "The comparison uses held-out observed positions. Errors measure agreement with the tracker. The experiment tests two injected fault patterns on previously accepted motion.",
+  "sessions": [
+    "UMI003_20261122T234705Z",
+    "UMI005_20261121T234511Z",
+    "UMI006_20261122T000953Z",
+    "UMI007_20261123T010312Z",
+    "UMI008_20261121T234741Z"
+  ],
+  "per_session": {
+    "UMI003_20261122T234705Z": {
+      "isolated_spike": {
+        "repaired": 35,
+        "review": 1,
+        "missed": 0,
+        "median_window_max_error_mm": 0.04440131942817467,
+        "worst_sample_error_mm": 1.0701031891216999
+      },
+      "frozen_position_then_jump": {
+        "repaired": 3,
+        "review": 5,
+        "missed": 0,
+        "median_window_max_error_mm": 0.7672981062712069,
+        "worst_sample_error_mm": 1.1052765759158272
+      }
+    },
+    "UMI005_20261121T234511Z": {
+      "isolated_spike": {
+        "repaired": 187,
+        "review": 7,
+        "missed": 0,
+        "median_window_max_error_mm": 0.05058638618762431,
+        "worst_sample_error_mm": 0.6285516967555133
+      },
+      "frozen_position_then_jump": {
+        "repaired": 0,
+        "review": 26,
+        "missed": 0
+      }
+    },
+    "UMI006_20261122T000953Z": {
+      "isolated_spike": {
+        "repaired": 165,
+        "review": 1,
+        "missed": 0,
+        "median_window_max_error_mm": 0.0287788877784822,
+        "worst_sample_error_mm": 0.25162705773273375
+      },
+      "frozen_position_then_jump": {
+        "repaired": 9,
+        "review": 6,
+        "missed": 0,
+        "median_window_max_error_mm": 0.5692229320124083,
+        "worst_sample_error_mm": 0.9760094606315759
+      }
+    },
+    "UMI007_20261123T010312Z": {
+      "isolated_spike": {
+        "repaired": 89,
+        "review": 5,
+        "missed": 0,
+        "median_window_max_error_mm": 0.029413846183147282,
+        "worst_sample_error_mm": 0.6710891428589815
+      },
+      "frozen_position_then_jump": {
+        "repaired": 2,
+        "review": 16,
+        "missed": 0,
+        "median_window_max_error_mm": 0.6239929594469269,
+        "worst_sample_error_mm": 0.6816262292149652
+      }
+    },
+    "UMI008_20261121T234741Z": {
+      "isolated_spike": {
+        "repaired": 175,
+        "review": 1,
+        "missed": 0,
+        "median_window_max_error_mm": 0.03222847834014087,
+        "worst_sample_error_mm": 0.5634050212170981
+      },
+      "frozen_position_then_jump": {
+        "repaired": 5,
+        "review": 16,
+        "missed": 0,
+        "median_window_max_error_mm": 0.5002303594979817,
+        "worst_sample_error_mm": 1.2512707943886432
+      }
+    }
+  },
+  "pooled": {
+    "isolated_spike": {
+      "repaired": 651,
+      "review": 15,
+      "missed": 0,
+      "median_window_max_error_mm": 0.035864171987260454,
+      "worst_sample_error_mm": 1.0701031891216999
+    },
+    "frozen_position_then_jump": {
+      "repaired": 19,
+      "review": 69,
+      "missed": 0,
+      "median_window_max_error_mm": 0.5692229320124083,
+      "worst_sample_error_mm": 1.2512707943886432
+    }
+  }
+}

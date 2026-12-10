@@ -1,0 +1,6 @@
+[submodule "robot/hexfellow-deploy-106"]
+	path = robot/hexfellow-deploy-106
+	url = https://github.com/ZiWang1105/hexfellow-deploy-106.git
+[submodule "bottle-replay/work/hexfellow-deploy-106"]
+	path = bottle-replay/work/hexfellow-deploy-106
+	url = https://github.com/ZiWang1105/hexfellow-deploy-106.git

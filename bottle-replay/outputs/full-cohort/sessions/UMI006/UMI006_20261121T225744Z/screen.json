@@ -1,0 +1,26 @@
+{
+  "session": "UMI006_20261121T225744Z",
+  "chunks": 4,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T225744Z/20261121T225744Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T225744Z/20261121T225814Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T225744Z/20261121T225844Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T225744Z/20261121T225914Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992979388689",
+    "1795992979406016",
+    "1795992979418256",
+    "1795992984431623"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 101.823257436,
+  "kept": 17824,
+  "interpolated": 0,
+  "withheld_for_review": 504,
+  "review_events": 146,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Take a bottle. Twist cap open.",
+  "task_evidence": "opening_audio"
+}

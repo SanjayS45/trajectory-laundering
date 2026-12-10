@@ -1,0 +1,20 @@
+{
+  "session": "UMI008_20261121T222904Z",
+  "chunks": 1,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261121T222904Z/20261121T222904Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795993011602795"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 23.221011793000002,
+  "kept": 3878,
+  "interpolated": 0,
+  "withheld_for_review": 304,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "But you'll be alright.",
+  "task_evidence": "extended_audio"
+}

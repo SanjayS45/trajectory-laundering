@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "sampling": "every_physics_step",
+  "timestep_s": 0.002,
+  "samples": 28670,
+  "initial_time_s": 0.0,
+  "first_time_s": 0.002,
+  "time_s": 57.34000000002411,
+  "max_sample_interval_s": 0.0020000000000024443,
+  "complete": true,
+  "robot_static_contact_steps": 0,
+  "first_robot_static_contact": null,
+  "contact_groups": [],
+  "objects": [],
+  "criterion": "10 cm COM rise, opposing jaws of one hand, no support, uninterrupted sampled retention",
+  "limitation": "Discrete physics-step evidence; no assertion about contacts between integration steps"
+}

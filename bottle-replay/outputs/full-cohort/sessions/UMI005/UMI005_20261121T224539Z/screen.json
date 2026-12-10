@@ -1,0 +1,22 @@
+{
+  "session": "UMI005_20261121T224539Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T224539Z/20261121T224539Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI005/20261121T224539Z/20261121T224609Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992953225316",
+    "1795992953254877"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 40.022978935000005,
+  "kept": 6729,
+  "interpolated": 0,
+  "withheld_for_review": 475,
+  "review_events": 3,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "Pick up all of them. Two is cut open. So cut down. Put both of them down. Pick up all of them. Two is cut close. Set both of them.",
+  "task_evidence": "extended_audio"
+}

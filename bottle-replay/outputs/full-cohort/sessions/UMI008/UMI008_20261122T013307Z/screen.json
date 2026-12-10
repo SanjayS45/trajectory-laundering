@@ -1,0 +1,22 @@
+{
+  "session": "UMI008_20261122T013307Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T013307Z/20261122T013307Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI008/20261122T013307Z/20261122T013337Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795993016472129",
+    "1795993016480861"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 49.679122293000006,
+  "kept": 8942,
+  "interpolated": 0,
+  "withheld_for_review": 2,
+  "review_events": 2,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Pick up bottom, twist cap.",
+  "task_evidence": "opening_audio"
+}

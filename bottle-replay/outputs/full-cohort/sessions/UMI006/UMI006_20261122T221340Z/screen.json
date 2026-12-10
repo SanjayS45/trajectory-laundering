@@ -1,0 +1,32 @@
+{
+  "session": "UMI006_20261122T221340Z",
+  "chunks": 7,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T221340Z/20261122T221340Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T221340Z/20261122T221410Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T221340Z/20261122T221440Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T221340Z/20261122T221510Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T221340Z/20261122T221540Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T221340Z/20261122T221610Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T221340Z/20261122T221640Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992989061296",
+    "1795992989084019",
+    "1795992989104197",
+    "1795992989122569",
+    "1795992989144925",
+    "1795992989171102",
+    "1795992989182848"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 204.10086127000002,
+  "kept": 35139,
+  "interpolated": 0,
+  "withheld_for_review": 1581,
+  "review_events": 151,
+  "timeline_exported": true,
+  "task_hint": "unknown",
+  "narration": "",
+  "task_evidence": "extended_audio"
+}

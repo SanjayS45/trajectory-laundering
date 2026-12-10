@@ -1,0 +1,24 @@
+{
+  "session": "UMI006_20261121T192311Z",
+  "chunks": 3,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T192311Z/20261121T192311Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T192311Z/20261121T192341Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261121T192311Z/20261121T192411Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992976211530",
+    "1795992976215827",
+    "1795992976244933"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 82.923152375,
+  "kept": 14901,
+  "interpolated": 0,
+  "withheld_for_review": 25,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "Take a bottle, just tap your sink. Set tap down. Put bottle down. Take a bottle. Just tap closed.",
+  "task_evidence": "extended_audio"
+}

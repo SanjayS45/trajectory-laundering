@@ -1,0 +1,22 @@
+{
+  "session": "UMI006_20261122T003758Z",
+  "chunks": 2,
+  "source_files": [
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T003758Z/20261122T003758Z/data.mcap",
+    "gs://gradient-umi-gripper-data/C106a/UMI006/20261122T003758Z/20261122T003828Z/data.mcap"
+  ],
+  "source_generations": [
+    "1795992988733687",
+    "1795992983765816"
+  ],
+  "filter_status": "filtered",
+  "duration_s": 32.822617541,
+  "kept": 5909,
+  "interpolated": 0,
+  "withheld_for_review": 1,
+  "review_events": 1,
+  "timeline_exported": true,
+  "task_hint": "bottle_candidate",
+  "narration": "There's a bottle. Do this cap open.",
+  "task_evidence": "opening_audio"
+}

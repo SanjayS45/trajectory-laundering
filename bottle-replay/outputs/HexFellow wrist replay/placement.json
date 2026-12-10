@@ -1,0 +1,75 @@
+{
+  "counter_height_m": 0.66,
+  "counter_near_edge_x_m": 0.26,
+  "source_anchor_floor_m": [
+    0.77133,
+    -0.53305,
+    1.15603
+  ],
+  "target_anchor_xy_m": [
+    0.43,
+    0
+  ],
+  "anchor_height_above_counter_m": 0.075,
+  "yaw_deg": 0.0,
+  "tracker_to_grasp_local_m": {
+    "left": [
+      0.06505,
+      0.16088,
+      -0.07781
+    ],
+    "right": [
+      0.04966,
+      -0.11158,
+      -0.08388
+    ]
+  },
+  "jaw_thresholds_deg": {
+    "left": {
+      "close": 27,
+      "open": 34
+    },
+    "right": {
+      "close": 17,
+      "open": 22
+    }
+  },
+  "wrist_anchor": {
+    "time_s": 6.8,
+    "approach_yaw_deg": {
+      "left": -44.56,
+      "right": 88.93
+    },
+    "approach_elevation_deg": {
+      "left": -8.0,
+      "right": -27.0
+    },
+    "jaw_axis_flip": {
+      "left": 1,
+      "right": -1
+    }
+  },
+  "bottle": {
+    "bottle_height_m": 0.18209,
+    "diameter_m": 0.06607,
+    "neck_diameter_m": 0.03701,
+    "cap_diameter_m": 0.039,
+    "cap_height_m": 0.015,
+    "cap_center_height_m": 0.177,
+    "initial_left_grasp_time_s": 3.18
+  },
+  "simulation_seconds_per_source_second": 1.4,
+  "left_opening_video_progress": "opening-progress.csv",
+  "alignment_notes": {
+    "world": "The GP80 +Z axis points from wrist to pads. Its local Y axis connects the two jaws. All source rotations use the recorded common floor frame, XYZW.",
+    "rotation": "A constant per-hand tracker-to-tool rotation was determined from the 6.8 s two-hand grasp. Approach pitch and jaw roll at that instant were estimated visually. Relative wrist rotations are recorded.",
+    "translation": "Approximate local offsets from a regularized upright-bottle fit to loaded frames from 6.5 to 15.6 s. The assumed left body grip is 75 mm and cap center 177 mm above the bottle base. Fit also assumes a forward offset from the two trackers and a lower grasp center. Independent later grips can occur at a different bottle location.",
+    "starting_position": "First left grasp at 3.18 s locates the initial bottle. The left hand subsequently moves it toward the working position.",
+    "opening": "The first 2.91 s of left translation are estimated. A straight-line interpolation from the initial reported tracking location to the first reliable position is timed using inverse blue-cap image width. This is approximate monocular depth.",
+    "bottle": "Comparable 16 oz Alumi-Tek bottle geometry. Outer cap diameter and height, fill mass (0.35 kg total body), friction and hinge drag are estimates. The cap can turn about the neck, with no thread or detachment modeled.",
+    "sources": [
+      "https://www.pepsicopartners.com/pepsico/en/USD/BEVERAGES/Waters-Enhanced-Waters/Aquafina-Water/p/1-VMFXQ-1",
+      "https://files.plytix.com/api/v1.1/file/public_files/pim/assets/e6/15/9b/5f/5f9b15e6670293bd3ec488fc/texts/27/b3/5e/64/645eb327da4e535fd305adbe/16ozAlumitek_spdv1.pdf"
+    ]
+  }
+}
