@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maver-mac"
+version = "0.1.0"
+description = "macOS runtime for the Hexfellow Maver X4 lab robot, reusing hexfellow-deploy's IK, safety and driver code"
+requires-python = ">=3.10,<3.11"
+# setup-macos.sh installs the sibling deployment source tree in editable mode.
+dependencies = ["hexfellow-deploy", "hex-device==1.4.10", "numpy>=1.26,<2", "PyYAML>=6"]
+
+[project.scripts]
+maver-mac = "maver_mac.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+replay = ["mcap>=1.2"]   # only for scripts/replay_umi.py prepare (reads the recordings)
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+maver_mac = ["panel.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
