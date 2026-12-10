@@ -89,7 +89,19 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 
 def _find_deploy() -> Path:
-    """First populated deploy checkout: robot/ (team copy) then external/."""
+    """The deploy checkout matching the installed ``hexfellow_deploy`` package.
+
+    The scene builder refuses robot resources from a different commit than
+    the one the interpreter imports, so a checkout is only usable if it is the
+    one the package comes from. Fallback (package not installed yet): the
+    first populated checkout, robot/ (team copy) then external/.
+    """
+    import importlib.util
+    spec = importlib.util.find_spec("hexfellow_deploy")
+    if spec is not None and spec.origin:
+        for parent in Path(spec.origin).resolve().parents:
+            if (parent / "configs/controller/umi_pink_real.yaml").exists():
+                return parent
     for cand in (PROJECT / "robot" / "hexfellow-deploy-106",
                  PROJECT / "external" / "hexfellow-deploy-106"):
         if (cand / "configs/controller/umi_pink_real.yaml").exists():
@@ -236,7 +248,8 @@ def _bottle_mjcf(world: WorldParams) -> str:
         f'      <body name="cap" pos="0 0 {bt.CAP_CENTRE_Z:.5f}">',
         f'        <joint name="cap_turn" type="hinge" axis="0 0 1" limited="true" '
         f'range="0 1000" frictionloss="{world.cap_friction:.4f}" damping="{CAP_DAMPING}" '
-        f'armature="0.00002" solreflimit="0.004 1" />',
+        f'armature="0.0005" solreflimit="0.004 1" '
+        f'solreffriction="0.004 1" solimpfriction="0.99 0.999 0.001 0.5 2" />',
         f'        <joint name="cap_rise" type="slide" axis="0 0 1" limited="true" '
         f'range="-0.00001 0.00001" damping="0.05" armature="0.02" solreflimit="0.004 1" />',
         f'        <geom name="cap_geom" type="cylinder" size="{bt.CAP_D / 2:.5f} {bt.CAP_H / 2:.5f}" '

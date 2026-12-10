@@ -1,0 +1,266 @@
+{
+ "world": {
+  "table_top_z": 0.7582551115455545,
+  "lift_m": 0.3,
+  "start_pose": "carry",
+  "bottle_xy": [
+   0.40410885061964363,
+   -0.08690639858708389
+  ],
+  "bottle_yaw": -0.3213185332446637,
+  "bottle_mass": 0.3549582906585587,
+  "bottle_fixed": true,
+  "bottle_friction": 0.6,
+  "cap_friction": 0.20259242870403268,
+  "cap_mass": 0.003,
+  "cap_surface_friction": 1.0,
+  "thread_lead": 0.003,
+  "turns_to_release": 1.0,
+  "marker_id": 7,
+  "marker_size": 0.06,
+  "marker_offset": [
+   0.06,
+   0.09
+  ],
+  "seed": 540765343
+ },
+ "config": {
+  "stroke_deg": 80.0,
+  "turns_target": 1.15,
+  "max_strokes": 9,
+  "twist_speed": 0.9,
+  "return_speed": 1.4,
+  "approach_speed": 0.03,
+  "joint_speed": 0.5,
+  "grip_settle_s": 0.6,
+  "cap_hover": 0.04,
+  "cap_grasp_dz": 0.009,
+  "cap_clear": 0.01,
+  "cap_lift": 0.03,
+  "body_standoff": 0.05,
+  "body_depth": 0.0,
+  "body_pitch_deg": [
+   0.0,
+   10.0,
+   20.0
+  ],
+  "approach_yaws_deg": [
+   90,
+   100,
+   110,
+   120,
+   130,
+   140,
+   150,
+   160,
+   170,
+   180
+  ],
+  "twist_starts_deg": [
+   -180,
+   -165,
+   -150,
+   -135,
+   -120,
+   -105,
+   -90,
+   -75,
+   -60,
+   -45,
+   -30,
+   -15,
+   0,
+   15,
+   30,
+   45,
+   60,
+   75,
+   90,
+   105,
+   120,
+   135,
+   150,
+   165
+  ],
+  "min_margin": 0.05,
+  "clearance": 0.003,
+  "closed_clearance": 0.0003,
+  "abort_tilt_deg": 12.0,
+  "abort_twist_lag": 0.35,
+  "use_release_oracle": true
+ },
+ "score": {
+  "cap_turn_deg": 430.0,
+  "cap_released": true,
+  "cap_rise": 0.033,
+  "bottle_tilt_deg": 0.0,
+  "cap_to_right_pad_mm": 11.4,
+  "cap_above_seat_mm": 33.0,
+  "cap_in_hand": true,
+  "success": true,
+  "stage": "done",
+  "aborted": false,
+  "abort_reason": "",
+  "strokes": 6,
+  "released_after_stroke": 6,
+  "commanded_turn_deg": 480.0,
+  "max_tilt_deg": 0.0,
+  "max_twist_lag_deg": 2.88,
+  "per_stroke": [
+   {
+    "stroke": 1,
+    "commanded_deg": 80.0,
+    "grasp_err_mm": 1.47,
+    "grasp_err_deg": 0.76,
+    "end_err_mm": 2.18,
+    "end_err_deg": 0.43,
+    "cap_turned_deg": 69.7
+   },
+   {
+    "stroke": 2,
+    "commanded_deg": 80.0,
+    "grasp_err_mm": 1.07,
+    "grasp_err_deg": 0.65,
+    "end_err_mm": 1.85,
+    "end_err_deg": 0.38,
+    "cap_turned_deg": 70.0
+   },
+   {
+    "stroke": 3,
+    "commanded_deg": 80.0,
+    "grasp_err_mm": 1.07,
+    "grasp_err_deg": 0.65,
+    "end_err_mm": 1.54,
+    "end_err_deg": 0.31,
+    "cap_turned_deg": 71.0
+   },
+   {
+    "stroke": 4,
+    "commanded_deg": 80.0,
+    "grasp_err_mm": 1.08,
+    "grasp_err_deg": 0.66,
+    "end_err_mm": 1.47,
+    "end_err_deg": 0.31,
+    "cap_turned_deg": 71.0
+   },
+   {
+    "stroke": 5,
+    "commanded_deg": 80.0,
+    "grasp_err_mm": 1.08,
+    "grasp_err_deg": 0.66,
+    "end_err_mm": 1.37,
+    "end_err_deg": 0.31,
+    "cap_turned_deg": 70.9
+   },
+   {
+    "stroke": 6,
+    "commanded_deg": 80.0,
+    "grasp_err_mm": 1.08,
+    "grasp_err_deg": 0.66,
+    "end_err_mm": 0.28,
+    "end_err_deg": 0.29,
+    "cap_turned_deg": 77.9
+   }
+  ]
+ },
+ "stiff_thread_diagnostic": true,
+ "bottle_pose_source": "perception",
+ "perception": {
+  "detected": true,
+  "method": "plane",
+  "corners_px": [
+   [
+    350.43988037109375,
+    292.6519775390625
+   ],
+   [
+    359.3162841796875,
+    267.3618469238281
+   ],
+   [
+    389.3285217285156,
+    276.5093994140625
+   ],
+   [
+    382.4674987792969,
+    302.4899597167969
+   ]
+  ],
+  "reproj_err_px": 0.5572417552142066,
+  "pnp_reproj_err_px": 0.09502107460898356,
+  "marker_side_px": 29.63843773522865,
+  "range_m": 0.6755278176059067,
+  "tilt_deg": 0.8737306583214947,
+  "ippe_ambiguity": 6.0169870343787135,
+  "plane_vs_pnp_mm": 9.770976180632193,
+  "table_z_used": 0.7582551115455545,
+  "T_base_marker": [
+   [
+    0.939573991683903,
+    0.3423458983998158,
+    0.0,
+    0.48917452355104696
+   ],
+   [
+    -0.3423458983998158,
+    0.939573991683903,
+    0.0,
+    -0.02053619913846683
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.7592551115455545
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "confidence": 0.6772342715253253,
+  "xy_error_mm": 3.16
+ },
+ "T_bottle_used": [
+  [
+   0.93957,
+   0.34235,
+   0.0,
+   0.40199
+  ],
+  [
+   -0.34235,
+   0.93957,
+   0.0,
+   -0.08456
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   0.75826
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "physics": true,
+ "has_bottle_scene": true,
+ "wall_s": 34.4,
+ "plan": {
+  "approach_yaw_deg": 110.0,
+  "approach_pitch_deg": 10.0,
+  "twist0_deg": 150.0,
+  "n_strokes": 6,
+  "margins": {
+   "left": 0.5844094218228415,
+   "right": 0.15070301551256227
+  }
+ },
+ "name": "rand_00"
+}

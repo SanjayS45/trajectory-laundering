@@ -31,6 +31,7 @@ def main():
     ap.add_argument("--stroke", type=float, default=None, help="stroke angle, deg")
     a = ap.parse_args()
 
+    bt.align_deploy_paths()
     world = WorldParams()
     cfg = bt.TaskConfig() if a.stroke is None else bt.TaskConfig(stroke_deg=a.stroke)
     with HexSim(world=world, robot=RobotParams()) as sim:

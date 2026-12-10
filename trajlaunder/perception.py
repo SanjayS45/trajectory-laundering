@@ -45,7 +45,14 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 
 def _find_deploy() -> Path:
-    """First populated deploy checkout: robot/ (team copy) then external/."""
+    """The deploy checkout matching the installed ``hexfellow_deploy`` package
+    (see hexsim._find_deploy), else the first populated one."""
+    import importlib.util
+    spec = importlib.util.find_spec("hexfellow_deploy")
+    if spec is not None and spec.origin:
+        for parent in Path(spec.origin).resolve().parents:
+            if (parent / "configs/controller/umi_pink_real.yaml").exists():
+                return parent
     for cand in (PROJECT / "robot" / "hexfellow-deploy-106",
                  PROJECT / "external" / "hexfellow-deploy-106"):
         if (cand / "configs/controller/umi_pink_real.yaml").exists():

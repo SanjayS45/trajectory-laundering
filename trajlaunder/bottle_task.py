@@ -33,6 +33,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 
@@ -708,3 +709,34 @@ def perceive_bottle(sim, world, log=print):
     except Exception as e:      # noqa: BLE001 -- any perception failure -> flagged fallback
         log(f"  perception unavailable ({type(e).__name__}: {e}); USING GROUND TRUTH")
         return true_bottle_T(world), f"ground_truth ({type(e).__name__}: {str(e)[:120]})", {}
+
+
+def align_deploy_paths(log=print) -> str | None:
+    """Point hexsim's deploy paths at the checkout whose package is imported.
+
+    hexsim picks the first populated checkout (robot/ before external/), but
+    the running interpreter imports ``hexfellow_deploy`` from one specific
+    checkout, and its scene builder refuses robot resources from another
+    commit ("Robot source commit differs from scene's pinned source"). When
+    the two differ, use the imported one. Returns a note when it changed
+    anything (recorded in the run output), else None.
+    """
+    from . import hexsim
+    from hexfellow_deploy.robot import upstream
+    root = Path(upstream.PROJECT_ROOT).resolve()
+    if Path(hexsim.HEX).resolve() == root:
+        return None
+    old = hexsim.HEX
+    for name in ("CONTROLLER", "BASE_SCENE", "URDF", "ASSEMBLY", "CARRY_POSE"):
+        v = getattr(hexsim, name, None)
+        if v is not None:
+            setattr(hexsim, name, root / Path(v).relative_to(old))
+    hexsim.HEX = root
+    note = f"hexsim deploy paths moved from {old} to the imported checkout {root}"
+    log("  " + note)
+    try:
+        from . import hexreach
+        hexreach._model.cache_clear()
+    except Exception:          # noqa: BLE001
+        pass
+    return note

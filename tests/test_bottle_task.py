@@ -15,6 +15,7 @@ from trajlaunder import hexreach as hr  # noqa: E402
 from trajlaunder import hexsim  # noqa: E402
 from trajlaunder.bottle import Bottle, strokes_needed  # noqa: E402
 
+bt.align_deploy_paths(log=lambda *a: None)
 BOTTLE_SCENE = hasattr(hexsim.HexSim, "cap_turn_angle")
 J7_LIMIT = 0.768          # rad, deploy model (the URDF says 0.785; the model keeps a margin)
 
