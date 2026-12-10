@@ -155,12 +155,25 @@ def test_controller_rejection_is_reported(panel_factory):
 def test_targets_refused_when_a_gripper_is_reported(panel_factory):
     """maver-mac would send gripper_open=0 (close) with every target: refuse while a gripper is present."""
     session, panel = panel_factory()
+    session.options.backend = "hardware"
     row = session.topics["feedback"].get()
     row["measured"]["gripper_state"] = {"left": "open", "right": "absent"}
     session.topics["feedback"].put(row)
     code, body = post(panel, "/api/target", {"left": {"position_m": [0.3, 0.2, 0.8]}})
     assert code == 409 and "gripper" in body["error"]
     assert session.topics["request"].get() is None
+
+
+def test_simulator_accepts_targets_although_it_reports_a_gripper(panel_factory):
+    """The simulator derives gripper_state from MuJoCo jaw encoders and can never say 'absent'; with no hardware
+    gripper to close, the guard applies to the real robot only."""
+    session, panel = panel_factory()
+    assert session.options.backend == "simulation"
+    row = session.topics["feedback"].get()
+    row["measured"]["gripper_state"] = {"left": "open", "right": "open"}
+    session.topics["feedback"].put(row)
+    code, body = post(panel, "/api/target", {"left": {"position_m": [0.3, 0.2, 0.8]}})
+    assert not (code == 409 and "gripper" in body.get("error", ""))
 
 
 def test_backend_fault_without_message_is_a_fault(panel_factory):

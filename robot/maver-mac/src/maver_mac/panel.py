@@ -236,7 +236,9 @@ class PanelServer:
         # deploy drops it only for hands whose gripper is 'absent'. If a GP80 is fitted and configured,
         # that 0 would close it on every move: refuse instead of commanding a gripper by accident.
         fitted = {side: state for side, state in (measured.get("gripper_state") or {}).items() if state != "absent"}
-        if fitted:
+        # The simulator derives gripper_state from MuJoCo jaw encoders and can never report 'absent'; there is no
+        # hardware gripper to close, so the guard applies to the real robot only.
+        if fitted and self.session.options.backend != "simulation":
             raise RequestError(f"gripper reported on {sorted(fitted)} ({fitted}); maver-mac has no gripper "
                                "control yet, so arm targets are refused rather than closing it by accident")
         current = self._tcp(measured)
