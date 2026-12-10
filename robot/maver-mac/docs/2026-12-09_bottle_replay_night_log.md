@@ -98,7 +98,12 @@ Measured constants: the flange to pad centre is 13.5 cm, giving `pad_z = 0.005`.
   - the gripper pad / TCP model (which way the fingers point in the TCP frame);
   - the sign of y somewhere between the tag frame and base;
   - the circle offset along tag +x on the iPad: the sheet was designed for paper; on the iPad the circle is scaled by the measured tag size.
-- **Next step: measure, don't guess.** Hover one hand over the cap (a fixed `handeye_hover.py` with a reachable pose), photograph it with the head camera, and compare the hand's pixel position against the projected cap. Then set `pad_shift` (or fix the mount) from that measurement. The user's rule: no hard-coded bottle offsets; the position must come from the tag.
+- **Narrowed down after the session (from the 00:49 logs, no robot):**
+  - The hands went where they were told. The measured TCP during the grasp was (0.515, 0.07–0.08, 0.81) for the left hand, and (0.512, 0.058, 0.916) for the right. Vision's cap for that run was (0.520, 0.063, 0.927) (`runs/vision_20261210_004420/bottle.json`). So the arm, the IK and the replay are fine.
+  - In `runs/vision_20261210_004420/overlay.jpg` the projected cap and table points land **on the real bottle**. So the tag detection, triangulation and circle offset are right in the camera's own frame.
+  - That leaves the **camera → base transform** (`T_base_from_camera`: the provisional mount `zed_landmark_candidate_20260930.json` plus lift FK). An overlay can't reveal an error there, because it projects through the same camera. A camera yaw error of about 11° gives 10 cm sideways at 0.5 m. Also check the lift: that vision run took its lift value (0.422 m) from the last session log, not a live reading.
+- **Next step: hand-eye calibration (measured, not hard-coded).** Tape a second tag (e.g. DICT_4X4_50 id 1) flat on one gripper. Move that arm to 6–10 known poses (`arm_pose.py`), and at each pose detect the tag with the head camera. Then solve for `T_mount_from_camera` (e.g. `cv2.calibrateHandEye`, or least squares on the tag positions against FK). Replace the provisional mount file with the result. This is the next thing to build.
+- **Older idea, still valid as a check:** Hover one hand over the cap (a fixed `handeye_hover.py` with a reachable pose), photograph it with the head camera, and compare the hand's pixel position against the projected cap. Then set `pad_shift` (or fix the mount) from that measurement. The user's rule: no hard-coded bottle offsets; the position must come from the tag.
 
 ---
 
