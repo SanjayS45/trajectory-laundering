@@ -140,6 +140,7 @@ def main(argv=None):
     mon = sub.add_parser("monitor", help="read-only live view of the real robot")
     mon.add_argument("-i", "--interface", required=True)
     mon.add_argument("--seconds", type=float, default=None)
+    mon.add_argument("--output", type=Path, help="directory for the read-only JSONL telemetry")
 
     args = parser.parse_args(argv)
     from .session import LAB_ROBOT_CONFIG, Session, SessionOptions
@@ -149,7 +150,7 @@ def main(argv=None):
         raise SystemExit(0 if passed else 2)
     if args.command == "monitor":
         from . import monitor
-        monitor.run(args.interface, args.seconds, _run_dir("monitor"))
+        monitor.run(args.interface, args.seconds, args.output or _run_dir("monitor"))
         return
 
     hardware = args.command == "robot"

@@ -99,7 +99,7 @@ def split_bottle_neck(root, bottle):
     )
 
 
-def build(hunter, fixture, out):
+def build(hunter, fixture, out, *, configure_scene=None):
     tree = ET.parse(ROBOT)
     root = tree.getroot()
     for m in root.findall("asset/mesh[@file]"):
@@ -164,6 +164,8 @@ def build(hunter, fixture, out):
         + fixture.get("bottle_placement_adjustment_m", [0.0, 0.0, 0.0])
     )
     bottle.set("pos", vec(center))
+    if configure_scene is not None:
+        configure_scene(root, bottle)
     if "cap_thread" in fixture:
         if fixture["cap_thread"].get("bottle_geometry") == "separate_neck":
             split_bottle_neck(root, bottle)

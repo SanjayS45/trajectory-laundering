@@ -15,7 +15,7 @@ maver-mac = "maver_mac.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
-replay = ["mcap>=1.2"]   # only for scripts/replay_umi.py prepare (reads the recordings)
+replay = ["mcap>=1.2", "protobuf>=5,<7", "opencv-python-headless==4.11.0.86", "pillow>=10.1", "imageio-ffmpeg>=0.6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

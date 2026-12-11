@@ -1,0 +1,205 @@
+{
+  "mode": "OFFLINE ONLY",
+  "mount": "cad",
+  "inputs": [
+    "runs/robot_api_20261210_134023/control.jsonl",
+    "runs/replay_20261210_134030/bottle.json",
+    "runs/replay_filtered/preview_01/trajectory.npz"
+  ],
+  "source": {
+    "schema": "bimanual-audit-v1",
+    "session": "UMI005_20261121T223458Z",
+    "full": false,
+    "poses": 1977,
+    "samples": {
+      "observed": 11171,
+      "estimated": 0,
+      "review": 473
+    }
+  },
+  "location": {
+    "cap_m": [
+      0.4852,
+      0.0031,
+      0.855
+    ],
+    "table_z_m": 0.67,
+    "lift_m": 0.3,
+    "table_z_source": "measured robot-base override",
+    "cap_height_m": 0.185,
+    "tag_frames": 8,
+    "mono_frames": 0,
+    "tag_side_mm": 79.7,
+    "tilt_deg": 2.6,
+    "problems": []
+  },
+  "fixture": {
+    "sim_tag_xyz_m": [
+      0.4852,
+      0.1326125,
+      0.6703
+    ],
+    "sim_tag_yaw_rad": -1.5707963267948966,
+    "sim_lift_m": 0.3,
+    "black_square_m": 0.07970000000000001,
+    "id": 0,
+    "dictionary": "DICT_4X4_50",
+    "bottle_center_in_tag_m": [
+      0.1295125,
+      0,
+      0.0097
+    ],
+    "physics_step_s": 0.0005,
+    "cap_thread": {
+      "lead_m_per_turn": 0.003,
+      "turns_to_release": 1.0,
+      "bottle_geometry": "separate_neck"
+    }
+  },
+  "edge_m": 0.3,
+  "synthetic_vision": {
+    "mode": "synthetic rectified stereo, not an extrinsic calibration",
+    "cap_m": [
+      0.4866253566374988,
+      0.003634551568898081,
+      0.855
+    ],
+    "xy_residual_mm": 1.5222965952379928,
+    "plane_z_m": 0.6701282185541099,
+    "tilt_deg": 1.2087172773373698,
+    "side_mm": 79.41804048570911
+  },
+  "nominal_pad_m": [
+    0,
+    0,
+    0.005
+  ],
+  "cad_pad_m": {
+    "left": [
+      -0.05567781689999999,
+      2.0869467399997503e-05,
+      -0.003198663899999956
+    ],
+    "right": [
+      -0.05567781689999998,
+      -2.086946740001364e-05,
+      -0.003198663900000044
+    ]
+  },
+  "gripper_flags": {
+    "left": {
+      "clamped": 172,
+      "rate_limited": 134
+    },
+    "right": {
+      "clamped": 1931,
+      "rate_limited": 1630
+    }
+  },
+  "ik": {
+    "left": {
+      "checked": 2292,
+      "misses": 0,
+      "approach_misses": 0,
+      "first_miss": null,
+      "worst_mm_deg": [
+        0.9996897665995601,
+        0.5955863401552567
+      ]
+    },
+    "right": {
+      "checked": 2292,
+      "misses": 4,
+      "approach_misses": 4,
+      "first_miss": 300,
+      "worst_mm_deg": [
+        7.161881728498048,
+        3.3005418670852475
+      ]
+    }
+  },
+  "unmodified_finger_issues": [
+    "left jaw opening outside driver range",
+    "left shear would be clipped",
+    "left finger speed above 30 deg/s",
+    "right shear would be clipped",
+    "right finger speed above 30 deg/s"
+  ],
+  "events": {
+    "bottle / left_umi": {
+      "first": {
+        "step": 748,
+        "stage": "Replay",
+        "sim_s": 14.96,
+        "recording_s": 3.596
+      },
+      "frames": 31
+    },
+    "cap / table": {
+      "first": {
+        "step": 802,
+        "stage": "Replay",
+        "sim_s": 16.04,
+        "recording_s": 3.704
+      },
+      "frames": 3
+    },
+    "cap / other": {
+      "first": {
+        "step": 917,
+        "stage": "Replay",
+        "sim_s": 18.34,
+        "recording_s": 3.934
+      },
+      "frames": 7
+    },
+    "bottle / other": {
+      "first": {
+        "step": 917,
+        "stage": "Replay",
+        "sim_s": 18.34,
+        "recording_s": 3.934
+      },
+      "frames": 10534
+    }
+  },
+  "peak_tilt_deg": 104.84061605972212,
+  "first_tilt_over_15": {
+    "step": 774,
+    "stage": "Replay",
+    "sim_s": 15.48,
+    "recording_s": 3.648
+  },
+  "cap_released": null,
+  "peak_turns": 2.0549459126502536e-08,
+  "hands": {
+    "left": {
+      "median_to_original_target_mm": 8.871803447782646,
+      "offset_mm": [
+        6.310578737880823,
+        5.413794522649949,
+        -0.7280727177753632
+      ],
+      "pad_min_over_table_mm": [
+        84.23,
+        62.83
+      ],
+      "peak_arm_error_mm": 6.394016085563889
+    },
+    "right": {
+      "median_to_original_target_mm": 25.032567395897452,
+      "offset_mm": [
+        2.2189858941837337,
+        -1.2710476560741868,
+        3.5648609485962046
+      ],
+      "pad_min_over_table_mm": [
+        17.37,
+        17.15
+      ],
+      "peak_arm_error_mm": 8.119726464008618
+    }
+  },
+  "samples": 11451,
+  "duration_s": 229.02
+}

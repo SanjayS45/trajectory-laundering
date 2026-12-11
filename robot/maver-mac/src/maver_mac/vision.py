@@ -157,9 +157,17 @@ def pnp_centre(corners_px, K, side_m):
 
 
 # ------------------------------------------------------------------ capture
+def ffmpeg_path():
+    """Use the environment's AVFoundation build even without shell activation."""
+    if path := shutil.which("ffmpeg"):
+        return path
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
 def find_zed_index():
     """AVFoundation device index of the 'ZED 2i' (macOS)."""
-    out = subprocess.run(["ffmpeg", "-hide_banner", "-f", "avfoundation", "-list_devices", "true", "-i", ""],
+    out = subprocess.run([ffmpeg_path(), "-hide_banner", "-f", "avfoundation", "-list_devices", "true", "-i", ""],
                          capture_output=True, text=True, timeout=20).stderr
     video = out.split("audio devices")[0]
     for line in video.splitlines():
@@ -172,12 +180,9 @@ def capture(n=8, skip=3):
     """n side-by-side 3840x1080 BGR frames from the ZED (the first `skip` are dropped: the camera's first frames are
     often partial)."""
     import cv2
-    if not shutil.which("ffmpeg"):
-        raise RuntimeError("ffmpeg is required for the ZED capture (brew install ffmpeg)")
-    idx = find_zed_index()
     with tempfile.TemporaryDirectory() as tmp:
-        cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "avfoundation", "-framerate", "15",
-               "-video_size", f"{2 * SIZE[0]}x{SIZE[1]}", "-pixel_format", "nv12", "-i", str(idx),
+        cmd = [ffmpeg_path(), "-hide_banner", "-loglevel", "error", "-f", "avfoundation", "-framerate", "15",
+               "-video_size", f"{2 * SIZE[0]}x{SIZE[1]}", "-pixel_format", "nv12", "-i", "ZED 2i:none", "-fps_mode", "passthrough",
                "-frames:v", str(n + skip), str(Path(tmp) / "f%03d.png")]
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
         files = sorted(Path(tmp).glob("f*.png"))[skip:]
@@ -304,12 +309,12 @@ def make_sheet(path, tag_id=SHEET_TAG_ID, dictionary=DICTIONARY, dpi=300):
     draw.line([cx, cy - 12, cx, cy + 12], fill=0, width=3)
     bar_y = int(H * 0.92)
     draw.line([int(20 * mm), bar_y, int(70 * mm), bar_y], fill=0, width=6)
-    draw.text((int(20 * mm), bar_y + 10), "50 mm: check with a ruler after printing", fill=0, font=font)
-    draw.text((int(20 * mm), int(10 * mm)), f"Bottle sheet: {dictionary} id {tag_id}, tag {SHEET_TAG_M * 1000:.0f} mm, "
+    draw.text((int(20 * mm), bar_y + 10), "50 mm   Check with a ruler after printing", fill=0, font=font)
+    draw.text((int(20 * mm), int(10 * mm)), f"HexFellow    /    {dictionary} id {tag_id}, tag {SHEET_TAG_M * 1000:.0f} mm, "
               f"bottle centre {SHEET_BOTTLE_OFFSET_M * 1000:.0f} mm right of tag centre", fill=0, font=font)
-    draw.text((int(20 * mm), int(16 * mm)), "Stand the bottle on the circle. This edge goes AWAY from the robot.",
+    draw.text((int(20 * mm), int(16 * mm)), "Stand the empty bottle on the circle. Rotate the sheet so the tag is farther from the robot than the bottle.",
               fill=0, font=font)
-    draw.text((int(20 * mm), int(H * 0.86)), "ROBOT SIDE (this edge toward the robot)", fill=0, font=font)
+    draw.text((int(20 * mm), int(H * 0.86)), "Print at 100% on US Letter. Keep the whole tag visible to both cameras.", fill=0, font=font)
     if str(path).lower().endswith(".pdf"):
         img.save(path, "PDF", resolution=dpi)
     else:

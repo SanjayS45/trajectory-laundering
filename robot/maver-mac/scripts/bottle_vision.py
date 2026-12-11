@@ -6,7 +6,7 @@
     # 2. What does the head camera see? Lists every tag (both dictionaries) with its position in the robot base frame
     .venv/bin/python scripts/bottle_vision.py see
 
-    # 3. Put the sheet flat on the table (tag toward the robot), stand the bottle on the circle, then:
+    # 3. Put the sheet flat on the table (tag farther from the robot than the bottle), stand the bottle on the circle, then:
     .venv/bin/python scripts/bottle_vision.py locate --cap-height 0.195
     #    --cap-height: table top to the middle of the cap (m), measured once for your bottle.
     #    Writes runs/vision_<time>/bottle.json (+ overlay.jpg) and prints the replay arguments. Then:

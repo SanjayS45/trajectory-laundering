@@ -4,6 +4,133 @@
 (swerve base, Theta lift, two Archer X7 arms). It only runs on Ubuntu.
 **maver-mac** runs that same software on macOS (Apple Silicon), with extra tools:
 
+## Local Mac setup for UMI005 session 2
+
+**Full physical replay is blocked for the Dec 10 recording.** The team filter withheld
+473 left-hand positions in three intervals. The longest interior loss runs from 25.00 to
+26.69 s. The old prepared file interpolated through it. The new preparation retains two
+independent previews and leaves the old file untouched. Neither preview authorizes motion.
+
+### Reproduce the offline check
+
+From `robot/maver-mac` in a full checkout, install the replay extras using the existing
+setup script. Keep the robot session closed during preparation, IK tests, rendering and
+simulation. Replace the output directory below with an unused one on each run.
+
+```bash
+.venv/bin/python scripts/replay_umi.py prepare runs/recordings/UMI005_20261121T223458Z --out runs/replay_filtered
+```
+
+This command exits nonzero when the full recording fails. Read `decision.json`,
+`segments.csv`, and the per-preview `report.json`. The filter checks both hands on the
+same clock and uses the accepted or repaired XYZ values from the team's timeline. It
+checks orientations and encoder freshness before resampling. A gap in either hand splits
+both hands. No smoothing crosses the boundary. The original timestamps and head reference
+are preserved. The first preview covers the measured contact windows at 4–22 s (left)
+and 7–15 s (right). The second lacks that reference and cannot be anchored on its own.
+
+The commands below use **historical files from this Mac**. The check writes its report
+and exits 2 if a source, reach, geometry, speed or finger check blocks the run. The
+simulation independently allows offline inspection of a blocked preview.
+
+```bash
+preview=runs/replay_filtered/preview_01/trajectory.npz
+control=runs/robot_api_20261210_134023/control.jsonl
+bottle=runs/replay_20261210_134030/bottle.json
+.venv/bin/python scripts/check_recording.py "$preview" --control "$control" --bottle "$bottle" --baseline --out runs/replay_filtered/preview_01-ik.json
+.venv/bin/python scripts/replay_offline.py --trajectory "$preview" --control "$control" --bottle "$bottle"
+```
+
+The diagnostic uses the archived job's 90 mm hold offset, 5 mm pad offset and zero pad shift.
+The original 422 mm lift and rest angles produced 353 left-arm misses in 441 preview
+checks. With the measured 300 mm lift and 14 measured arm angles both arms passed
+2,197 targets each at the arm command rate. The minimum modeled pad-center clearance
+was 46 mm. Those samples do not test the approach, collisions or real contact.
+The right gripper shear would be limited on 17.59% of samples and the right finger
+speed exceeds 30°/s on 7.68%. Revisit the encoder mapping and timing before replay.
+
+MuJoCo starts at the first solved pose in free air. The GP80 jaws use binary commands
+from recorded holds. The simulation saves the continuous UMI signals separately.
+For a video, pass the simulator output directory and an MP4 destination to
+`scripts/render_offline.py`. No arguments to `replay_offline.py` selects the original,
+unaudited baseline for comparison only.
+
+### UMI contact rehearsal and quick lab recheck
+
+Watch the [33-second rehearsal video](docs/umi005-rehearsal/UMI005-lab-rehearsal.mp4).
+At 0:08 in the video, watch the left gripper on the CAD side. Its finger housing
+contacts the bottle before the pads surround it. The bottle tips in simulation.
+Compare the [CAD result](docs/umi005-rehearsal/CAD-report.json) with the
+[nominal result](docs/umi005-rehearsal/Nominal-report.json). The
+[source filter report](docs/umi005-rehearsal/Source-filter.json) gives the three
+withheld intervals and the two retained previews. Watching this saved run
+requires only a video player. Regenerating it requires the recording, CAD,
+and archived setup files described below.
+
+For the Dec 10 lab rehearsal, the optional CAD inputs are Hunter’s two
+actuated MuJoCo XML files and their sibling `meshes` directory. The full checkout
+must contain the team's `bottle-replay/work/umi-demo` and wrist-run assets.
+Use the existing Mac virtual environment with no controller session active.
+
+```bash
+export HUNTER_DIR="/path/to/Hunters/mujoco"
+.venv/bin/python scripts/recheck_lab.py
+.venv/bin/python scripts/recheck_lab.py --simulate
+```
+
+The first command repeats the archived IK and finger checks. The second also
+runs both contact simulations and renders the comparison. For another archived
+setup supply matching `--control` and `--bottle` paths. Each invocation makes a
+new `runs/recheck_*` folder. Both use the first audited preview, which retains
+the reference intervals of session 2. The comparison continues after IK misses
+for diagnosis. A finished check never authorizes or sends robot motion.
+
+Once the operator has resolved the previous shutdown fault, the optional
+`--capture` mode runs the Mac preflight, reads monitor telemetry and captures
+a new stereo observation. Supply `--table-z`, `--cap-height` and `--edge-m` in
+metres. The cap height is measured from the tabletop to the cap center.
+The edge is the near edge along base X. Use `-i` for a specific wired interface.
+Inspect `vision/overlay.jpg` and compare base-frame coordinates with an independent
+measurement. Add `--simulate` to repeat the contact comparison for that placement.
+
+Each run uses the same recorded motions and both of Hunter's actuated grippers.
+The nominal mapping assumes a pad 5 mm in front of the deployment TCP. The CAD
+mapping uses the mirrored fixed sites and the simulated mechanisms move with
+shear. Their actual pad motion can differ from either fixed reference. The two
+simulations include the sampled joint state, lift, up/across/down approach, driver
+clamp and rate planner, table, spacer, free bottle and a passive cap thread. The
+reported contact events use penetrating geom pairs. Positive-margin pad forces
+can exist before penetration. This is a simulated position controller with gravity
+compensation, not a test of the physical driver or a complete collision certificate.
+
+The saved placement includes 8/8 tag detections and measured table and cap heights.
+The separate synthetic stereo projection only tests the detector and triangulation
+on ideal rectified images. It cannot validate the real camera-to-base calibration.
+The archive lacks sheet yaw and table depth, so the simulation defaults to −90°
+and 0.30 m. The bottle shape, 10 mm spacer height, 48 mm spacer radius and
+one-turn thread with 3 mm lead are approximations. On the archived run the CAD
+right arm missed four approach targets. The left finger base caught the bottle
+around recording 3.596 s. Neither mapping demonstrated cap removal.
+
+### At the lab
+
+Have the operator investigate the previous controller/shutdown fault before any
+further robot session. Recheck camera-to-base alignment against a measured target
+and confirm the real table, grippers, and bottle geometry. The saved tag observation
+and historical joint state cannot establish the present setup. Never run a renderer
+or a second heavy Python process during a live control session.
+
+`scripts/lab_check.py` checks the wired link, controllers, ZED and power without
+requesting motion. The anchored path uses the current lift and both arms on each job.
+It refuses stale or incomplete measurements, a lift mismatch over 5 mm or a change of
+more than 0.01 rad in any arm joint after the reach check. It uses the requested pad
+shift for IK and keeps the 30 mm table guard. Real gripper commands outside the driver's
+range or speed limits are refused. Recalibrate contact intervals for another recording.
+
+The local launcher requires an explicit interface, on-site and empty-jaw
+confirmations, a fresh reading of at least 20% charge with the robot unplugged,
+and one operator confirmation. It does not auto-clear stops or retry motion.
+
 | What you can do | Command |
 |---|---|
 | Practise safely in the simulator | `maver-mac sim drag` / `maver-mac sim api` |
@@ -334,8 +461,8 @@ To prepare the recording offline:
 .venv/bin/python scripts/replay_umi.py prepare "/path/to/recording/session"
 ```
 
-This writes `runs/replay_prep_<time>/trajectory.npz` and prints a report: how far each hand travels, and how often
-the motion would exceed the robot's speed limits. Use `report <trajectory.npz> --start-at S --duration S` to look at
+A full source pass writes `runs/replay_prep_<time>/trajectory.npz` and `report.json`.
+Withheld intervals produce separate offline previews. See the decision file before using any output. Use `report <trajectory.npz> --start-at S --duration S` to look at
 part of the recording (S is seconds of the *recording*).
 
 On the real robot, do the steps in this order. Each one is a new kind of motion: do one, check its result, and only
@@ -374,15 +501,23 @@ robot. Like the replay, run it while **no** robot session is running.
 
 1. `.venv/bin/python scripts/bottle_vision.py sheet` writes `runs/bottle_sheet.pdf`. Print it at **100 %**
    (Actual size). The tag (DICT_4X4_50 id 0) must measure 80 mm and the bar 50 mm.
-2. Lay the sheet flat on the table about 0.45 m in front of the robot. The edge marked ROBOT SIDE goes toward the
-   robot. Stand the bottle on the circle (it sits to the right of the tag, so the bottle can't hide the tag).
+2. Lay the sheet flat on the table about 0.45 m in front of the robot. Stand the bottle on the circle. Turn the sheet so
+   the tag is farther from the robot than the bottle. Check that both eyes see all four corners.
 3. `.venv/bin/python scripts/bottle_vision.py see` lists every tag in view with its base-frame position. Use it to
    check the camera sees the sheet.
 4. `.venv/bin/python scripts/bottle_vision.py locate --cap-height H`, where H is measured once: table top to the
-   middle of the cap. It saves `runs/vision_<time>/bottle.json` and `overlay.jpg` (check that the red "cap" circle
+   cap target height. It saves `runs/vision_<time>/bottle.json` and `overlay.jpg` (check that the red "cap" circle
    sits on the cap) and prints the table and cap position.
 5. Replay with `--vision runs/vision_<time>/bottle.json --pad-z ...` (see section 5). The replay refuses if the
    file lists problems, or if the live lift differs by more than 5 mm from the lift height the bottle was located at.
+
+### Supervised full-trajectory launcher
+
+`scripts/run_now.py` expects a full audit in `runs/replay_filtered` or an explicit
+`--prepared` directory. It refuses an already running replay server to avoid loading a
+previous trajectory. Legacy NPZ files and preview-only exports fail the direct and
+queued physical launch paths. Use the offline commands above for this take.
+The measured table height sets base-frame z and stereo vision supplies x/y.
 
 How it works:
 - The raw stereo pair is rectified with the camera's factory calibration (`../configs/zed/SN32701991.conf`).

@@ -52,7 +52,7 @@ if session_running():
 # Heavy preparation runs at background QoS (slow cores); streaming is raised to "user initiated" in cmd_run.
 macos.set_thread_qos(macos.QOS_CLASS_BACKGROUND)
 
-from maver_mac import replay  # noqa: E402
+from maver_mac import replay, source_filter  # noqa: E402
 import numpy as np  # noqa: E402
 import umi_gripper_driver.driver, umi_gripper_driver.config, umi_gripper_driver.facts  # noqa: E402,F401
 import umi_gripper_driver.port, umi_gripper_driver.sim_board, umi_gripper_driver.loadcells  # noqa: E402,F401  (everything loads before the session)
@@ -95,12 +95,14 @@ def cmd_prepare(args):
     out = Path(args.out) if args.out else run_dir("replay_prep")
     out.mkdir(parents=True, exist_ok=True)
     print(f"reading {args.session} …", flush=True)
-    traj = replay.prepare(args.session, slowdown=args.slowdown, rate_hz=args.rate)
-    traj.save(out / "trajectory.npz")
-    rep = replay.report(traj)
-    (out / "report.json").write_text(json.dumps(dict(meta=traj.meta, report=rep), indent=2))
-    print_report(rep)
-    print(f"\ntrajectory: {out / 'trajectory.npz'}")
+    try:
+        result = source_filter.prepare(args.session, out, args.slowdown, args.rate)
+    except (ValueError, OSError, KeyError) as error:
+        sys.exit(f"Preparation refused: {error}")
+    print(json.dumps(result, indent=2))
+    if result["full_source"] != "passed":
+        sys.exit(f"Full recording blocked. See {out / 'decision.json'}. Separate previews are offline only.")
+    print(f"Source passed. Still requires robot checks. See {out / 'report.json'}")
 
 
 def cmd_report(args):
@@ -178,16 +180,22 @@ def check_holds(traj, start_at, duration, slowdown):
                  f"(with {GRIP_MARGIN_S:.0f} s margin). Prepare with a smaller --slowdown or replay a shorter part.")
 
 
-def check_anchor(args, traj):
-    """--cap: place the hands on a real bottle. Checks, before any session: the table guard and that deploy's own arm
-    model reaches every target within its joint limits. Returns (Placement, RobotMount)."""
+def check_anchor(args, traj, reacher, state, vision_lift=None):
+    """Check the exact mount and current measured posture before authorizing any motion."""
+    reacher.seed_live(state, vision_lift=vision_lift)
     from maver_mac import anchor
     if args.pad_z is None or args.table_z is None:
         sys.exit("--cap needs --pad-z (measured flange-to-pad distance minus 0.130 m) and --table-z (table top height)")
     if args.scale != 1.:
         sys.exit("--scale does not apply to an anchored replay (the hands go where the bottle is)")
     placement = anchor.Placement(cap_m=tuple(args.cap), hold_below_cap_m=args.hold_below, yaw_deg=args.yaw)
-    mount = anchor.RobotMount(pad_z_m=args.pad_z)
+    shift = np.asarray(getattr(args, "pad_shift", (0., 0., 0.)), dtype=float)
+    if (shift.shape != (3,) or not np.isfinite(shift).all() or len(args.cap) != 3
+            or not np.isfinite([*args.cap, args.table_z, args.yaw, args.hold_below, args.pad_z]).all()):
+        sys.exit("Invalid bottle or gripper geometry")
+    if not anchor.has_contacts(traj):
+        sys.exit("Missing bottle contact windows")
+    mount = anchor.RobotMount(pad_z_m=args.pad_z, pad_shift_g_m=tuple(shift))
     i0, i1 = traj.window(args.start_at, args.duration)
     targets, pads = anchor.anchored_targets(traj, placement, mount, i0, i1)
     problems = replay.check_table(pads, args.table_z) + replay.check_envelope(targets) + \
@@ -198,9 +206,8 @@ def check_anchor(args, traj):
         p = pads[s][1]
         print(f"  {s:5s} pads: lowest {p[:, 2].min():.3f} m ({(p[:, 2].min() - args.table_z) * 100:.1f} cm above the "
               f"table), x {p[:, 0].min():.2f}..{p[:, 0].max():.2f}, y {p[:, 1].min():.2f}..{p[:, 1].max():.2f} m")
-    reacher = anchor.Reach()            # loaded now, before the session: reused for the start path later
-    reach = reacher.check(targets, every=25)
-    print("  The arms start from rest: straight up to the table top + "
+    reach = reacher.check(targets, every=max(1, round(traj.rate_hz / replay.ARM_HZ)))
+    print("  The arms start from measured joints: straight up to the table top + "
           f"{replay.START_CLEAR_M:.2f} m, across, then down to the first pose (checked again once the session runs).")
     for s, r in reach.items():
         print(f"  {s:5s} reach (deploy's arm model): {r['checked'] - r['unreachable']}/{r['checked']} poses "
@@ -232,13 +239,9 @@ def apply_vision(args):
     return float(v["lift_m"])
 
 
-def check_start_path(player, reacher):
+def check_start_path(player, reacher, seed, lift):
     """Once the session runs: deploy's arm model must reach the whole up-across-down start path (10 points a leg)."""
-    joints = player.client.state().get("joints")
-    if not joints:
-        raise SystemExit("refused, nothing moved: the session does not report joint angles, so the start path can't "
-                         "be checked from the arm's real posture")
-    reacher.seed(joints)
+    reacher.seed_live(player.client.state(), vision_lift=lift, previous=seed)
     from scipy.spatial.transform import Rotation, Slerp
     wps = [{s: (np.asarray(player.tcp0[s]["position_m"]), np.asarray(player.tcp0[s]["quaternion_xyzw"]))
             for s in replay.SIDES}] + player.start_path()
@@ -301,16 +304,21 @@ def cmd_run(args):
         check_holds(traj, args.start_at, args.duration, traj.meta.get("slowdown", 1.))
     anchor_spec, reacher = None, None
     vision_lift = apply_vision(args)
-    if args.cap is not None:
-        placement, mount, reacher = check_anchor(args, traj)
-        anchor_spec = (placement, mount)
+    if arms or not args.sim_grippers:
+        source_filter.require_filtered(traj, anchored=arms and args.cap is not None)
+        if grips and not args.sim_grippers:
+            problems = source_filter.finger_issues(traj, args.start_at, args.duration)
+            if problems:
+                sys.exit("Physical gripper replay refused: " + "; ".join(problems))
+    if arms and args.cap is not None:
+        from maver_mac import anchor
+        reacher = anchor.Reach()  # load model before a live session starts
     client = wait_for_session() if arms else None
-    if vision_lift is not None and client is not None:
-        live = client.state().get("lift_m")
-        if live is None or abs(live - vision_lift) > VISION_LIFT_TOL_M:
-            sys.exit(f"refused, nothing moved: the bottle was located with the lift at {vision_lift:.3f} m but the "
-                     f"session's lift is {live} m (the head camera moves with the lift): locate it again")
-        print(f"  lift {live:.3f} m matches the bottle location's {vision_lift:.3f} m")
+    if reacher is not None:
+        state = client.state()
+        placement, mount, _ = check_anchor(args, traj, reacher, state, vision_lift)
+        anchor_spec = (placement, mount)
+        seed, lift = reacher.q0.copy(), state["lift_m"]
     log = Path(args.log_dir) if args.log_dir else run_dir("replay")
     what = " + ".join(x for x, on in (("arms", arms), ("grippers 003L/003R", grips)) if on)
     player = replay.Replayer(traj, client, {}, start_at=args.start_at, duration=args.duration, scale=args.scale,
@@ -318,7 +326,7 @@ def cmd_run(args):
     if arms:
         player.plan_arms()
         if reacher is not None:
-            check_start_path(player, reacher)
+            check_start_path(player, reacher, seed, lift)
         for s in replay.SIDES:
             p0 = player.tcp0[s]["position_m"]
             p = player.targets[s][0]
@@ -338,7 +346,7 @@ def cmd_run(args):
         if arms:
             player.plan_arms()     # again, right before moving: the arms may have been moved meanwhile
             if reacher is not None:
-                check_start_path(player, reacher)
+                check_start_path(player, reacher, seed, lift)
             state = client.state()
             if state.get("fault"):
                 sys.exit(f"session fault: {state['fault']}; nothing moved")
@@ -358,6 +366,8 @@ def cmd_run(args):
                 if args.sim_object is not None:
                     for g in grippers.values():
                         g.sim_board.switches["object"] = dict(jaw=args.sim_object, n_per_deg=2.0)
+        if reacher is not None:
+            reacher.seed_live(client.state(), vision_lift=lift, previous=seed)
         player.grippers = grippers
         summary = player.run()
     finally:
@@ -377,7 +387,7 @@ def cmd_run(args):
 
 
 # ------------------------------------------------------------------ serve: load once, iterate in seconds
-JOB_DEFAULTS = dict(start_at=0., duration=16., cap_height=0.175, hold_below=.10, yaw=0., pad_z=0.005,
+JOB_DEFAULTS = dict(start_at=0., duration=16., cap_height=0.175, table_z=None, hold_below=.10, yaw=0., pad_z=0.005,
                     pad_shift=[0., 0., 0.], mono_side_mm=None, countdown=5, reset=True, grippers=True)
 
 
@@ -399,6 +409,13 @@ def locate_bottle(stereo, lift, job, out):
                 raise
     scale = obs.side_stereo_m / vision.SHEET_TAG_M
     cap, table_z, tilt = vision.bottle_from_sheet(obs, job["cap_height"], vision.SHEET_BOTTLE_OFFSET_M * scale)
+    table_z_source = "camera tag plane"
+    if job.get("table_z") is not None:
+        # A measured table height in robot-base coordinates is more reliable than the provisional
+        # head-camera extrinsic. Preserve the stereo-derived x/y and replace z from the known plane.
+        table_z = float(job["table_z"])
+        cap[2] = table_z + float(job["cap_height"])
+        table_z_source = "measured robot-base override"
     problems = []
     if obs.frames < 4:
         problems.append(f"tag seen in only {obs.frames}/8 frames")
@@ -407,6 +424,7 @@ def locate_bottle(stereo, lift, job, out):
     if tilt > 12:
         problems.append(f"tag tilted {tilt:.0f} deg from flat")
     info = dict(cap_m=np.round(cap, 4).tolist(), table_z_m=round(float(table_z), 4), lift_m=round(lift, 4),
+                table_z_source=table_z_source, cap_height_m=float(job["cap_height"]),
                 tag_frames=obs.frames, mono_frames=getattr(obs, "mono_frames", 0),
                 tag_side_mm=round(obs.side_stereo_m * 1000, 1), tilt_deg=round(tilt, 1), problems=problems)
     out.mkdir(parents=True, exist_ok=True)
@@ -442,15 +460,10 @@ def cmd_serve(args):
     if not args.jaws_empty or not args.confirm_onsite_ready:
         sys.exit("serve moves the arms and the grippers: give --confirm-onsite-ready and --jaws-empty")
     traj = replay.Trajectory.load(args.trajectory)
+    source_filter.require_filtered(traj, anchored=True)
     stereo = vision.Stereo()
     vision.T_base_from_camera(0.4)                   # loads the robot model
     reacher = anchor.Reach()
-    q0_rest = reacher.q0.copy()
-
-    def fresh_reacher(*a, **k):                      # check_anchor reuses the loaded arm model, from its rest seed
-        reacher.q0 = q0_rest.copy()
-        return reacher
-    anchor.Reach = fresh_reacher
     jobs = Path(args.jobs)
     jobs.mkdir(parents=True, exist_ok=True)
     for old in jobs.glob("*.json"):
@@ -485,18 +498,24 @@ def cmd_serve(args):
                 state = client.state()
                 if state.get("fault"):
                     raise RuntimeError(f"session fault: {state['fault']}")
-                cap, table_z, info = locate_bottle(stereo, float(state["lift_m"]), job, log)
+                reacher.seed_live(state)
+                lift = state["lift_m"]
+                if job["grippers"]:
+                    issues = source_filter.finger_issues(traj, job["start_at"], job["duration"])
+                    if issues:
+                        raise ValueError("Gripper replay refused: " + "; ".join(issues))
+                cap, table_z, info = locate_bottle(stereo, lift, job, log)
                 print(f"  vision: cap {info['cap_m']} m, table {table_z:.3f} m (tag {info['tag_frames']}/8 frames"
                       f"{', one eye' if info['mono_frames'] else ''})", flush=True)
                 a = argparse.Namespace(cap=cap.tolist(), table_z=table_z, pad_z=job["pad_z"], scale=1.,
                                        hold_below=job["hold_below"], yaw=job["yaw"], start_at=job["start_at"],
-                                       duration=job["duration"])
-                placement, mount, _ = check_anchor(a, traj)
-                mount.pad_shift_g_m = tuple(job["pad_shift"])
+                                       duration=job["duration"], pad_shift=job["pad_shift"])
+                placement, mount, _ = check_anchor(a, traj, reacher, client.state(), lift)
+                seed = reacher.q0.copy()
                 player = replay.Replayer(traj, client, {}, start_at=job["start_at"], duration=job["duration"],
                                          log_dir=log, anchor=(placement, mount), table_z=table_z)
                 player.plan_arms()
-                check_start_path(player, reacher)
+                check_start_path(player, reacher, seed, lift)
                 if job["grippers"] and not grippers:
                     grippers = build_grippers(GRIPPER_BY_SIDE, log)
                     for side, g in grippers.items():
@@ -507,8 +526,7 @@ def cmd_serve(args):
                 for k in range(int(job["countdown"]), 0, -1):
                     print(f"  moving in {k} …", flush=True)
                     time.sleep(1.)
-                if client.state().get("fault"):
-                    raise RuntimeError("session fault before start")
+                reacher.seed_live(client.state(), vision_lift=lift, previous=seed)
                 player.grippers = grippers if job["grippers"] else {}
                 summary = player.run()
                 print(json.dumps({k: summary[k] for k in ("status", "reason", "wall_s")}), flush=True)

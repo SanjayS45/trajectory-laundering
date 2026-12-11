@@ -1,0 +1,67 @@
+{
+  "session": "UMI005_20261121T223458Z",
+  "full_source": "blocked",
+  "samples": {
+    "observed": 11171,
+    "estimated": 0,
+    "review": 473
+  },
+  "review": [
+    {
+      "session": "UMI005_20261121T223458Z",
+      "hand": "left",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "missing_boundary",
+      "estimated_samples": 0,
+      "start_s": 0.0,
+      "end_s": 3.0448970220000002,
+      "start_ns": 1795300498831576094,
+      "end_ns": 1795300501876473116
+    },
+    {
+      "session": "UMI005_20261121T223458Z",
+      "hand": "left",
+      "kind": "frozen_position_then_jump",
+      "decision": "review",
+      "reason": "interval_too_long",
+      "estimated_samples": 0,
+      "start_s": 25.000329782,
+      "end_s": 26.689853856000003,
+      "start_ns": 1795300523831905876,
+      "end_ns": 1795300525521429950
+    },
+    {
+      "session": "UMI005_20261121T223458Z",
+      "hand": "left",
+      "kind": "constant_position_review",
+      "decision": "review",
+      "reason": "constant_position_review",
+      "estimated_samples": 0,
+      "start_s": 64.200982072,
+      "end_s": 64.72382790600001,
+      "start_ns": 1795300563032558166,
+      "end_ns": 1795300563555404000
+    }
+  ],
+  "audit": {
+    "status": "blocked",
+    "reason": "Unresolved pose: left position withheld or missing at 0.000000 s"
+  },
+  "intervals": [
+    {
+      "poses": 1977,
+      "status": "offline_preview",
+      "start_s": 3.044897022,
+      "end_s": 25.000329782,
+      "file": "preview_01/trajectory.npz"
+    },
+    {
+      "poses": 3372,
+      "status": "offline_preview",
+      "start_s": 26.689853856,
+      "end_s": 64.189708217,
+      "file": "preview_02/trajectory.npz"
+    }
+  ]
+}

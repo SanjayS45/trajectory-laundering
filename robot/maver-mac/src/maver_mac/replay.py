@@ -313,38 +313,74 @@ def prepare(session_dir, slowdown=10., rate_hz=50.):
     """Recording -> Trajectory, `slowdown` times slower than real time, sampled at `rate_hz` in replay time."""
     if slowdown < 1:
         raise ValueError("slowdown must be >= 1 (the replay never runs faster than the recording)")
-    rec = read_recording(session_dir)
+    return resample(read_recording(session_dir), session_dir, slowdown, rate_hz)
+
+
+def resample(rec, session_dir, slowdown, rate_hz, *, vetted=None):
+    """Use the same recording clock and head reference for every vetted interval.
+    The legacy path is for offline comparisons only. Never interpolate through rejected wrists.
+    """
+    if not np.isfinite([slowdown, rate_hz]).all() or slowdown < 1 or rate_hz <= 0:
+        raise ValueError("Invalid slowdown or rate")
     poses, encoders = rec["poses"], rec["encoders"]
     t_start = max(a[0, 0] for a in [*poses.values(), *encoders.values()])
     t_end = min(a[-1, 0] for a in [*poses.values(), *encoders.values()])
     step = 1. / (rate_hz * slowdown)                        # recording seconds per replay sample
-    grid = np.arange(t_start, t_end, step)
+    if vetted is not None:
+        # Integer sample indices avoid accumulating float error on epoch timestamps.
+        grid = t_start + np.arange(0., t_end - t_start, step)
+    else:
+        grid = np.arange(t_start, t_end, step)
     pose_window = max(1, round(SMOOTH_S / step))
     finger_window = max(1, round(FINGER_SMOOTH_S / step))
 
-    def pose_on_grid(a):
-        valid, gaps = find_tracking_gaps(a[:, 0], a[:, 1:4])
-        good = a[valid]
+    def pose_on_grid(a, checked=False):
+        if checked:
+            good, gaps = a, []
+        else:
+            valid, gaps = find_tracking_gaps(a[:, 0], a[:, 1:4])
+            good = a[valid]
         p = np.stack([np.interp(grid, good[:, 0], good[:, 1 + c]) for c in range(3)], axis=1)
         q = Slerp(a[:, 0], Rotation.from_quat(a[:, 4:8]))(np.clip(grid, a[0, 0], a[-1, 0])).as_quat()
         return _moving_average(p, pose_window), _smooth_quaternions(q, pose_window), gaps
 
-    head_p, head_q, _ = pose_on_grid(poses["head"])
+    # Only head orientation defines forward. A stationary headset is valid.
+    _, head_q, _ = pose_on_grid(poses["head"], checked=True)
     first = grid - grid[0] <= FORWARD_WINDOW_S
     M = forward_axes(head_q[first])
+    if vetted is not None:
+        lo = max(vetted[s][0, 0] for s in SIDES)
+        hi = min(vetted[s][-1, 0] for s in SIDES)
+        grid = grid[(grid >= lo) & (grid <= hi)]
+        if len(grid) <= max(1, round(rate_hz / ARM_HZ)):
+            raise ValueError("Too few vetted samples to check arm speed")
+        for s in SIDES:
+            e = encoders[s]
+            stamps = e[(e[:, 0] >= lo) & (e[:, 0] <= hi), 0]
+            if (not len(stamps) or stamps[0]-lo > .030001 or hi-stamps[-1] > .030001
+                    or (np.diff(stamps) > .100001).any()):
+                raise ValueError(f"{s} native encoder coverage is insufficient")
     M_rot = Rotation.from_matrix(M)
     pos, quat, opening, shear, gaps, force = {}, {}, {}, {}, {}, {}
     for s in SIDES:
-        p, q, gaps[s] = pose_on_grid(poses[s])
+        p, q, gaps[s] = (pose_on_grid(vetted[s], checked=True) if vetted is not None
+                         else pose_on_grid(poses[s]))
         pos[s] = p @ M.T
         quat[s] = (M_rot * Rotation.from_quat(q) * M_rot.inv()).as_quat()
         e = encoders[s]
+        if vetted is not None:
+            e = e[(e[:, 0] >= lo) & (e[:, 0] <= hi)]
         enc_l = np.interp(grid, e[:, 0], np.unwrap(e[:, 1], period=360.))
         enc_r = np.interp(grid, e[:, 0], np.unwrap(e[:, 2], period=360.))
         o, sh = finger_angles(enc_l, enc_r)
         opening[s] = _moving_average(np.asarray(o, float), finger_window)
         shear[s] = _moving_average(np.asarray(sh, float), finger_window)
         fr = rec["forces"].get(s)
+        if vetted is not None and fr is not None:
+            fr = fr[(fr[:, 0] >= lo) & (fr[:, 0] <= hi)]
+            if (len(fr) < 2 or fr[0, 0]-lo > .03 or hi-fr[-1, 0] > .03
+                    or (np.diff(fr[:, 0]) > .1).any() or not np.isfinite(fr).all()):
+                fr = None
         force[s] = None if fr is None else np.stack([np.interp(grid, fr[:, 0], fr[:, c]) for c in (1, 2)], axis=1)
     t_rec = grid - rec_start(rec)
     meta = dict(session_dir=str(Path(session_dir).resolve()), chunks=rec["chunks"], slowdown=float(slowdown),

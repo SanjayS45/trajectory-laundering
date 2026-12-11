@@ -125,6 +125,11 @@ class Placement:
         return Rotation.from_euler("z", self.yaw_deg, degrees=True).as_matrix()
 
 
+def has_contacts(traj):
+    """Coverage in the original recording clock, including for an offline slice."""
+    return all(traj.t_rec[0] <= a and traj.t_rec[-1] >= b for a, b in CONTACT_S.values())
+
+
 def anchored_targets(traj, placement, mount, i0=0, i1=None, contact_s=CONTACT_S):
     """(targets, pads). targets: side -> (positions (N,3), quaternions xyzw (N,4)) of deploy TCP targets for samples
     i0..i1. pads: side -> (R (N,3,3), p (N,3)) pad poses in the robot base frame (for the table guard)."""
@@ -145,7 +150,7 @@ def anchored_targets(traj, placement, mount, i0=0, i1=None, contact_s=CONTACT_S)
 # ------------------------------------------------------------------ reach: deploy's own arm model
 URDF = DEPLOY_ROOT / "robot_resources/urdf/maver_x4_gp80_zed_40deg.urdf"  # what `robot api` sessions load
 ASSEMBLY = DEPLOY_ROOT / "configs/hardware/lab_robot/assembly.yaml"
-LIFT_M = 0.422                   # the lift's height in every session so far (no --lift)
+LIFT_M = 0.422                   # Historical offline baseline only. Hardware checks must seed from telemetry.
 # Rest posture logged at the start of robot_api_20261209_065803 (IK starts here).
 REST_Q = {"left": [1.5927, 1.5191, 1.5655, 0.0732, -0.0026, -0.3446, -0.0059],
           "right": [-1.5777, 1.5344, -1.5867, 0.0382, -1.3104, -0.4900, 0.1025]}
@@ -183,6 +188,43 @@ class Reach:
             jid = m.getJointId(name)
             if jid < m.njoints:
                 self.q0[m.joints[jid].idx_q] = value
+
+    def seed_measured(self, joints, lift_m):
+        """Install one complete snapshot atomically, never mixing two jobs or rest values."""
+        from hexfellow_deploy.robot.joints import LEFT, RIGHT, LIFT
+        def number(x):
+            return type(x) in (float, int) and np.isfinite(x)
+        if not isinstance(joints, dict) or not number(lift_m):
+            raise ValueError("Missing joint state or lift measurement")
+        if LIFT in joints and (not number(joints[LIFT]) or abs(joints[LIFT]-lift_m) > 1e-5):
+            raise ValueError("Conflicting lift measurements")
+        model = self.kin.model
+        q = self.q0.copy()
+        for name in [LIFT, *LEFT, *RIGHT]:
+            value = lift_m if name == LIFT else joints.get(name)
+            if not number(value):
+                raise ValueError(f"Missing or nonfinite measurement for {name}")
+            index = model.joints[model.getJointId(name)].idx_q
+            if not model.lowerPositionLimit[index] <= value <= model.upperPositionLimit[index]:
+                raise ValueError(f"Measured joint outside model limits: {name}")
+            q[index] = value
+        self.q0 = q
+
+    def seed_live(self, state, *, vision_lift=None, previous=None):
+        from .replay import RUNNING_PHASES
+        if (state.get("phase") not in RUNNING_PHASES or state.get("fault") or state.get("stopping")
+                or state.get("tcp_error")):
+            raise ValueError("Robot session is not ready or reports a fault")
+        age = state.get("age_s")
+        if type(age) not in (float, int) or not 0 <= age <= .1:
+            raise ValueError("Missing or stale joint state (over 100 ms)")
+        self.seed_measured(state.get("joints"), state.get("lift_m"))
+        if vision_lift is not None and not abs(vision_lift-state["lift_m"]) <= .005:
+            raise ValueError("Lift changed since localization. Locate the bottle again.")
+        if previous is not None:
+            for side in SIDES:
+                if np.max(abs(self.q0[self.idx[side]] - previous[self.idx[side]])) > .01:
+                    raise ValueError("Arm moved since the reach check. Replan from the current state.")
 
     def fk(self, q, side):
         self.pin.framesForwardKinematics(self.kin.model, self.data, q)
