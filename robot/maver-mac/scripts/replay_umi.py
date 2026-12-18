@@ -91,6 +91,14 @@ def print_report(rep):
             print(f"        lost position tracking filled in at: {gaps}")
 
 
+def cmd_preflight(args):
+    try:
+        source_filter.check_prepared_source(args.prepared)
+    except (OSError, ValueError, KeyError) as error:
+        sys.exit(str(error))
+    print("Source audit passed. Hardware checks still required. No job queued.")
+
+
 def cmd_prepare(args):
     out = Path(args.out) if args.out else run_dir("replay_prep")
     out.mkdir(parents=True, exist_ok=True)
@@ -306,6 +314,7 @@ def cmd_run(args):
     vision_lift = apply_vision(args)
     if arms or not args.sim_grippers:
         source_filter.require_filtered(traj, anchored=arms and args.cap is not None)
+        source_filter.check_prepared_source(Path(args.trajectory).parent, traj.meta["source_filter"]["session"])
         if grips and not args.sim_grippers:
             problems = source_filter.finger_issues(traj, args.start_at, args.duration)
             if problems:
@@ -461,6 +470,7 @@ def cmd_serve(args):
         sys.exit("serve moves the arms and the grippers: give --confirm-onsite-ready and --jaws-empty")
     traj = replay.Trajectory.load(args.trajectory)
     source_filter.require_filtered(traj, anchored=True)
+    source_filter.check_prepared_source(Path(args.trajectory).parent, traj.meta["source_filter"]["session"])
     stereo = vision.Stereo()
     vision.T_base_from_camera(0.4)                   # loads the robot model
     reacher = anchor.Reach()
@@ -558,6 +568,8 @@ def cmd_serve(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
+    check = sub.add_parser("preflight", help="check prepared source intervals offline; never starts replay")
+    check.add_argument("prepared", type=Path)
     p = sub.add_parser("prepare", help="recording -> trajectory.npz + report (computer only)")
     p.add_argument("session", help="recording session folder containing the chunk folders")
     p.add_argument("--slowdown", type=float, default=10.)
@@ -597,7 +609,7 @@ def main():
     args = parser.parse_args()
     if not 0 < getattr(args, "scale", 1.) <= 1:
         parser.error("--scale must be in (0, 1]")
-    {"prepare": cmd_prepare, "report": cmd_report, "run": cmd_run, "serve": cmd_serve}[args.command](args)
+    {"preflight": cmd_preflight, "prepare": cmd_prepare, "report": cmd_report, "run": cmd_run, "serve": cmd_serve}[args.command](args)
 
 
 if __name__ == "__main__":

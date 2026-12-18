@@ -98,6 +98,40 @@ def prepare(session_dir, out, slowdown=10., rate_hz=50.):
     return decision
 
 
+def check_prepared_source(directory, expected_session=None):
+    """Read the source decisions before opening any device or queuing a job."""
+    directory = Path(directory)
+    decision = json.loads((directory / "decision.json").read_text())
+    reason = "Full replay blocked"
+    segments = directory / "segments.csv"
+    if not segments.is_file():
+        raise ValueError(f"{reason}: missing segment audit. No job queued.")
+    counts = {"kept": 0, "interpolated": 0, "withheld_for_review": 0}
+    last = {}
+    gaps = []
+    with segments.open(newline="") as stream:
+        for row in csv.DictReader(stream):
+            hand, action = row["hand"], row["filter_action"]
+            start, end = float(row["first_sample_s"]), float(row["last_sample_s"])
+            count = int(row["samples"])
+            if (hand not in replay.SIDES or action not in counts or count <= 0
+                    or not np.isfinite([start, end]).all() or start < 0 or end < start
+                    or start <= last.get(hand, -1)):
+                raise ValueError(f"{reason}: invalid segment audit. No job queued.")
+            last[hand] = end
+            counts[action] += count
+            if action == "withheld_for_review":
+                gaps.append(f"{hand} {start:.3f}–{end:.3f} s ({count} withheld samples)")
+    if gaps:
+        raise ValueError(f"{reason}: " + "; ".join(gaps) + ". No job queued.")
+    totals = dict(observed=counts["kept"], estimated=counts["interpolated"], review=0)
+    if (decision.get("full_source") != "passed" or decision.get("review") != []
+            or decision.get("samples") != totals or set(last) != set(replay.SIDES)
+            or not decision.get("session")
+            or (expected_session is not None and decision["session"] != expected_session)):
+        raise ValueError(f"{reason}: incomplete or inconsistent source audit. No job queued.")
+
+
 def require_filtered(traj, *, anchored=False):
     """Check source eligibility only. Geometry, joint state and startup checks still apply."""
     audit = traj.meta.get("source_filter", {})

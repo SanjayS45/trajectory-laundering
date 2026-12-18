@@ -147,3 +147,19 @@ def test_fresh_preparation_cannot_overwrite_an_older_run(tmp_path):
     with pytest.raises(ValueError, match="Refusing to mix"):
         sf.prepare("unused", tmp_path)
     assert existing.read_bytes() == b"prior run"
+
+
+def test_preflight_checks_segment_rows_even_with_stale_pass(tmp_path):
+    decision = dict(session="test", full_source="passed", review=[],
+                    samples=dict(observed=4, estimated=0, review=0))
+    (tmp_path / "decision.json").write_text(json.dumps(decision))
+    segments = tmp_path / "segments.csv"
+    header = "hand,first_sample_s,last_sample_s,samples,filter_action\n"
+    clean = "left,0,0.1,2,kept\nright,0,0.1,2,kept\n"
+    segments.write_text(header + clean)
+    sf.check_prepared_source(tmp_path, "test")
+    with pytest.raises(ValueError, match="inconsistent"):
+        sf.check_prepared_source(tmp_path, "other")
+    segments.write_text(header + clean + "left,25.011557335,26.678473178,151,withheld_for_review\n")
+    with pytest.raises(ValueError, match="left 25.012–26.678 s .*151 withheld samples"):
+        sf.check_prepared_source(tmp_path, "test")

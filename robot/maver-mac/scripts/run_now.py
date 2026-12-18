@@ -81,8 +81,12 @@ def main():
             f"cap_height={args.cap_height}", f"table_z={args.table_z}", *args.keys]
     decision = args.prepared / "decision.json"
     trajectory = (args.prepared / "trajectory.npz").resolve()
-    if decision.exists() and json.loads(decision.read_text()).get("full_source") != "passed":
-        sys.exit(f"Full replay blocked by the source filter. Review {decision}. No job queued.")
+    if decision.exists():
+        from maver_mac import source_filter
+        try:
+            source_filter.check_prepared_source(args.prepared)
+        except (ValueError, OSError, KeyError) as error:
+            sys.exit(str(error))
     if SESSION_FILE.exists() or any((PROJECT / "runs/replay_jobs").glob("*.json")):
         sys.exit("Active session or pending job. Inspect it before starting.")
     try:
